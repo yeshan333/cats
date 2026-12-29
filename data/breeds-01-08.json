@@ -1,0 +1,138 @@
+{
+  "ragdoll": {
+    "name": "布偶猫|Ragdoll",
+    "aliases": "仙女猫 布偶",
+    "origin": "美国|United States",
+    "coat": "semi",
+    "build": "large",
+    "similar": "birman",
+    "lead": "一双湛蓝的眼睛，围着一圈柔软的长毛。双色布偶的脸上，常有一块倒 V 形的白斑。|Blue eyes framed by a silky ruff. Look for the inverted white V on the face of a bicolour Ragdoll.",
+    "story": "20 世纪 60 年代，安·贝克在加州里弗赛德开始培育布偶猫。最早的猫里有一只白色长毛家猫，名字叫约瑟芬。|Ann Baker began developing Ragdolls in Riverside, California, in the 1960s. A white domestic longhair named Josephine was among the foundation cats.",
+    "mood": "温和，喜欢陪伴|Gentle and companionable",
+    "care": "每周用宽齿梳梳理一两次，尤其留意腋下和后腿内侧的软毛。|Comb once or twice a week, paying particular attention to soft fur under the legs.",
+    "marks": [
+      ["eye", "湛蓝双眼|Blue eyes", "两眼间距较宽，眼形接近椭圆，外眼角微微上扬。|The large oval eyes sit well apart and tilt slightly upwards."],
+      ["chest", "丝绒围脖|Silky ruff", "下巴往下，毛逐渐变长。拨开丝滑的外层，可以看到底绒相对稀薄。|Hair lengthens below the chin. Silky guard hairs dominate a relatively light undercoat."],
+      ["tail", "蓬松长尾|Plume tail", "尾巴根部宽，末端慢慢收细。耳朵和尾巴都能看到比躯干更深的重点色。|A broad tail tapers gently. The tail and ears carry darker colour than the torso."]
+    ]
+  },
+  "british-shorthair": {
+    "name": "英国短毛猫|British Shorthair",
+    "aliases": "英短 蓝猫 英国蓝猫 蓝白",
+    "origin": "英国|Britain",
+    "coat": "short",
+    "build": "mediumLarge",
+    "similar": "chartreux",
+    "lead": "圆圆的脸颊衬着一双大眼睛，短毛像绒布一样直立。熟悉的蓝灰色只是英短的许多毛色之一。|Full cheeks frame round eyes above a dense pile of fur. Blue is only one of the many British Shorthair colours.",
+    "story": "英国本地家猫走上伦敦水晶宫的展台，逐渐形成今天的品种。两次世界大战让数量锐减，战后繁育者花了多年恢复种群。|British domestic cats appeared at London's Crystal Palace shows. Both world wars reduced their numbers, and it took years to rebuild the breed.",
+    "mood": "沉稳，乐于在旁边观察|Calm, often a quiet observer",
+    "care": "用梳子带走浓密短毛里的浮毛。留一点自己选择的休息空间，靠近人也可以不被抱起。|Comb out loose hair from the deep plush coat. Let the cat sit beside you without having to be picked up.",
+    "marks": [
+      ["eye", "圆眼宽距|Round eyes", "眼睛大而圆，蓝色被毛常配铜色眼睛。其他花色的眼色也会变化。|Eyes are large and round. Copper is common with blue coats, while other colours may have different eye colours."],
+      ["chest", "厚密短绒|Plush pile", "短毛浓密，毛尖离开皮肤，胸前的轮廓也显得圆厚。|The resilient coat stands away from the skin, rounding out the chest."],
+      ["paw", "厚实圆爪|Rounded paws", "腿骨粗壮，爪子紧凑而圆，与宽阔的胸部相称。|Sturdy legs end in compact round paws in proportion to the broad chest."]
+    ]
+  },
+  "maine-coon": {
+    "name": "缅因猫|Maine Coon",
+    "aliases": "缅因库恩 美国缅因",
+    "origin": "美国|United States",
+    "coat": "long",
+    "build": "large",
+    "similar": "norwegian-forest",
+    "lead": "从耳尖的一撮长毛，到垂在身后的大尾巴，缅因猫的毛一层比一层长。转到侧面，还能看到方正的口鼻。|Follow the tufts from ear tips to a long, full tail. A side view reveals the distinctive square muzzle.",
+    "story": "名字来自美国缅因州。带环纹的大尾巴曾让人猜测它和浣熊有关，这段故事只解释了名字。家猫和浣熊无法杂交。|The breed takes its name from Maine. Its ringed tail inspired a raccoon legend, but a cat and a raccoon cannot interbreed.",
+    "mood": "好奇，喜欢参与家里的活动|Inquisitive and sociable",
+    "care": "每周分几次梳开侧腹、后腿和大尾巴上的长毛，准备足够宽稳的攀爬平台。|Comb the flanks, breeches and plume several times a week. Choose sturdy climbing shelves large enough to stretch out on.",
+    "marks": [
+      ["ear", "耳尖簇毛|Lynx tips", "耳朵高而宽，耳廓里有长饰毛。有些个体的耳尖还伸出一撮深色长毛。|Tall broad ears carry long furnishings. Dark tufts can extend beyond their tips."],
+      ["nose", "方形口鼻|Square muzzle", "从正面看，胡须垫和下巴构成近似小方盒的轮廓。|Seen head-on, whisker pads and chin form a distinct box-like muzzle."],
+      ["tail", "长羽尾|Long plume", "尾巴可接近躯干长度，长而蓬松的饰毛沿两侧散开。|The tail can approach the length of the torso, with long hair streaming to either side."]
+    ]
+  },
+  "siamese": {
+    "name": "暹罗猫|Siamese",
+    "aliases": "暹罗 重点色 煤老板",
+    "origin": "泰国|Thailand",
+    "coat": "short",
+    "build": "medium",
+    "similar": "thai",
+    "lead": "从鼻尖到耳尖，两条线勾出修长的楔形。深色面罩里，蓝眼睛像两颗杏仁。|Two long lines run from nose to ear tips. Almond-shaped blue eyes glow in the dark mask.",
+    "story": "暹罗是泰国的旧称。泰国古代猫诗集里已有深色四肢、浅色身体的猫。今天展场上的暹罗猫更强调修长的头部与身段。|Siam was the former name of Thailand. Thai cat poems describe pale cats with dark extremities. The modern show type emphasises long, tapering lines.",
+    "mood": "爱交流，喜欢跟人互动|Vocal and people-oriented",
+    "care": "短毛可用软刷轻理。日常多安排追逐和回应式游戏，给这位爱说话的伙伴留出相处时间。|Use a soft brush on the close coat. Leave time for interactive chase games and company.",
+    "marks": [
+      ["ear", "延伸的耳线|Ear line", "宽大的耳根顺着脸侧展开，与鼻尖连起来近似一个大三角。|Wide ear bases continue the sides of the face, forming a triangle with the nose."],
+      ["eye", "蓝色杏仁眼|Blue almond eyes", "眼形细长，外眼角朝向耳根。|The outer corners of the blue eyes incline towards the bases of the ears."],
+      ["paw", "深色四肢|Dark points", "海豹重点色的爪、尾、耳朵和脸部比温暖的躯干更深。|On a seal point the paws, tail, ears and face are darker than the warm torso."]
+    ]
+  },
+  "bengal": {
+    "name": "孟加拉豹猫|Bengal",
+    "aliases": "豹猫 孟加拉猫 玫瑰斑",
+    "origin": "美国|United States",
+    "coat": "short",
+    "build": "mediumLarge",
+    "similar": "ocicat",
+    "lead": "侧身时，金棕短毛上浮现一朵朵深边浅心的玫瑰斑。也有些孟加拉猫披着流动的大理石纹。|Turn to the flanks for rosettes with dark rims and warm centres. Other Bengals wear flowing marbled patterns.",
+    "story": "20 世纪 60 年代，美国的珍·米尔尝试让亚洲豹猫与家猫杂交，后续经过多代选育形成孟加拉猫。这里展出的是家猫品种。|Jean Mill began crossing domestic cats with Asian leopard cats in the United States in the 1960s. Generations of selection produced the domestic breed in this gallery.",
+    "mood": "精力充沛，爱探索高处|Athletic and adventurous",
+    "care": "短密的毛很容易打理。把精力花在攀爬架、解谜玩具和每日互动上，给它留出奔跑的空间。|The sleek pelt needs little grooming. Make time for climbing, puzzle toys and daily active play.",
+    "marks": [
+      ["ear", "小圆耳尖|Rounded tips", "耳朵相对宽短，外缘圆润，略向前倾。|Relatively short, broad ears tilt forward and end in rounded tips."],
+      ["flank", "玫瑰斑|Rosettes", "一块斑内常出现两种深浅，外围色深，中央偏暖。也有单色实斑。|Some spots have a darker outer ring around a warm centre. Solid spots also occur."],
+      ["tail", "环纹尾|Ringed tail", "斑点在腿和尾部常转成横向条带，尾尖颜色较深。|Markings often turn into bands on legs and tail, ending in a darker tip."]
+    ]
+  },
+  "persian": {
+    "name": "波斯猫|Persian",
+    "aliases": "波斯 金吉拉 长毛波斯",
+    "origin": "波斯地区|Persia",
+    "coat": "long",
+    "build": "mediumLarge",
+    "similar": "exotic",
+    "lead": "从宽阔的头顶到短圆的脚掌，丰厚的毛沿身体两侧垂落。小耳朵几乎藏在长毛里。|A long mantle falls from a broad head down to round paws. The small ears almost disappear into the coat.",
+    "story": "名字指向历史上的波斯地区。早期长毛猫怎样传入西欧仍有争议，英国的猫展和繁育记录则留下了近代波斯猫的足迹。|The name recalls historic Persia. How the early longhairs reached Europe remains uncertain. British shows documented the development of the modern Persian.",
+    "mood": "安静，偏爱低处休息|Quiet, often fond of low perches",
+    "care": "每天分层梳到毛根，轻柔清洁眼周。过短的口鼻可能影响呼吸和泪液引流，选猫时优先考虑健康。|Comb through to the roots daily and gently clean around the eyes. Extreme facial shortening can affect breathing and tear drainage.",
+    "marks": [
+      ["ear", "低位小耳|Small ears", "两耳相距很远，耳尖圆，位置偏向头部两侧。|The small rounded tips sit far apart and low on the dome."],
+      ["nose", "短宽鼻梁|Short nose", "鼻梁短而宽，两侧面颊丰满。不同家系的脸部扁平程度有差异。|The nose is short and broad between full cheeks. The degree of flattening varies."],
+      ["chest", "长毛披肩|Full frill", "颈部浓密的长毛向胸前展开，身体两侧的长毛几乎垂到脚面。|A thick frill fans out across the chest. Long flank hair can reach almost to the feet."]
+    ]
+  },
+  "russian-blue": {
+    "name": "俄罗斯蓝猫|Russian Blue",
+    "aliases": "俄蓝 俄罗斯蓝",
+    "origin": "俄罗斯|Russia",
+    "coat": "short",
+    "build": "medium",
+    "similar": "korat",
+    "lead": "银尖短毛在光里泛着冷蓝色，微微上扬的嘴角让这张脸看起来像在笑。|Silver-tipped hairs catch the light above a blue undercoat. The corners of the mouth give a hint of a smile.",
+    "story": "人们常把它的来历追溯到俄罗斯北部的阿尔汉格尔斯克一带。19 世纪晚期之前的文字记录很少，这段故乡故事仍有留白。|Tradition links the breed to Arkhangelsk in northern Russia. Written records before the late nineteenth century are scarce.",
+    "mood": "细心敏锐，熟悉后亲近人|Observant, affectionate once settled",
+    "care": "偶尔轻梳便能带走浮毛。家里有访客时，留一个安静藏身处，让猫自己决定何时出来。|A light occasional comb removes loose hair. Give the cat a quiet retreat when guests arrive.",
+    "marks": [
+      ["eye", "翡翠绿眼|Emerald eyes", "成年后常见鲜明的绿色，衬在冷灰色的脸上格外醒目。|The vivid green of mature eyes stands out against a cool grey face."],
+      ["chest", "银尖双层毛|Silver tipping", "外层毛尖像蘸了银粉，底绒丰厚，光线移动时明暗也随之变化。|Longer silver tips rise above dense underfur, changing sheen as the light moves."],
+      ["paw", "细长四肢|Long limbs", "修长的腿下是紧凑的小椭圆爪，与圆厚的英短不同。|Long legs end in compact oval feet, finer than the paws of a British Shorthair."]
+    ]
+  },
+  "american-shorthair": {
+    "name": "美国短毛猫|American Shorthair",
+    "aliases": "美短 银虎斑 起司猫",
+    "origin": "美国|United States",
+    "coat": "short",
+    "build": "mediumLarge",
+    "similar": "li-hua",
+    "lead": "看一看银虎斑美短的身体两侧，宽大的深色纹路会卷成旋涡。结实的身架保留了工作猫的模样。|Wide dark whorls curl across the flanks of a classic silver tabby. The strong frame recalls its working past.",
+    "story": "早期欧洲移民船上常有捕鼠的短毛猫。它们随人们在北美定居，后来繁育者从这些家猫中选育出美国短毛猫。|Shorthaired mousers travelled aboard settlers' ships to North America. Breeders later selected for the working build of these domestic cats.",
+    "mood": "亲人也独立，喜欢追逐|Independent, fond of chase games",
+    "care": "换毛季增加梳毛频率。用逗猫棒模仿小猎物的走停，让猫有机会扑中。|Comb more often during seasonal shedding. Use pauses in wand play to let the cat stalk and catch the toy.",
+    "marks": [
+      ["nose", "方正下颌|Firm jaw", "脸颊饱满，口鼻轮廓方正，发达的下颌让侧脸显得有力。|Full cheeks, a defined muzzle and a strong lower jaw give the head a firm profile."],
+      ["flank", "经典虎斑|Classic tabby", "在经典虎斑花色中，宽条纹会围出靶心形图案。美短也有其他毛色和花纹。|Broad stripes form a bull's-eye in the classic tabby pattern. Many other colours and patterns occur."],
+      ["paw", "强壮圆爪|Strong paws", "腿部肌肉清晰，脚趾紧凑，爪子浑圆有力。|Muscular legs lead down to round paws with tightly grouped toes."]
+    ]
+  }
+}

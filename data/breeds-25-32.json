@@ -1,0 +1,138 @@
+{
+  "chartreux": {
+    "name": "沙特尔猫|Chartreux",
+    "aliases": "夏特尔 沙特勒尔 法国蓝猫 卡尔特",
+    "origin": "法国|France",
+    "coat": "short",
+    "build": "mediumLarge",
+    "similar": "british-shorthair",
+    "lead": "一双铜色眼睛嵌在蓝灰色短毛里。沙特尔猫的口鼻比脸颊窄，嘴角自然向上，像是带着微笑。|Copper eyes contrast with blue-grey fur. A tapered muzzle against full cheeks hints at a smile.",
+    "story": "16 世纪法国文献中已有蓝猫的记载。名字究竟和修道院有关，还是来自一种羊毛的名称，至今有不同说法。|French writers mentioned blue cats in the sixteenth century. The name has been linked both to a monastic order and to a type of wool.",
+    "mood": "适应力强，反应敏捷|Adaptable with quick reflexes",
+    "care": "用梳子轻轻带过羊毛般的双层毛，春秋换毛时多梳几次，别把蓬松的表层压平。|Comb the woolly double coat gently, more often in spring and autumn, preserving its loft.",
+    "marks": [
+      ["eye", "金铜色眼|Golden eyes", "眼睛大而有神，颜色在金黄到铜橙之间。对比科拉特猫成年后的绿色眼睛。|Large alert eyes range from gold to copper orange. Compare the mature green of a Korat."],
+      ["nose", "收尖口鼻|Tapered muzzle", "宽面颊向较窄的口鼻过渡，胡须垫突出，嘴角显得微微上扬。|Broad cheeks narrow to prominent whisker pads that lift the corners of the mouth."],
+      ["chest", "羊毛质地|Woolly texture", "蓝灰色毛层厚而微蓬，毛束间容易出现小小的分缝。|The blue-grey coat has a dense woolly texture that tends to break into small sections."]
+    ]
+  },
+  "selkirk-rex": {
+    "name": "塞尔凯克卷毛猫|Selkirk Rex",
+    "aliases": "塞尔柯克卷毛 绵羊猫 塞尔凯克",
+    "origin": "美国|United States",
+    "coat": "both",
+    "build": "mediumLarge",
+    "similar": "laperm",
+    "lead": "卷毛从脸颊延伸到脖子、腹部和尾巴，甚至胡须也会打弯。层层叠叠的松卷，像刚剪下来的羊毛。|Loose curls pile up around the neck, belly and tail. Even the whiskers can curl.",
+    "story": "20 世纪 80 年代，美国蒙大拿州的一窝小猫里出现了卷毛幼猫。它被取名 Miss DePesto，它的后代让这种自然出现的卷毛延续下来。|In the 1980s a curly kitten from Montana was named Miss DePesto. Her offspring carried on the spontaneous curl.",
+    "mood": "温厚随和，乐于陪伴|Easygoing and companionable",
+    "care": "先用手指分开松卷，再轻梳打结处。频繁用力刷会把毛卷暂时拉直。|Separate the loose curls with your fingers before gently combing tangles. Heavy brushing can temporarily flatten the curl.",
+    "marks": [
+      ["nose", "弯曲胡须|Curled whiskers", "嘴边的胡须会弯曲，长短也可能不一致。|Whiskers can curve and differ in length around the muzzle."],
+      ["chest", "颈部松卷|Neck curls", "颈部和腹部常能看到最明显的毛卷，大小并不均匀。|The neck and belly often show the strongest curls, which vary in size."],
+      ["tail", "卷毛尾巴|Curly tail", "长毛型尾毛垂成松卷，短毛型尾部的卷曲更贴近身体。|Longhair tails carry loose hanging curls. On shorthairs the curls sit closer to the tail."]
+    ]
+  },
+  "somali": {
+    "name": "索马里猫|Somali",
+    "aliases": "长毛阿比 狐狸猫",
+    "origin": "美国|United States",
+    "coat": "semi",
+    "build": "medium",
+    "similar": "abyssinian",
+    "lead": "背上有阿比西尼亚猫般细密的色带，尾巴却蓬成了一团火焰。转到背面，可以顺着深色背线一路找到尾尖。|Banded hairs recall an Abyssinian, but the tail opens into a fox-like brush. A darker line leads along the spine to the tip.",
+    "story": "阿比西尼亚猫的后代中偶尔出现长毛小猫。20 世纪 60 年代，美国繁育者开始有计划地保留这种特征，索马里猫由此发展。|Longhaired kittens occasionally appeared in Abyssinian litters. Breeders in the United States began deliberately preserving the trait in the 1960s.",
+    "mood": "爱探索，喜欢追逐|Adventurous and playful",
+    "care": "梳开后腿和尾巴蓬松的长毛。用可以追逐和藏找的玩具，满足旺盛的活动需求。|Comb the breeches and tail. Offer chase and hide-and-seek games for an active cat.",
+    "marks": [
+      ["eye", "眼周浅环|Pale spectacles", "深色眼线外还绕着浅色毛，眼角有短短的深色线条。|Pale fur circles dark-rimmed eyes with short dark marks near the corners."],
+      ["flank", "分色长毛|Banded hairs", "一根毛上深浅分段，暖色底毛与深色毛尖交织在一起。|Several bands on each hair mingle a warm base with darker tips."],
+      ["tail", "狐狸尾|Fox brush", "长毛在尾巴两侧展开，尾端颜色加深，和腿上的长饰毛相呼应。|Long hair fans out on both sides, often darkening at the tip and balancing the leg fringes."]
+    ]
+  },
+  "turkish-van": {
+    "name": "土耳其梵猫|Turkish Van",
+    "aliases": "梵猫 范猫 凡猫 土耳其凡",
+    "origin": "土耳其|Türkiye",
+    "coat": "semi",
+    "build": "large",
+    "similar": "turkish-angora",
+    "lead": "大面积白毛把花色留在头顶和尾巴上。这样的花色叫梵花，也可以出现在其他品种的猫身上。|Colour gathers on the head and tail against a mostly white coat. The Van pattern can occur in other breeds too.",
+    "story": "现代品种史常从 1955 年说起。两位英国摄影师在土耳其旅行时接触到当地长毛猫，带回英国后开始有记录的培育。|Modern records often start in 1955, when two British photographers encountered these cats in Türkiye and brought them to Britain.",
+    "mood": "好奇，喜欢追逐玩具|Curious and fond of fetching",
+    "care": "单层毛细软，定期梳理长尾和换季的松毛。有些个体对水好奇，是否接近水应由猫自己决定。|Comb the soft single coat and plume as they shed. Some cats explore water, but always let the cat choose.",
+    "marks": [
+      ["ear", "头顶色斑|Crown patches", "头顶的色块常被一道白色分开，色块可以延伸到耳根。|A white blaze often divides the patches on the crown, which can reach the ear bases."],
+      ["flank", "大片留白|White body", "身体大部分呈白色，偶尔可见零星小色块。|White covers most of the trunk. Small isolated spots may occur."],
+      ["tail", "有色长尾|Coloured brush", "蓬松的尾巴和头顶花色相呼应，有些尾巴上还能看见环纹。|The full tail echoes the colour on the head. Some show distinct rings."]
+    ]
+  },
+  "korat": {
+    "name": "科拉特猫|Korat",
+    "aliases": "呵叻猫 叻叻猫 银蓝猫",
+    "origin": "泰国|Thailand",
+    "coat": "short",
+    "build": "medium",
+    "similar": "russian-blue",
+    "lead": "正面看，两道眉弓像爱心上端的弧线，脸颊向下巴收拢。银蓝色短毛紧贴身体，透出流动的光泽。|The brows form the top of a heart and the cheeks taper towards the chin. A close silver-blue coat catches the light.",
+    "story": "科拉特猫的名字与泰国呵叻地区有关。泰国古代猫诗集曾把银蓝色的猫描绘成好运的象征。|The name connects this cat to Thailand's Korat region. Thai cat poems associate the silver-blue cat with good fortune.",
+    "mood": "机灵，重视熟悉的伙伴|Clever and closely bonded",
+    "care": "单层短毛只需轻梳。用短时间的互动游戏让它自己做选择，保留安静休息的地方。|Lightly comb the single coat. Offer short, voluntary games and a quiet place to retreat.",
+    "marks": [
+      ["eye", "明亮绿眼|Bright green eyes", "成年猫的眼睛常是鲜绿色，幼时的眼色可能还带琥珀色调。|Eyes often turn a bright green at maturity. Young cats may retain an amber tint."],
+      ["nose", "心形脸|Heart-shaped face", "沿着眉弓、宽面颊和收窄的下巴描一圈，能看出爱心形的外轮廓。|Trace the arches of the brow, broad cheeks and tapering chin to find a heart shape."],
+      ["flank", "银蓝单层毛|Single blue coat", "毛尖发银，短毛紧贴身体。俄蓝的双层毛看起来会更蓬松。|Silver tips lie in a single sleek coat, flatter than the plush double coat of a Russian Blue."]
+    ]
+  },
+  "manx": {
+    "name": "马恩岛猫|Manx",
+    "aliases": "曼岛猫 无尾猫 马恩猫",
+    "origin": "马恩岛|Isle of Man",
+    "coat": "both",
+    "build": "medium",
+    "similar": "japanese-bobtail",
+    "lead": "后腿高，背部圆，尾巴的长度却各不相同。有的马恩岛猫完全无尾，也有短尾甚至接近正常长尾的个体。|Higher hind legs round the back. Tails vary from entirely absent to short or nearly full length.",
+    "story": "马恩岛位于爱尔兰海。岛上长期生活着尾部短小的猫，早期水手的记述和当地传说都提到了它们。|The Isle of Man lies in the Irish Sea. Visiting sailors and local storytellers recorded the island's short-tailed cats long before modern shows.",
+    "mood": "喜欢和熟悉的人相处|Often attached to familiar people",
+    "care": "无尾相关的遗传变异有时也影响脊柱和神经发育。若步态、排尿或排便出现异常，需要请兽医检查。|The tailless variant can also affect spinal and nerve development. Changes in walking, urination or bowel control need veterinary attention.",
+    "marks": [
+      ["chest", "浓密双层毛|Dense double coat", "长短毛类型都有底绒，身体轮廓显得格外厚实。|Both coat lengths have dense underfur, adding to the rounded outline."],
+      ["paw", "后高前低|Raised hindquarters", "前腿相对短，后腿比较发达，站立时臀部高于肩膀。|The shorter front legs and powerful hind legs raise the rump above the shoulders."],
+      ["tail", "尾长变化|Tail variation", "展品示意完全无尾的类型。转到背后看，尾根处直接过渡成圆润的臀部。|This model shows the tailless form. Turn it around to see the uninterrupted curve of the rump."]
+    ]
+  },
+  "burmese": {
+    "name": "缅甸猫|Burmese",
+    "aliases": "缅甸短毛 缅猫 黑貂色",
+    "origin": "缅甸|Myanmar",
+    "coat": "short",
+    "build": "medium",
+    "similar": "bombay",
+    "lead": "短而细的毛贴在结实的身体上，像一层有光泽的深褐色缎面。金色眼睛与温暖毛色形成对比。|Fine hair lies like satin over a compact muscular frame. Golden eyes contrast with the warm sable coat.",
+    "story": "1930 年，一只名叫 Wong Mau 的棕色母猫从缅甸来到美国。它和后代的配对记录帮助人们认识了缅甸猫特有的色泽。|A brown female called Wong Mau reached the United States from Burma in 1930. Her descendants helped breeders understand the characteristic Burmese colouring.",
+    "mood": "热情，喜欢贴近人|Outgoing and affectionate",
+    "care": "贴身的短毛用柔软的刷子即可打理。每天安排一起玩耍的时间，给爱亲近人的猫足够陪伴。|Use a soft brush on the close coat. Set aside daily time for play and company.",
+    "marks": [
+      ["eye", "金黄眼睛|Golden eyes", "眼睛大而分得开，常呈黄色到金色，眼睑轮廓柔和。|Large, widely set eyes show soft contours and yellow to golden colour."],
+      ["chest", "紧凑身架|Compact build", "胸廓宽，肌肉结实。中等大小的身体抱起来往往比看着更沉。|Broad ribs and well-developed muscles make this medium cat feel heavier than it looks."],
+      ["flank", "黑貂色泽|Sable sheen", "经典黑貂色在阳光下透出暖棕色。香槟色、蓝色等也可见到。|Classic sable catches warm brown highlights. Other colours include champagne and blue."]
+    ]
+  },
+  "khao-manee": {
+    "name": "考曼尼猫|Khao Manee",
+    "aliases": "泰国白宝石 白宝石 钻石眼 Khaomanee",
+    "origin": "泰国|Thailand",
+    "coat": "short",
+    "build": "medium",
+    "similar": "turkish-angora",
+    "lead": "雪白的短毛像一面反光板，把眼睛衬得格外通透。可以是蓝眼、金眼，也可以一边一种颜色。|White shorthair lights up jewel-like eyes. Blue, gold and combinations of different colours all occur.",
+    "story": "泰语名字有白色宝石的意思。泰国古代猫诗集里留下了对白猫的描述，直到较近的年代才开始在海外系统繁育。|The Thai name means white gem. White cats feature in historic Thai cat poems, while breeding programmes abroad are comparatively recent.",
+    "mood": "好奇，善于与人交流|Inquisitive and communicative",
+    "care": "短毛用软刷轻梳。选择能观察周围的安全位置，再给它一些追踪和寻物游戏。|Brush the fine coat gently. Offer safe lookout points and games of pursuit and discovery.",
+    "marks": [
+      ["eye", "宝石眼色|Jewel eyes", "展品是一蓝一金的异色眼。两眼同色也符合这个品种的特征。|The exhibit shows one blue and one gold eye. Matching eyes are also typical."],
+      ["nose", "粉色鼻镜|Pink nose", "粉色鼻镜在白色口鼻上十分醒目，胡须和被毛一样浅。|A pink nose stands out against the white muzzle. Whiskers are pale too."],
+      ["flank", "纯白短毛|White shorthair", "毛短而光滑，顺着身体贴伏。和安哥拉猫的轻长饰毛放在一起看，差别很明显。|Smooth short hair follows the body, unlike the long feathering of the Turkish Angora."]
+    ]
+  }
+}

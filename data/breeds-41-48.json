@@ -1,0 +1,138 @@
+{
+  "american-wirehair": {
+    "name": "美国硬毛猫|American Wirehair",
+    "aliases": "美国刚毛猫 美硬毛",
+    "origin": "美国|United States",
+    "coat": "short",
+    "build": "mediumLarge",
+    "similar": "american-shorthair",
+    "lead": "每根毛都可能在末端打个小弯，连胡须也不例外。轮廓很像美短，毛层却有一种弹簧般的蓬松感。|Individual hairs can kink at the tips, even on the whiskers. A familiar American Shorthair outline hides a springy coat.",
+    "story": "20 世纪 60 年代，美国纽约州一窝农场猫中出现了被毛粗硬的小猫。一只红虎斑加白的公猫 Adam 成了后来品系的重要祖先。|A farm litter in New York State produced wire-coated kittens in the 1960s. A red tabby and white male called Adam became the foundation sire.",
+    "mood": "随和，常在一旁观察|Easygoing and observant",
+    "care": "避免频繁用力刷毛，以免损伤弯折的毛尖。换毛时轻轻带走已经松动的绒毛。|Avoid vigorous brushing that can break bent tips. Gently lift loose hairs during seasonal shedding.",
+    "marks": [
+      ["ear", "耳内卷毛|Ear furnishings", "透过耳廓能看见弯折的耳内毛，卷曲并不限于躯干。|Even the hair inside the ear can show tiny bends."],
+      ["nose", "弯折胡须|Crimped whiskers", "胡须也可能弯曲，和面颊上粗细不一的短毛相呼应。|Whiskers may kink like the varied short hairs on the cheeks."],
+      ["flank", "弹性硬毛|Springy coat", "单根毛弯折、蜷曲，令整片被毛离开身体，触感因个体而异。|Bent and crimped hairs lift the coat away from the body. Texture varies between individuals."]
+    ]
+  },
+  "burmilla": {
+    "name": "波米拉猫|Burmilla",
+    "aliases": "波米拉 博美拉",
+    "origin": "英国|Britain",
+    "coat": "both",
+    "build": "medium",
+    "similar": "british-longhair",
+    "lead": "白银般的底色上，毛尖落了一层浅灰阴影。眼睛、嘴唇和粉色鼻头周围像描了细细的深色线。|A fine veil of colour falls over a silver ground. Dark lines trace the eyes, lips and pink nose.",
+    "story": "1981 年，英国一只金吉拉波斯猫和一只缅甸猫意外生下一窝银色小猫。Burmilla 这个名字也各取了两个亲本名字的一部分。|A Chinchilla Persian and a Burmese produced a surprise litter of silvery kittens in Britain in 1981. The breed name borrows from both parents.",
+    "mood": "好奇，既爱玩也爱亲近人|Playful and affectionate",
+    "care": "短毛型轻梳即可，长毛型需要多留意耳后、腹部和尾巴的缠结。|Light combing suits shorthairs. Check behind the ears, belly and tail for tangles in longhairs.",
+    "marks": [
+      ["eye", "深色眼线|Dark eye rims", "绿色眼睛外缘有一圈细细的深色，眼周较浅的毛把它衬得很清楚。|A dark rim outlines the green eyes against pale fur."],
+      ["nose", "鼻镜描边|Nose outline", "鼻镜常呈砖粉色，外沿有一道较深的轮廓线。|A deeper line borders the typically brick-pink nose leather."],
+      ["flank", "银色毛尖|Silver shading", "深色集中在毛干末端。着色长度不同，会形成轻薄的毛尖色或更深的阴影色。|Pigment at the ends of the hairs produces light tipping or deeper shading, depending on how far it extends."]
+    ]
+  },
+  "lykoi": {
+    "name": "狼猫|Lykoi",
+    "aliases": "狼人猫 里考伊 狼人",
+    "origin": "美国|United States",
+    "coat": "short",
+    "build": "medium",
+    "similar": "sphynx",
+    "lead": "鼻梁和眼周毛发稀疏，黑毛间穿插着浅色毛，像披了一层薄霜。毛的疏密会随着换毛周期变化。|Sparse fur forms a facial mask. Pale hairs mingle with darker ones for a frosted look that changes through the moult.",
+    "story": "2010 年前后，美国弗吉尼亚州和田纳西州分别发现了外形相似的家猫。名字来自希腊语中狼的词根，描述的是外形。|Around 2010, similar cats were found in Virginia and Tennessee. Their name draws on the Greek word for wolf, a reference to their appearance.",
+    "mood": "活跃，偏爱追逐搜索|Active with a strong play drive",
+    "care": "定期检查稀毛处的皮肤和耳朵，提供防晒、保暖的休息位置。毛量变化若伴随瘙痒或红肿，应请兽医判断。|Check exposed skin and ears and provide warm shaded resting spots. Ask a vet about hair loss with itching or redness.",
+    "marks": [
+      ["ear", "高位立耳|Tall ears", "耳朵直立，耳缘和耳廓的毛相对稀疏。|Tall ears have relatively little hair around the edges and inside."],
+      ["nose", "稀毛面罩|Sparse mask", "鼻梁、口鼻和眼周毛量比身体更少，形成面罩般的轮廓。|Hair thins around the nose, muzzle and eyes to form a mask."],
+      ["flank", "杂色霜毛|Roan hairs", "深色毛和缺少色素的浅色毛相互混杂，与单根毛上有多段颜色的分色毛不同。|Dark and unpigmented hairs mix together. In ticking, by contrast, the bands occur on a single hair."]
+    ]
+  },
+  "toyger": {
+    "name": "玩具虎猫|Toyger",
+    "aliases": "虎猫 玩具虎 小老虎",
+    "origin": "美国|United States",
+    "coat": "short",
+    "build": "medium",
+    "similar": "li-hua",
+    "lead": "深色条纹从背部向下弯曲、分叉，绕着橘棕色的身体展开。脸上的纹路也沿面颊绕出弧线。|Dark branching stripes curve down the warm orange sides. The markings sweep around the cheeks as well.",
+    "story": "美国繁育者朱迪·萨格登在家猫中选择更接近老虎的条纹和轮廓。这个品种的名字由 toy 和 tiger 组合而来，家谱里没有老虎。|American breeder Judy Sugden selected domestic cats for tiger-like markings and contours. Toyger blends toy and tiger. There are no tigers in the pedigree.",
+    "mood": "外向，喜欢互动玩耍|Outgoing and playful",
+    "care": "短毛定期轻刷。用藏起来的小玩具和短途追逐模拟搜索过程，给玩耍留下休息间隔。|Brush lightly. Alternate hidden toys and short chases with breaks for rest.",
+    "marks": [
+      ["ear", "小圆耳尖|Rounded ears", "耳朵较小，耳尖圆，分布在头部两侧。|Relatively small rounded ears sit towards the sides of the head."],
+      ["flank", "纵向虎纹|Vertical stripes", "深色纹路宽窄不同，有些会分叉或围合，向较浅的腹部延伸。|Stripes vary in width and can branch or loop as they descend towards the lighter belly."],
+      ["tail", "黑色尾端|Black tip", "尾巴长，深色环纹一直延伸到深色尾尖。|Dark rings travel along the long tail to a black tip."]
+    ]
+  },
+  "snowshoe": {
+    "name": "雪鞋猫|Snowshoe",
+    "aliases": "白靴猫 雪鞋",
+    "origin": "美国|United States",
+    "coat": "short",
+    "build": "medium",
+    "similar": "birman",
+    "lead": "深色的脸和四肢，配上四只雪白的脚。脸上有时还有一道倒 V 形白斑，像在鼻梁上开了一扇小窗。|White feet interrupt dark points. An inverted white V sometimes opens a bright window over the nose.",
+    "story": "20 世纪 60 年代初，美国费城的多萝西·欣兹·多尔蒂在一窝暹罗猫里发现三只四脚全白的幼猫，开始尝试保留这种组合。|In early 1960s Philadelphia, Dorothy Hinds Daugherty spotted three white-footed kittens in a Siamese litter and began developing the combination.",
+    "mood": "亲近熟人，叫声常较轻|Companionable and often soft-voiced",
+    "care": "短毛定期轻梳。雪鞋猫往往喜欢有人作伴，给陌生环境中的猫一点适应时间。|Comb lightly and provide company. Allow time to settle among unfamiliar people.",
+    "marks": [
+      ["eye", "蓝色眼睛|Blue eyes", "眼睛介于圆形和杏仁形之间，蓝色在深色面罩里十分醒目。|Blue eyes, between oval and rounded, stand out against the mask."],
+      ["nose", "白色鼻斑|White blaze", "倒 V 形白斑的宽度和对称程度因个体而异，有的面部白色很少。|The width and symmetry of the white blaze vary. Some faces have little white."],
+      ["paw", "四只雪鞋|Snowy feet", "深色小腿与白色脚掌相接，像穿着白色短靴。短毛是区别于伯曼猫的线索。|White paws meet darker legs like little boots. The short coat helps separate this cat from a Birman."]
+    ]
+  },
+  "british-longhair": {
+    "name": "英国长毛猫|British Longhair",
+    "aliases": "英长 长毛英短",
+    "origin": "英国|Britain",
+    "coat": "long",
+    "build": "mediumLarge",
+    "similar": "british-shorthair",
+    "lead": "英短熟悉的圆脸周围，多出一圈厚实的围毛。结实的身体、圆圆的爪子和浓密的大尾巴连成柔软的轮廓。|A familiar British round face sits inside a deep ruff. Thick hair softens the outline from broad paws to a full brush.",
+    "story": "英国短毛猫的早期培育中曾引入波斯猫，长毛性状在后代中留了下来。2009 年，英国长毛猫获得 TICA 冠军赛资格。|Persians contributed long hair to early British Shorthair lines. TICA granted British Longhairs championship status in 2009.",
+    "mood": "沉稳，熟悉后亲昵|Reserved but affectionate once settled",
+    "care": "分层梳理厚毛，特别注意耳后、腋窝和后腿。换毛时增加梳理次数，发现小结先用手指分开。|Comb in layers behind the ears, under the legs and around the breeches. Work out small tangles gently and comb more often during moults.",
+    "marks": [
+      ["eye", "圆眼饱颊|Round face", "明亮的圆眼睛下是宽而饱满的脸颊，头部轮廓和英短很相似。|Bright round eyes sit above broad cheeks, much like the British Shorthair."],
+      ["chest", "厚实围毛|Dense ruff", "浓密外毛绕着颈部和前胸蓬起，覆盖短而结实的脖子。|A thick ruff covers the short sturdy neck and spreads over the chest."],
+      ["tail", "浓密尾羽|Full brush", "尾根宽厚，长毛沿着整条尾巴散开，形成厚实的轮廓。|A broad base and long hair along the entire tail make a substantial brush."]
+    ]
+  },
+  "thai": {
+    "name": "泰国猫|Thai",
+    "aliases": "传统暹罗 老式暹罗 苹果脸暹罗 Wichienmaat",
+    "origin": "泰国|Thailand",
+    "coat": "short",
+    "build": "medium",
+    "similar": "siamese",
+    "lead": "保留了蓝眼睛和深色面罩，头脸与身体的线条却更圆润。和现代暹罗猫并排看，最容易读出这点差异。|Blue eyes and a dark mask meet softer proportions. Compare the rounder outline with a modern Siamese.",
+    "story": "在泰国，当地的重点色猫称作 Wichienmaat。泰国猫这个登记名称用于保留它较早的体态，在其他地方也常被称作传统型暹罗猫。|The native pointed cat is called Wichienmaat in Thailand. The Thai breed preserves this traditional type, also known as the old-style Siamese.",
+    "mood": "善于交流，重视陪伴|Talkative and closely bonded",
+    "care": "短而平顺的被毛轻梳即可。它们常喜欢跟随家人，给日常互动和独立休息都留足空间。|Comb the smooth short coat lightly. Balance regular company with a quiet place to rest.",
+    "marks": [
+      ["eye", "蓝色眼睛|Blue eyes", "双眼始终是蓝色，眼形柔和，外眼角略向上扬。|Blue eyes have a soft outline and a slight upward slant."],
+      ["nose", "圆润楔形|Rounded wedge", "脸部依旧向口鼻收窄，颧骨上方的头顶更圆，口鼻比例适中。|The cheeks taper to a moderate muzzle below a more rounded upper head."],
+      ["paw", "重点色四肢|Pointed limbs", "耳、脸、爪和尾巴都比躯干颜色深，色差随个体而不同。|Darker ears, face, paws and tail contrast with a lighter body to varying degrees."]
+    ]
+  },
+  "colorpoint-shorthair": {
+    "name": "重点色短毛猫|Colorpoint Shorthair",
+    "aliases": "色点短毛 重点色短毛 红重点",
+    "origin": "美国|United States",
+    "coat": "short",
+    "build": "medium",
+    "similar": "siamese",
+    "lead": "修长的暹罗型身段，耳、脸和尾部却可以染上暖橘色，也可以带虎斑或玳瑁花纹。|A long Siamese frame carries red, tortoiseshell or lynx markings on the ears, mask and tail.",
+    "story": "20 世纪中叶，美国繁育者开始扩展暹罗型猫的重点色范围。这里沿用 CFA 的分类，其他协会可能把部分花色归在暹罗猫名下。|In the mid-twentieth century American breeders broadened the range of point colours. This entry follows CFA usage. Other registries may group some of these colours with Siamese.",
+    "mood": "活跃，常主动发声|Active and vocal",
+    "care": "用软刷或稍湿的手带走贴身短毛里的浮毛。安排每日互动，让善于表达的猫有机会参与家庭活动。|A soft brush or slightly damp hand lifts loose hair. Include interactive play in the daily routine.",
+    "marks": [
+      ["ear", "宽耳楔形头|Long wedge", "从鼻尖沿头部两侧向上看，宽大的耳朵延续了笔直的线条。|Broad ears extend the long straight lines from the nose."],
+      ["eye", "蓝色杏仁眼|Blue almond eyes", "无论重点色怎样变化，眼睛保持蓝色并略向上扬。|The almond eyes remain blue across point colours and slant slightly upwards."],
+      ["tail", "多色重点|Point colours", "展品展示红重点色。奶油色、玳瑁色和带虎斑的山猫重点色也很常见。|This portrait shows red points. Other examples include cream, tortoiseshell and striped lynx points."]
+    ]
+  }
+}

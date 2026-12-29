@@ -1,0 +1,138 @@
+{
+  "siberian": {
+    "name": "西伯利亚猫|Siberian",
+    "aliases": "西伯利亚森林猫 西森 西伯利亚",
+    "origin": "俄罗斯|Russia",
+    "coat": "semi",
+    "build": "large",
+    "similar": "norwegian-forest",
+    "lead": "圆弧状的头脸、结实的后腿和层层叠叠的毛，勾出西伯利亚猫厚实的冬装。夏天看上去会清爽许多。|Rounded contours and powerful hind legs sit under a layered winter coat. The same cat looks much lighter in summer.",
+    "story": "俄罗斯的长毛家猫曾在农舍和商铺里捕鼠。它们很早就出现在当地故事中，系统登记和进入海外猫展则晚得多。|Longhaired cats worked as mousers on Russian farms and in shops. They featured in local stories long before formal registries and overseas shows.",
+    "mood": "善于跳跃，喜欢参与活动|Agile and interested in people",
+    "care": "换季时特别留意腋下和后腿的底绒。毛量随季节和个体变化，梳理次数也要跟着调整。|Check under the legs and around the breeches during seasonal moults. Adjust combing to the density of each coat.",
+    "marks": [
+      ["eye", "柔和眼廓|Rounded gaze", "眼睛接近圆形，外侧略高。头脸线条圆润，没有挪威森林猫那样笔直的长鼻梁。|Eyes are nearly round and lift slightly at the outside. The face is softer in profile than a Norwegian Forest Cat."],
+      ["chest", "三层被毛|Triple coat", "长护毛、中间层和细密底绒叠在一起，尤其在冬季显得蓬厚。|Guard hairs, intermediate awn hairs and down form a particularly dense winter coat."],
+      ["paw", "趾间绒毛|Tufted toes", "爪子大而圆，脚趾之间常有毛束伸出，后腿比前腿略高。|Large rounded paws have tufts between the toes. The hind legs are slightly longer than the front legs."]
+    ]
+  },
+  "turkish-angora": {
+    "name": "土耳其安哥拉猫|Turkish Angora",
+    "aliases": "安哥拉 安卡拉",
+    "origin": "土耳其|Türkiye",
+    "coat": "semi",
+    "build": "medium",
+    "similar": "turkish-van",
+    "lead": "轻薄的长毛贴着修长的身体，到了尾巴才散成一束羽毛。白色最有名，也有虎斑、纯黑等许多花色。|A fine coat follows a slender frame and fans out at the tail. White is famous, but black, tabby and many other colours occur.",
+    "story": "安哥拉是土耳其首都安卡拉的旧称。17 世纪已有长毛猫从这一地区传入欧洲的记录，后来当地也开展了白色安哥拉猫的保育。|Angora is an older name for Ankara. Longhaired cats from this region reached Europe by the seventeenth century. A local preservation programme later focused on whites.",
+    "mood": "机敏，爱往高处走|Alert and drawn to heights",
+    "care": "轻薄的单层毛较少缠结，定期梳理尾巴和腿上的饰毛，家中留些可安全攀登的高处。|The fine single coat tangles less easily. Comb the tail and leg fringes and provide secure high perches.",
+    "marks": [
+      ["ear", "高位尖耳|Tall ears", "两耳高高立在头顶，耳尖细，间距比许多圆脸猫更近。|Tall pointed ears sit high and relatively close together."],
+      ["eye", "多样眼色|Varied eye colours", "蓝色、绿色、琥珀色和左右不同的眼色都能见到，并非所有白猫都有异色双眼。|Eyes may be blue, green, amber or odd-coloured. A white coat does not imply odd eyes."],
+      ["tail", "轻盈羽尾|Feathered tail", "长尾从较宽的尾根向末端变细，两侧散开的饰毛轻而细。|A long tapering tail carries silky, fine feathering on both sides."]
+    ]
+  },
+  "exotic": {
+    "name": "异国短毛猫|Exotic Shorthair",
+    "aliases": "异短 加菲猫 异国猫",
+    "origin": "美国|United States",
+    "coat": "short",
+    "build": "mediumLarge",
+    "similar": "persian",
+    "lead": "波斯猫般的圆脸和厚实骨架，配上像绒毯一样的浓密短毛。小耳朵分得很开，鼻子短而宽。|A Persian-like face and sturdy build come wrapped in dense plush. Small ears sit widely apart above a short broad nose.",
+    "story": "20 世纪 50 年代，美国繁育者将波斯猫与美国短毛猫配对。几代选育之后，短毛与波斯猫的体态组合成了独立的展示类型。|Breeders in the United States crossed Persians with American Shorthairs in the 1950s. Later selection paired short fur with Persian type.",
+    "mood": "温和，偶尔兴致勃勃地玩耍|Gentle with bursts of play",
+    "care": "厚底毛在换季时需要多梳。脸部过短可能影响呼吸与眼部健康，持续流泪或呼吸费力应请兽医检查。|Comb more during moults. Very short faces can affect breathing and eyes. Have a vet assess persistent tearing or laboured breathing.",
+    "marks": [
+      ["ear", "小而圆的耳尖|Small round tips", "头顶宽，两耳低而分开，耳尖呈圆弧形。|The broad dome carries low, widely spaced ears with curved tips."],
+      ["nose", "宽短口鼻|Short muzzle", "从侧面看，鼻尖和下巴靠得很近，鼻根有明显的凹折。|The profile has a pronounced break at the nose and a short distance to the chin."],
+      ["chest", "绒毯短毛|Deep plush", "短毛厚而蓬松，离开身体表面，和波斯猫垂落的长毛形成对照。|Dense short fur stands out from the body, unlike the flowing coat of a Persian."]
+    ]
+  },
+  "egyptian-mau": {
+    "name": "埃及猫|Egyptian Mau",
+    "aliases": "埃及斑猫 埃及茂",
+    "origin": "埃及|Egypt",
+    "coat": "short",
+    "build": "medium",
+    "similar": "ocicat",
+    "lead": "醋栗般的浅绿色眼睛下面，深色线条沿着面颊延伸。侧腹的斑点大小不一，排列自由。|Dark lines run along the cheeks below gooseberry-green eyes. Scattered spots vary in size and shape.",
+    "story": "古埃及壁画上能找到带斑的猫，现代埃及猫与它们的直接血缘仍难证实。20 世纪中叶，欧洲和北美的繁育者开始记录现代品系。|Spotted cats appear in ancient Egyptian art, though direct descent is uncertain. The modern breed was documented in Europe and North America during the mid-twentieth century.",
+    "mood": "敏捷，对熟悉的人亲近|Agile and attached to familiar people",
+    "care": "短毛可定期轻梳。提供有遮挡的休息点和能跑跳的空间，让猫自己决定接近新朋友的速度。|Comb lightly. Offer sheltered resting spots and room to run, leaving introductions to new people unhurried.",
+    "marks": [
+      ["eye", "醋栗绿眼|Gooseberry green", "成年猫的眼睛以淡绿色著称，眼角向下延伸出深色纹路。|Pale green eyes are characteristic in adults. Dark lines extend down from the corners."],
+      ["flank", "不规则斑点|Scattered spots", "斑点可能圆、椭圆或不规则，侧身看更容易分辨它们各自的边界。|Individual spots can be round, oblong or irregular. Trace their separate edges on a side view."],
+      ["paw", "后腿较长|Long hind legs", "后腿比前腿长，站立时腰背从肩部向后微微上升。|The hind legs are longer, giving the standing back a slight rise towards the hips."]
+    ]
+  },
+  "oriental": {
+    "name": "东方短毛猫|Oriental Shorthair",
+    "aliases": "东短 东方猫",
+    "origin": "英国|Britain",
+    "coat": "short",
+    "build": "medium",
+    "similar": "siamese",
+    "lead": "宽大的耳朵接着楔形脸，身体从肩膀到尾尖都很修长。与暹罗猫相似的轮廓，可以配上丰富多样的毛色。|Oversized ears continue the wedge of the face. A long Siamese-like outline carries a remarkably wide palette of colours.",
+    "story": "20 世纪 50 年代，欧洲繁育者开始在暹罗型猫中发展更多毛色。东方猫也有长毛类型，这里挑选短毛类型来观察。|From the 1950s European breeders developed new colours on a Siamese frame. Orientals also come in longhair. This exhibit studies the shorthair.",
+    "mood": "健谈，喜欢紧密陪伴|Chatty and sociable",
+    "care": "短而细的毛轻轻擦拭即可。比起长时间梳毛，更需要安排一起玩耍、探索和休息的时间。|A soft cloth smooths the short fine coat. Set aside time for company, exploration and play.",
+    "marks": [
+      ["ear", "大开口耳|Wide ear bases", "耳根很宽，外缘延续楔形头的两条斜线，几乎看不到折角。|The outer edges of very broad ears continue the sides of the wedge without a break."],
+      ["eye", "杏仁眼|Almond eyes", "眼睛斜向鼻梁，常见绿色，白色个体还可能有蓝眼或异色眼。|The eyes slope towards the nose. Green is common, with blue or odd eyes possible in whites."],
+      ["tail", "细长鞭尾|Tapering tail", "尾巴从尾根到末端逐渐收细，视觉上延长了身躯的线条。|A long, fine tail narrows steadily to the tip, extending the lines of the body."]
+    ]
+  },
+  "li-hua": {
+    "name": "中华狸花猫|Chinese Li Hua",
+    "aliases": "狸花猫 中国狸花 中华田园猫 Dragon Li 狸花",
+    "origin": "中国|China",
+    "coat": "short",
+    "build": "medium",
+    "similar": "american-shorthair",
+    "lead": "额上有一个 M，脸颊画着深色条纹。中国家猫中常见的狸花纹，也启发了中华狸花猫的品种选育。|A dark M marks the brow above striped cheeks. The familiar tabby pattern of Chinese domestic cats also inspired a named breed.",
+    "story": "日常说的狸花可以指一种花纹。21 世纪初，国内爱猫者从本土家猫中选育并展示中华狸花猫，英文名也见 Dragon Li。照片中的花纹本身无法证明登记血统。|Li hua can describe a pattern in everyday Chinese. In the early 2000s fanciers exhibited a selection of local cats as Chinese Li Hua or Dragon Li. Markings alone do not establish pedigree.",
+    "mood": "个体差异大，可观察捕猎游戏偏好|Play preferences vary widely",
+    "care": "给短毛定期去浮毛。花色不足以预测性格，熟悉一只猫要看它对游戏、声音和接触的实际反应。|Comb out loose hair. Learn a cat's preferences from its response to play, sound and touch rather than coat pattern.",
+    "marks": [
+      ["eye", "额头 M 纹|Forehead M", "深色条纹从眉上汇入前额，许多其他虎斑猫也有这个记号。|Stripes above the eyes meet on the brow. Many other tabbies share this mark."],
+      ["flank", "鱼骨虎斑|Mackerel stripes", "深色条纹从脊背向腹部伸展，像鱼骨。对照美短展品上更宽的旋涡纹。|Dark stripes run from spine to belly like fish bones. Compare the wide whorls on the American Shorthair exhibit."],
+      ["tail", "环形尾纹|Tail bands", "尾部条纹围成深浅相间的环，末端常收在一截深色尾尖。|Alternating bands ring the tail and often end in a dark tip."]
+    ]
+  },
+  "japanese-bobtail": {
+    "name": "日本短尾猫|Japanese Bobtail",
+    "aliases": "日本截尾 三花 招财猫",
+    "origin": "日本|Japan",
+    "coat": "both",
+    "build": "medium",
+    "similar": "american-bobtail",
+    "lead": "尾巴弯成小小的绒球，每一只的弯折方式都不同。白底上点缀黑色和橘色的三花尤其有名。|The short tail folds into a pompom with a unique shape. The white, black and red tricolour is particularly well known.",
+    "story": "日本古代的绘卷、版画和雕刻里都能见到短尾猫。三花的日文读作 mi-ke，常出现在人们熟悉的招财猫形象里。|Short-tailed cats appear in Japanese scrolls, prints and carvings. The tricolour known as mi-ke often appears in beckoning-cat figures.",
+    "mood": "活泼，喜欢互动游戏|Lively and interactive",
+    "care": "短毛和长毛都可定期轻梳。观察尾巴自然的样子，避免拉伸或试着掰开它的弯折。|Comb either coat gently. Observe the natural curl of the tail without pulling or straightening it.",
+    "marks": [
+      ["ear", "直立耳朵|Upright ears", "耳朵大而直立，间距明显，略朝前方。|Large upright ears stand well apart and point slightly forwards."],
+      ["flank", "三花色块|Mi-ke patches", "三花由白、橘、黑三种色块组成，其他毛色的日本短尾猫也很常见。|White, red and black patches form the mi-ke pattern. Many other colours occur."],
+      ["tail", "绒球短尾|Pompom tail", "弯曲的短尾上，毛朝各个方向展开。转到背后可以看到绒球和尾根。|Hair radiates from a short kinked tail. Turn to the back to find the pompom and its base."]
+    ]
+  },
+  "american-curl": {
+    "name": "美国卷耳猫|American Curl",
+    "aliases": "美卷 反耳 卷耳猫",
+    "origin": "美国|United States",
+    "coat": "both",
+    "build": "medium",
+    "similar": "scottish-fold",
+    "lead": "耳尖像花瓣一样向脑后翻卷，耳内饰毛顺着弧线露出来。侧面最容易看出它与向前折耳的区别。|Ear tips curve backwards like petals, exposing fine furnishings. A profile view separates the curl from a forward fold.",
+    "story": "1981 年，加州一个家庭收留了黑色小母猫舒拉米丝。它向后弯曲的耳形在后代中再次出现，成为美国卷耳猫的起点。|In 1981 a California family took in a black kitten named Shulamith. Her kittens inherited the backward ear curve that founded the breed.",
+    "mood": "爱跟着人，保留好奇心|People-oriented and curious",
+    "care": "梳理细软的毛时避开拉扯耳尖。耳廓基部比一般猫更硬，观察耳朵时不要压折。|Comb the silky coat without pulling at ear tips. The ear base is firm, so avoid bending it during checks.",
+    "marks": [
+      ["ear", "向后卷耳|Backward curl", "幼猫出生时耳朵较直，此后逐渐向后卷，弧度在头几个月还会变化。|Kittens begin with straight ears. The curve develops and changes over the first few months."],
+      ["eye", "核桃形眼|Walnut eyes", "上眼睑轻弯，下眼睑更圆，眼色与毛色并不总是一一对应。|A gently curved upper lid meets a rounder lower one. Eye colour varies across coats."],
+      ["tail", "柔软饰毛|Silky plume", "长毛型的尾巴像一根羽毛，短毛型尾巴上的毛更贴服。|Longhairs carry a soft plume. The shorthair variety has a sleeker tail."]
+    ]
+  }
+}

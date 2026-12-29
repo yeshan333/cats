@@ -1,0 +1,138 @@
+{
+  "devon-rex": {
+    "name": "德文卷毛猫|Devon Rex",
+    "aliases": "德文 德文郡卷毛 小精灵",
+    "origin": "英国|Britain",
+    "coat": "short",
+    "build": "small",
+    "similar": "cornish-rex",
+    "lead": "大耳朵从脸颊两侧展开，颧骨高，鼻尖微翘。顺着背脊看，短绒毛荡起一层层小波浪。|Low butterfly ears, high cheekbones and a short nose frame a pixie face. Soft ripples travel down the back.",
+    "story": "1959 年，英国德文郡一座花园里出生了一只卷毛小公猫。主人给它取名 Kirlee。后来人们发现，它的卷毛遗传方式和邻郡的柯尼斯猫并不相同。|A curly kitten born in a Devon garden in 1959 was named Kirlee. Breeding work showed that his curl differed genetically from the Cornish Rex curl.",
+    "mood": "顽皮，喜欢凑近人|Playful and very social",
+    "care": "用手掌或柔软的布轻轻顺毛，避免用力刷断纤细的毛。提供可以跳上去观察家人的高处。|Stroke the delicate coat with a soft cloth instead of brushing hard. Provide a perch with a good view of the household.",
+    "marks": [
+      ["ear", "低位大耳|Low-set ears", "宽阔的耳根落在头部两侧较低的位置，耳尖向外张开。|Broad ear bases sit low on either side of the head and flare outwards."],
+      ["eye", "宽颧大眼|Wide cheekbones", "两眼间距大，外眼角下方接着突出的颧骨，脸颊在下巴处收窄。|Wide oval eyes sit above prominent cheekbones that taper towards a small chin."],
+      ["flank", "短绒微卷|Short ripples", "背部和身体两侧的毛比较密，摸起来有细软的波浪起伏。|The coat is fuller over the back and flanks, where fine waves are easiest to see."]
+    ]
+  },
+  "norwegian-forest": {
+    "name": "挪威森林猫|Norwegian Forest Cat",
+    "aliases": "挪森 森林猫 Norsk Skogkatt",
+    "origin": "挪威|Norway",
+    "coat": "long",
+    "build": "large",
+    "similar": "maine-coon",
+    "lead": "一条直鼻梁、三角形脸庞，再加上披在肩头的浓密长毛，勾出了北欧森林猫的轮廓。|A straight profile, triangular face and mantle of guard hairs trace the outline of this Nordic cat.",
+    "story": "这个品种来自挪威本地的长毛猫群，早年有在农场捕鼠的记录。北欧传说中替女神拉车的猫，也常被后人联想到它。|The breed grew out of longhaired cats in Norway, many of them farm mousers. It is sometimes linked in folklore to the cats drawing Freyja's chariot.",
+    "mood": "独立，喜欢攀爬|Independent and keen to climb",
+    "care": "换季时厚底绒会大量脱落。用梳子从松散的毛尖慢慢梳向根部，特别检查后腿外侧。|The dense undercoat sheds seasonally. Work gently from the ends towards the roots and check the breeches.",
+    "marks": [
+      ["ear", "三角脸线|Triangular outline", "从下巴向两侧耳根画线，可以勾出近似等边三角形。|Lines from the chin to the outer ear bases outline a near-equilateral triangle."],
+      ["nose", "平直鼻梁|Straight profile", "转到侧面，从眉弓到鼻尖的线条长而平直，鼻根没有明显凹折。|From the side the long line from brow to nose has no strong break."],
+      ["chest", "双层披毛|Double coat", "厚实底绒外覆光滑的长护毛。冬季颈部围毛和后腿的毛裤最显眼。|Smooth guard hairs cover dense underfur. The ruff and breeches are most striking in winter."]
+    ]
+  },
+  "sphynx": {
+    "name": "斯芬克斯猫|Sphynx",
+    "aliases": "无毛猫 加拿大无毛 斯芬克司",
+    "origin": "加拿大|Canada",
+    "coat": "bare",
+    "build": "medium",
+    "similar": "devon-rex",
+    "lead": "远看像没有毛，近看皮肤表面可能覆着一层桃子般的细绒。耳朵、鼻梁和脚上也能见到短毛。|The skin may feel like peach fuzz. Small patches of fine hair can remain on the nose, feet and ears.",
+    "story": "1966 年，加拿大多伦多的一只家猫生下无毛幼猫。这类自然出现的变异和后来发现的其他无毛家系，一起参与了现代品种的形成。|A hairless kitten was born in Toronto in 1966. Naturally occurring hairlessness in this and other lines helped form the modern breed.",
+    "mood": "外向，好奇，爱找暖处|Outgoing and drawn to warmth",
+    "care": "少了厚毛吸收皮脂，皮肤和耳朵需要定期检查。准备温暖的窝，避免长时间曝晒。|Check the skin and ears for oil build-up. Provide warm bedding and protection from prolonged sun exposure.",
+    "marks": [
+      ["ear", "宽大耳廓|Open ears", "耳根开阔而高，内侧几乎看不到浓密耳毛。|Very large ears have open bases and little hair inside."],
+      ["eye", "柠檬形眼|Lemon eyes", "眼睛中段饱满，两端收窄，外眼角略高。|The eye is fullest at the centre and tapers to both corners, with a slight upward tilt."],
+      ["chest", "细绒与褶皱|Fuzz and folds", "前额、颈部和肩头的皮褶很明显，皮肤本身也会呈现不同色块。|Folds collect around the brow, neck and shoulders. The skin itself can show patches of colour."]
+    ]
+  },
+  "abyssinian": {
+    "name": "阿比西尼亚猫|Abyssinian",
+    "aliases": "阿比 深渊猫 阿比西尼亚",
+    "origin": "英国|Britain",
+    "coat": "short",
+    "build": "medium",
+    "similar": "somali",
+    "lead": "一身暖棕色的秘密，藏在每根毛上。单根毛有几段深浅交替的颜色，远看却几乎找不到成片条纹。|Each hair carries bands of dark and light. From a distance they merge into a warm glow with few visible body stripes.",
+    "story": "品种名借用了阿比西尼亚这个旧地名。早期猫展记录来自英国，名字和传说无法单独证明祖先的确切来源。馆内按近代培育地归入英国。|The name refers to historic Abyssinia. Early shows were in Britain, where the modern breed was developed. Its deeper ancestry is less certain.",
+    "mood": "爱动，擅长探索|Busy and inquisitive",
+    "care": "短毛偶尔轻梳即可。安排分层跳台和找食游戏，让好奇心有发挥的地方。|The short coat needs little brushing. Give this explorer climbing levels and food puzzles.",
+    "marks": [
+      ["ear", "杯形耳|Cupped ears", "耳朵大而向前，宽阔的耳根和略圆的耳尖让它看起来随时在听。|Large ears cup forwards from a broad base as though listening closely."],
+      ["eye", "深色眼线|Eye rims", "杏仁形眼睛外缘有一圈深色，外围再衬一圈浅色毛。|Dark lines rim the almond eyes, set off by paler fur just beyond."],
+      ["flank", "单毛分色|Ticking", "背部每根护毛有多段色带，毛尖颜色最深。脊背一线常比两侧更深。|Individual guard hairs carry several bands with a dark tip. The spine is often darker than the sides."]
+    ]
+  },
+  "birman": {
+    "name": "伯曼猫|Birman",
+    "aliases": "圣伯曼 缅甸圣猫 圣缅甸猫",
+    "origin": "法国|France",
+    "coat": "semi",
+    "build": "mediumLarge",
+    "similar": "ragdoll",
+    "lead": "先看深色的脸，再看四只白手套。伯曼猫的后脚跟上，还有两束向上收尖的白色花纹。|Below a dark mask sit four white gloves. Two pointed white laces rise up the backs of the hind feet.",
+    "story": "伯曼猫又叫缅甸圣猫，身世伴着许多寺庙传说。可追溯的现代培育史与 20 世纪初的法国紧密相关。|Also known as the Sacred Cat of Burma, the Birman is surrounded by temple legends. Its documented modern history leads to early twentieth-century France.",
+    "mood": "温柔，愿意参与游戏|Gentle and responsive to play",
+    "care": "丝滑的毛下底绒很少，定期轻梳可带走松毛。留出时间做简单的互动训练。|A light comb removes loose hairs from the silky coat with little underfur. Short interactive games suit the breed.",
+    "marks": [
+      ["eye", "深蓝圆眼|Deep blue eyes", "眼色为蓝色，略圆的眼形与较宽的脸庞相衬。|The blue eyes look almost round in a broad face."],
+      ["chest", "浅色围毛|Pale ruff", "脸部、耳朵和尾巴颜色深，胸前半长的围毛颜色较浅。|Darker ears, face and tail contrast with the pale semi-long ruff."],
+      ["paw", "白手套|White gloves", "四爪都有白色。后脚白斑沿脚跟向上收成尖形，常被称作鞋带。|All four feet are white. Tapering extensions on the back of the hind feet are called laces."]
+    ]
+  },
+  "bombay": {
+    "name": "孟买猫|Bombay",
+    "aliases": "小黑豹 黑豹猫",
+    "origin": "美国|United States",
+    "coat": "short",
+    "build": "medium",
+    "similar": "burmese",
+    "lead": "从鼻头到尾尖一身乌亮，铜金色圆眼睛格外醒目。黑色短毛紧贴着肌肉起伏，像抛过光的缎子。|A jet-black satin coat follows every muscle. Round eyes in gold to copper shine against the dark face.",
+    "story": "名字让人想起印度，培育工作却始于美国肯塔基州。妮基·霍纳选择黑色美国短毛猫和深褐色缅甸猫，希望得到一只像小黑豹的家猫。|In Kentucky, Nikki Horner paired black American Shorthairs with sable Burmese to create a domestic cat with the look of a miniature black panther.",
+    "mood": "亲人，喜欢游戏和膝头|Playful and fond of laps",
+    "care": "用软布轻拭贴身的短毛，安排能一起参与的游戏。纯黑家猫也可能有金眼睛，外观不能确认血统。|Smooth the close coat with a soft cloth and make time for shared play. Many black domestic cats also have gold eyes.",
+    "marks": [
+      ["eye", "铜金大眼|Copper eyes", "双眼圆而分得开，色调从金色到深铜色。|Round, widely spaced eyes range from gold to deep copper."],
+      ["nose", "黑色鼻镜|Black nose", "鼻镜、眼眶边缘和脚垫延续了被毛的黑色。|The nose leather, eye rims and pads echo the black of the coat."],
+      ["flank", "缎面黑毛|Satin black", "细短毛贴伏在身体上，肩背转折处会出现清晰的高光。|Short fine hair lies flat and shows a bright sheen across the shoulders."]
+    ]
+  },
+  "ragamuffin": {
+    "name": "褴褛猫|RagaMuffin",
+    "aliases": "拉加猫 拉格玛芬 褴褛",
+    "origin": "美国|United States",
+    "coat": "semi",
+    "build": "large",
+    "similar": "ragdoll",
+    "lead": "宽阔的胸膛上垂着蓬松的围毛，圆润的脸上有一双核桃形大眼睛。它和布偶猫有一段共同的家族史。|A plush ruff falls over a broad chest below walnut-shaped eyes. This breed shares part of its early history with the Ragdoll.",
+    "story": "20 世纪 90 年代初，一批曾参与布偶猫繁育的美国繁育者另立登记体系，逐渐发展出拥有多种毛色与花纹的褴褛猫。|In the early 1990s, breeders formerly associated with the Ragdoll set up a separate programme in the United States and developed a wider palette of colours.",
+    "mood": "随和，喜欢在人身边|Easygoing and affectionate",
+    "care": "用梳子定期检查长围毛、腋下和尾根。体格厚重，抱起时要托稳身体后半部。|Comb the ruff, underarms and base of the tail. Support the hindquarters when lifting this substantial cat.",
+    "marks": [
+      ["eye", "核桃形眼|Walnut eyes", "上眼睑稍圆，下眼睑的弧度更大。眼色随个体和毛色而异。|The lower lid has a deeper curve than the upper one. Eye colour varies."],
+      ["chest", "宽阔胸膛|Broad chest", "胸部宽厚，半长毛沿着脖子和身体两侧垂下。|A full chest carries semi-long hair that drapes down the neck and sides."],
+      ["tail", "丰厚尾毛|Full brush", "尾根粗壮，尾毛舒展，毛量与身体上的厚毛相呼应。|A substantial base supports a full brush of hair that balances the thick coat."]
+    ]
+  },
+  "scottish-fold": {
+    "name": "苏格兰折耳猫|Scottish Fold",
+    "aliases": "折耳 苏折 高地折耳",
+    "origin": "英国|Britain",
+    "coat": "both",
+    "build": "medium",
+    "similar": "british-shorthair",
+    "lead": "折向前方的耳廓改变了头部的轮廓。影响耳软骨的遗传变异也会影响身体其他部位的软骨与骨骼。|Forward-folding ears change the outline of the head. The same genetic variant also affects cartilage and bone elsewhere.",
+    "story": "1961 年，苏格兰一座农场里的白猫苏西引起了牧羊人威廉·罗斯的注意。她向前折的耳朵可以遗传，同一家系中也会有直耳个体。|In 1961 William Ross noticed Susie, a white farm cat in Scotland. Her forward ear fold was inherited. Related litters can also include straight-eared cats.",
+    "mood": "通常安静，喜欢熟悉的环境|Often quiet in familiar company",
+    "care": "折耳变异与骨软骨发育异常相关，严重程度因个体而异。若出现步态僵硬、回避跳跃或尾部疼痛，应尽快请兽医评估。|The fold variant is linked to osteochondrodysplasia of varying severity. Seek veterinary assessment for stiffness, reluctance to jump or a painful tail.",
+    "marks": [
+      ["ear", "向前折耳|Forward fold", "耳廓向前下方折起，折叠程度因个体而异。请勿用手把耳朵掰直。|The ear folds forward and down to varying degrees. Never force it straight."],
+      ["eye", "圆形眼睛|Rounded eyes", "双眼大而圆，间距宽，和圆润的面颊一起构成头部轮廓。|Large round eyes are set wide apart above full cheeks."],
+      ["tail", "尾部活动|Tail movement", "观察自然走动时尾巴能否灵活摆动。僵直和疼痛值得重视，不要强扭尾巴测试。|Watch natural movement. Stiffness or pain warrants attention. Never bend the tail to test it."]
+    ]
+  }
+}

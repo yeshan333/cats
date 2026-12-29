@@ -1,0 +1,138 @@
+{
+  "singapura": {
+    "name": "新加坡猫|Singapura",
+    "aliases": "新加坡猫 古新加坡猫 Kucinta",
+    "origin": "新加坡|Singapore",
+    "coat": "short",
+    "build": "small",
+    "similar": "abyssinian",
+    "lead": "浅象牙色底毛上洒着棕褐色的细点，一双大眼睛几乎占满小脸。小巧的身体里藏着结实的肌肉。|Brown ticking dusts an ivory ground. Oversized eyes dominate a small face above a compact muscular body.",
+    "story": "新加坡当地把这种猫称为 Kucinta。现代登记品系的早期历史与新加坡和美国都有联系，最初几只猫的来历仍有不同说法。|Known in Singapore as Kucinta, this breed has a modern history linking Singapore and the United States. The earliest cats' origins are debated.",
+    "mood": "爱参与，常主动探索|Curious and outgoing",
+    "care": "贴身短毛很好打理。给小个子准备容易进出的躲藏处和稳固的分层跳台。|The short coat needs little work. Offer snug hiding places and secure stepped perches.",
+    "marks": [
+      ["ear", "宽耳根|Broad ears", "耳朵相对头部很大，入口宽深，耳尖略圆。|The large ears have broad deep openings and slightly rounded tips."],
+      ["eye", "深边大眼|Outlined eyes", "眼睛大而分开，眼睑边缘的深色线条突出眼形。|Large eyes sit well apart, accentuated by dark outlines."],
+      ["flank", "浅褐分色|Sepia agouti", "暖象牙色的毛干上有深棕色带，这种典型花色称为深褐刺鼠色。|Dark brown bands alternate with warm ivory on each hair, a pattern called sepia agouti."]
+    ]
+  },
+  "havana-brown": {
+    "name": "哈瓦那棕猫|Havana Brown",
+    "aliases": "哈瓦那褐猫 棕猫",
+    "origin": "英国|Britain",
+    "coat": "short",
+    "build": "medium",
+    "similar": "burmese",
+    "lead": "浓郁的巧克力色从背部一直延伸到胡须。凑近看，略方的口鼻像从两侧面颊中向前探出来。|Chocolate colour reaches from the back to the whiskers. A distinctive squarish muzzle projects from the cheeks.",
+    "story": "20 世纪 50 年代，英国繁育者尝试培育通体棕色、绿眼睛的猫。后来在北美保留并发展出今天常见的哈瓦那棕猫外形。|British breeders worked towards a solid brown, green-eyed cat in the 1950s. The familiar Havana Brown type continued to develop in North America.",
+    "mood": "机灵，喜欢用爪子探索|Curious and tactile",
+    "care": "软布轻拭就能显出短毛的光泽。把轻小玩具藏进纸盒，给喜欢伸爪探查的猫找点事做。|A soft cloth brings out the gloss. Shallow boxes with toys to fish out offer gentle enrichment.",
+    "marks": [
+      ["eye", "椭圆绿眼|Oval green eyes", "绿色眼睛嵌在棕色脸上，轮廓偏椭圆。|The green eyes are oval against the warm brown face."],
+      ["nose", "突出吻部|Distinct muzzle", "从面颊到胡须垫有明显的收窄，鼻尖和下巴向前伸出。|A break between cheeks and whisker pads sets off a projecting nose and chin."],
+      ["flank", "巧克力毛色|Chocolate coat", "从毛根到毛尖颜色浓郁而均匀，胡须也常是棕色。|The coat is richly coloured from root to tip. Whiskers are typically brown too."]
+    ]
+  },
+  "laperm": {
+    "name": "拉邦卷毛猫|LaPerm",
+    "aliases": "拉波姆 拉勃卷毛 莱波猫 拉邦",
+    "origin": "美国|United States",
+    "coat": "both",
+    "build": "medium",
+    "similar": "selkirk-rex",
+    "lead": "颈边和耳后散着小小的螺旋卷，身体上的毛卷却轻盈松散。不同个体从软波浪到紧密小卷都有。|Ringlets gather around the neck and ears. The airy body coat varies from gentle waves to tight curls.",
+    "story": "1982 年，美国俄勒冈州一座农场里诞生了一只起初没有毛的小猫。几个月后它长出满身卷毛，得到 Curly 这个名字。|A kitten born hairless on an Oregon farm in 1982 grew a curly coat within months. She became known as Curly.",
+    "mood": "好动，喜欢近距离陪伴|Active and fond of company",
+    "care": "先用宽齿梳轻理容易缠结的长毛，再用手指顺出自然卷。长短毛的毛卷都可能随季节改变。|Work through tangles with a wide comb, then shape curls with your fingers. Texture may change with the seasons.",
+    "marks": [
+      ["ear", "耳后小卷|Ear curls", "长毛型的耳后常有一簇簇轻软的卷毛。|Soft curls can form behind the ears, especially on longhairs."],
+      ["chest", "螺旋围毛|Ringlet ruff", "颈部的毛有时卷成独立的小螺旋，拨开能看到疏松的层次。|The neck can show distinct loose corkscrews with air between the layers."],
+      ["tail", "刷状尾毛|Brush tail", "短毛型的尾毛像瓶刷，长毛型尾毛则散成卷曲的羽状。|Shorthair tails resemble bottlebrushes. Longhairs carry a curling plume."]
+    ]
+  },
+  "ocicat": {
+    "name": "奥西猫|Ocicat",
+    "aliases": "奥西豹猫 欧斯亚史烈猫 欧西猫",
+    "origin": "美国|United States",
+    "coat": "short",
+    "build": "mediumLarge",
+    "similar": "bengal",
+    "lead": "拇指印一样的深色斑点沿着身体两侧排开。它的名字来自外形相似的虎猫，家谱里却都是家猫。|Thumbprint spots run along the sides. Named for a resemblance to an ocelot, the Ocicat has domestic ancestors.",
+    "story": "1964 年，美国繁育者尝试在暹罗猫中引入阿比西尼亚猫的分色毛，却意外得到了带斑点的 Tonga。后来的培育还引入了美国短毛猫。|In 1964 an attempt to produce Abyssinian points on Siamese cats yielded a spotted kitten called Tonga. American Shorthairs later contributed to the breed.",
+    "mood": "健壮，爱互动|Athletic and sociable",
+    "care": "短毛只需简单梳理。为善跑善跳的猫准备能加速和转弯的空间，以及稳固的攀爬架。|Light brushing is enough. Provide secure climbing furniture and space to sprint and turn.",
+    "marks": [
+      ["eye", "眼尾细纹|Eye stripes", "深色眼线向耳根方向延伸，额头上有虎斑常见的 M 形。|Dark lines extend towards the ears below a tabby M on the brow."],
+      ["flank", "拇指印斑|Thumbprint spots", "典型斑点内部颜色较实，轮廓清楚。可以和孟加拉猫的双色玫瑰斑对照。|Typical spots have solid centres and well-defined edges. Compare the two-tone rosettes of a Bengal."],
+      ["tail", "深色尾尖|Dark tail tip", "尾巴上有断开或连续的横带，结束在颜色较深的尾尖。|Broken or complete bands end in a darker tip."]
+    ]
+  },
+  "balinese": {
+    "name": "巴厘猫|Balinese",
+    "aliases": "巴厘岛猫 长毛暹罗 巴里猫",
+    "origin": "美国|United States",
+    "coat": "semi",
+    "build": "medium",
+    "similar": "siamese",
+    "lead": "暹罗猫的修长线条，披上一层薄而柔顺的长毛。最明显的变化在尾端，那里展开了细长的羽饰。|Siamese lines show beneath a fine flowing coat. The longest feathering opens out along the tail.",
+    "story": "暹罗猫的猫窝里偶尔有长毛幼猫。美国繁育者在 20 世纪中叶开始保留它们，巴厘这个名字借用了舞者的轻盈形象。|Longhaired kittens appeared in Siamese litters. American breeders developed them in the mid-twentieth century, choosing a name inspired by Balinese dancers.",
+    "mood": "善于表达，喜欢结伴|Expressive and sociable",
+    "care": "细滑单层毛很少板结，轻梳时把尾毛分开慢慢理顺。每天安排能一起参与的游戏。|The single coat tangles little. Gently separate the long tail feathering and provide daily interactive play.",
+    "marks": [
+      ["eye", "蓝色杏仁眼|Blue almond eyes", "清澈的蓝眼睛略向上扬，配着修长的楔形脸。|Clear blue eyes slant gently upwards on a long wedge-shaped face."],
+      ["flank", "丝质单层毛|Silky single coat", "半长毛顺着身体自然垂下，露出肩腰的细长轮廓。|Fine semi-long hair follows the long lines of shoulders and waist."],
+      ["tail", "羽状尾饰|Tail feathering", "毛在尾巴上向两侧散开，能清楚看出与短毛暹罗猫的差别。|Long feathering fans out from the tail, a clear distinction from the Siamese."]
+    ]
+  },
+  "cornish-rex": {
+    "name": "柯尼斯卷毛猫|Cornish Rex",
+    "aliases": "康沃尔卷毛 科尼斯 柯尼斯",
+    "origin": "英国|Britain",
+    "coat": "short",
+    "build": "medium",
+    "similar": "devon-rex",
+    "lead": "纤长的腿托着一条微拱的背线，短毛贴着身体排成整齐的波纹。轻薄的被毛里少了粗长的护毛。|Long legs support a gently arched back. The short coat forms close waves without coarse outer guard hairs.",
+    "story": "1950 年，英国康沃尔郡的农场里出生了一只奶油色卷毛公猫 Kallibunker。它的后代带着相同的波浪短毛，成为这个品种的开端。|Kallibunker, a curly cream male born on a Cornish farm in 1950, passed his rippled coat to his descendants.",
+    "mood": "动作轻快，爱奔跑跳跃|Quick and acrobatic",
+    "care": "细毛不适合频繁用力刷。提供温暖寝具和牢靠的跳台，给喜欢跑跳的猫留出落脚处。|Avoid harsh brushing on the delicate coat. Provide warm bedding and secure landing spots for jumping.",
+    "marks": [
+      ["ear", "高位大耳|Tall ears", "耳朵大且位置较高，衬出细长的蛋形头部。|Large high-set ears emphasise the narrow egg-shaped head."],
+      ["flank", "紧密波纹|Marcel waves", "缺少粗长外层护毛，细短绒毛在背部和两侧排成波浪。|Fine hairs form ripples across back and flanks in the absence of coarse guard hairs."],
+      ["paw", "修长四肢|Fine long legs", "腿细长，腹部向上收起，身体侧影呈弧线。|Long fine legs and a tucked-up abdomen give the profile a distinctive curve."]
+    ]
+  },
+  "tonkinese": {
+    "name": "东奇尼猫|Tonkinese",
+    "aliases": "东京猫 东基尼猫 汤金尼",
+    "origin": "加拿大|Canada",
+    "coat": "short",
+    "build": "medium",
+    "similar": "burmese",
+    "lead": "脸、耳和爪子略深，身体又不像典型重点色那样浅。水貂色东奇尼猫常有一双介于蓝绿之间的眼睛。|The points shade gently into a warmer body. Mink Tonkinese often have eyes somewhere between blue and green.",
+    "story": "现代东奇尼猫由加拿大和美国的繁育者在暹罗猫与缅甸猫的基础上发展。两者之间过渡柔和的体色被称作水貂色。|Breeders in Canada and the United States developed the modern Tonkinese from Siamese and Burmese lines. An intermediate coat contrast is called mink.",
+    "mood": "合群，喜欢回应人声|Sociable and responsive",
+    "care": "换季时用柔软的橡胶刷带走脱毛。给爱互动的猫准备可轮换的玩具和每天的固定陪伴。|A soft rubber brush lifts loose hair during moults. Rotate toys and make company part of each day.",
+    "marks": [
+      ["eye", "水蓝绿眼|Aqua eyes", "水貂色个体常见蓝绿色眼睛，其他色型还可见蓝色或黄绿色。|Minks are known for aqua eyes. Other patterns may have blue or yellow-green eyes."],
+      ["nose", "柔和楔形脸|Modified wedge", "面颊线条从耳根向圆润的口鼻平滑收拢，比暹罗猫的脸短。|Cheeks taper smoothly to a rounded muzzle on a shorter wedge than the Siamese."],
+      ["flank", "水貂色过渡|Mink contrast", "四肢和面罩与身体有色差，边界和深浅过渡比典型重点色柔和。|The mask and limbs remain distinct, with softer contrast against the body than in a pointed coat."]
+    ]
+  },
+  "american-bobtail": {
+    "name": "美国短尾猫|American Bobtail",
+    "aliases": "美国截尾 美短尾 美洲短尾",
+    "origin": "美国|United States",
+    "coat": "both",
+    "build": "mediumLarge",
+    "similar": "japanese-bobtail",
+    "lead": "眉骨清晰，爪子厚实，转到背后还能看见一小截灵活的尾巴。有的直，有的稍稍弯起。|A defined brow and broad paws lead to a short expressive tail. Some tails are straight, others gently curved.",
+    "story": "繁育者从北美多地自然出现短尾的家猫中选择基础个体。美短尾的起点分散在不同家系里，尾巴也各有形状。|Naturally short-tailed domestic cats from multiple North American lines contributed to the breed. Tail shape varies from one cat to the next.",
+    "mood": "亲近家人，喜欢追踪游戏|Companionable and fond of pursuit",
+    "care": "根据毛长安排梳理，换季时多检查厚底绒。用循迹和追逐游戏调动兴趣。|Comb according to coat length and check the undercoat during moults. Try tracking and pursuit games.",
+    "marks": [
+      ["eye", "明显眉弓|Defined brow", "眼睛上沿贴近眉骨，外眼角略斜，神情显得专注。|The upper lids follow a defined brow, giving the gaze an intent expression."],
+      ["paw", "宽厚爪子|Broad paws", "脚爪大而浑圆，趾间可能长出细长的毛束。|Large round feet may carry tufts between the toes."],
+      ["tail", "自然短尾|Natural bobtail", "尾巴清楚可见，通常比普通长尾短得多，形状从直尾到带曲折都有。|A visible, naturally abbreviated tail varies from nearly straight to curved or kinked."]
+    ]
+  }
+}
