@@ -5,6 +5,25 @@ import { Box3, Mesh, Raycaster, Texture, Vector3 } from 'three/webgpu'
 import { sculptCat } from '../src/anatomy.ts'
 import { coats, ids } from '../src/coats.ts'
 import { dispose, startPitch, startYaw } from '../src/display.ts'
+import { Sculpt, ivory, v3 } from '../src/sculpt.ts'
+
+test('an ear and its untextured furnishings keep the third pigment layer at the correct vertices',()=>{
+  const surface=new Sculpt('bare')
+  const up=v3(0,1,0)
+  surface.point(v3(-1,0,0),up,ivory)
+  surface.point(v3(0,1,0),up,ivory,[0,0,0,1,0,0,0,1,100,125,.5,.75])
+  surface.point(v3(1,0,0),up,ivory,[10,20,1,1,50,60,1,1])
+  surface.indices.push(0,2,1)
+  const texture=new Texture()
+  const mesh=surface.mesh(texture)
+  try{
+    const layer=mesh.geometry.getAttribute('mantle')
+    assert.deepEqual([...layer.array],[0,0,0,1, .25,.75,.5,.75, 0,0,0,1])
+    const {uv,coat}=mesh.geometry.attributes
+    assert.ok(Math.abs(uv.getX(2)-.025)<1e-6&&Math.abs(uv.getY(2)-.96)<1e-6)
+    assert.deepEqual([coat.getX(2),coat.getY(2)],[1,1])
+  }finally{dispose(mesh);texture.dispose()}
+})
 
 function meshSignature(cat:import('three/webgpu').Object3D,id:string){
   const digest=createHash('sha256')
@@ -12,8 +31,11 @@ function meshSignature(cat:import('three/webgpu').Object3D,id:string){
     if(!(obj instanceof Mesh))return
     const {attributes,index}=obj.geometry
     assert.ok(attributes.position&&attributes.normal&&attributes.color,id+' missing primary attribute')
+    // The WebGPU renderer binds a buffer once for all its interleaved views.
+    const buffers=new Set()
     for(const name of Object.keys(attributes)){
       const data=attributes[name]
+      buffers.add(data.isInterleavedBufferAttribute?data.data:data)
       assert.equal(data.count,attributes.position.count,id+' '+name)
       const values=data.array as Float32Array
       for(let i=0;i<values.length;i++){
@@ -21,6 +43,7 @@ function meshSignature(cat:import('three/webgpu').Object3D,id:string){
       }
       if(name==='position')digest.update(values)
     }
+    assert.ok(buffers.size<=8,id+' '+obj.name+' requires '+buffers.size+' WebGPU vertex buffers')
     if(index){
       const limit=attributes.position.count
       for(let i=0;i<index.count;i++){

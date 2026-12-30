@@ -54,7 +54,33 @@ export function skull(f:Form,joint:NeckJoint,dye:Dye,density:number,plate?:Textu
     const dx=abs(x)-.5
     return hypot(dx/f.eye,(y-lidSlope*dx)/(f.eye*f.aspect))
   }
-  const hue=(p:Vector3)=>dye.face(v3(p.x*.636,p.y*.61,p.z*.6))
+  // Continue the eye stripes around the cheek in skull coordinates.
+  // A planar projection here turns them into long horizontal streaks.
+  const temple=({x,y,z}:Vector3)=>ramp(.858,.358,z)*ramp(.357,.738,abs(x)/W)
+    *ramp(-1.148,-.451,z)*ramp(-chin*.974,-chin*.584,y)*ramp(crown*.906,crown*.491,y)
+  const root=({x,y,z}:Vector3)=>bell((z+.19)/.392)*bell((y-.306)/.217)*ramp(.421,.813,abs(x)/W)
+  const hue=(p:Vector3)=>{
+    const {x,y,z}=p
+    const c=dye.face(v3(x*.636,y*.61,z*.6))
+    if(!dye.tabby)return c
+    const a=temple(p)
+    if(!a)return c
+    const t=.781-z
+    const phase=sin(21.8*y+6.32*x+3.267*z)
+    const height=y+.016*phase+.011*sin(41.21*x+31.6*y+26.2*z)
+    const top=.017-.232*t+.157*t*t+.039*sin(6.17*t+.371*x)
+    const mid=-.152-.423*t+.245*t*t+.026*sin(8.76*t+.44*x)
+    const bottom=-.263-.483*t+.19*t*t+.059*cos(6.16*t+.167*x)
+    const stripe=(level:number,w:number,end:number)=>bell((height-level)/(w*max(.08,.55+.58*sin(2.512*t+.143))))
+      *ramp(end+.148,end-.184,t)
+    const dark=max(stripe(top,.052,.822),stripe(mid,.074,1.259),stripe(bottom,.043,.886)*.82,
+      .876*stripe(.327-.104*t+.158*sin(t*3.14),.047,.953))
+    const under=bell((height+.40+.351*t)/.205)*ramp(1.48,.181,t)
+    const ridge=bell((height-top+.094)/.077)*ramp(1.157,.667,t)
+    const tint=dye.base.clone().lerp(ivory,.327*under+.162*ridge)
+      .lerp(dye.dark,Math.min(1,dark*1.25)).multiplyScalar(.858+.071*phase+.056*sin(47*y+37*z))
+    return c.lerp(tint,a)
+  }
   const path=(u:number,v:number)=>{
     const y=(v-.5)*2
     const yy=sin(y*(Math.PI*.5-.00005))*(y>0?crown:chin)
@@ -66,22 +92,27 @@ export function skull(f:Form,joint:NeckJoint,dye:Dye,density:number,plate?:Textu
     const {x,y,z}=p
     const dx=abs(x)
     const near=ring(x,y)
-    const side=ramp(.066,.579,z)*ramp(1.054,.793,dx/W)
+    const side=ramp(.113,.665,z)*ramp(1.022,.753,dx/W)
     const earZone=ramp(.49,.921,dx/W)*ramp(-.14,.294,y)
     const strength=side*(1-earZone)*ramp(crown*1.01,crown*.81,y)
     const lid=1-(1-ramp(.62,1.009,near))*ramp(.12,.47,z)
     const gain=(1.073+.115*x)*(1.023-.263*ramp(-chin*.777,-chin,y))
-    const occlusion=1.064-.28*ramp(-chin*.42,-chin,y)
+    const shade=root(p)
+    const occlusion=(1.064-.28*ramp(-chin*.42,-chin,y))*(1-.34*shade)
     const fur=bare?patch(study.chest,.671*z-.308*x+.166*y,-.60-.49*y+.22*x,.68*lid,occlusion*1.122):patch(study.flank,.845*z-.034*x+.187*y+.082*sin(y*4),-.765*y+.167*x-.122*z,
       (.871-.229*(dye.tabby||dye.mask?1:0))*lid,occlusion)
     const world=joint.world(p)
     const meeting=joint.overlap(p,world)
     const nape=max(meeting,ramp(.681,-.363,z)*ramp(.796,.45,y))
+    const t=temple(p)*(dye.tabby?.828:dye.mask?.561:0)*ramp(.864,.071,meeting)
+    fur[2]*=1-t
     return layer(chart(x,y,strength*lid*(1-meeting),gain),fur,
-      joint.nape(world,nape*joint.napeWeight(world.y)))
+      joint.nape(world,nape*joint.napeWeight(world.y)*(1-t)))
   }
-  face.surface(162,106,path,p=>{
+  const across=162,down=106
+  face.surface(across,down,path,p=>{
     const c=hue(p)
+    c.multiplyScalar(1-.29*root(p))
     const lid=ramp(1.04,.69,ring(p.x,p.y))*ramp(.03,.4,p.z)
     return c.lerp(ash,lid*.75).multiplyScalar(1-.26*ramp(-chin*.70,-chin,p.y))
   },p=>{
@@ -94,9 +125,13 @@ export function skull(f:Form,joint:NeckJoint,dye:Dye,density:number,plate?:Textu
     const volume=f.long?1.71:.91
     const w=front*(cut*(.183+.59*cheek+.29*ramp(.24,crown,y)+volume*bib)+lips)+(.64+.48*bib)*(1-front)
     const direction=v3(x*(.792+.112*sin(y*24))*front,(.96*ramp(-.25,.35,y)-.57-bib*.85)*front-.77*(1-front),-.346)
-    return direction.normalize().multiplyScalar(w/size)
-  },4900*size*size,false,chartFace,joint.head)
-  const cranium=face.mesh(plate)
+    const t=temple(p)
+    direction.z-=.705*t
+    const fringe=root(p)
+    direction.y+=t*(.334+.211*sin(8*y+2.736*z))+1.586*fringe
+    return direction.normalize().multiplyScalar((w+.204*t+(f.long?.346:1.194)*fringe)/size)
+  },5800*size*size,false,chartFace,joint.head)
+  const cranium=face.mesh(plate,{count:(across+1)*(down+1),flow:joint.nap})
   cranium.name='Skull, jaw and whisker pads'
   head.add(cranium)
   const eyes:Group[]=[],tufts:Group[]=[]

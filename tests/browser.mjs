@@ -39,6 +39,13 @@ await context.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{val
 const page=await context.newPage()
 function monitor(p){
   p.on('pageerror',e=>errors.push(String(e)))
+  // Pipeline validation can reject only some draw calls while the canvas
+  // still contains a visible tail and eyes. This need not throw a JS error.
+  p.on('console',m=>{
+    if(/GPUValidationError|render pipeline creation failed|invalid renderpipeline|GL_INVALID_OPERATION/i.test(m.text())){
+      errors.push(m.text().slice(0,360))
+    }
+  })
   p.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())})
   p.on('requestfailed',r=>{
     if(!/aborted|cancelled|canceled|interrupted/i.test(r.failure()?.errorText||''))errors.push(r.url()+' '+r.failure()?.errorText)
@@ -193,6 +200,7 @@ try{
   await wait('.hint')
   assert.equal(await page.locator('.poster').isVisible(),false)
   const frame0=await frame()
+  assert.deepEqual(errors,[])
   assert.ok(frame0.filter(x=>x<145).length>2700,'3D render was empty')
   await shot('model')
   const stage=await page.locator('.canvas-hit').boundingBox()

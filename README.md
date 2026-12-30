@@ -25,9 +25,11 @@
 
 ## 近看三维猫像
 
-在[转台短片](https://felis-museum.surge.sh/turntable.mp4)中，布偶、缅因和孟加拉豹猫先转一圈，随后镜头移到眼睛。下面的[版本对照图](https://felis-museum.surge.sh/sculptures.webp)左列取自 1.0 的实际预览，其余三列由 1.1 的网格直接渲染。
+在[转台短片](https://felis-museum.surge.sh/turntable.mp4)中，布偶、缅因和孟加拉豹猫先转一圈，随后镜头移到眼睛。下面的[版本对照图](https://felis-museum.surge.sh/sculptures.webp)左列取自 1.0 的实际预览，其余三列由 1.1.1 的网格直接渲染。
 
 [![四个品种的初版全身、新版全身、侧面与面部特写](docs/sculptures.webp)](https://felis-museum.surge.sh/?cat=bengal&mode=model)
+
+[1.1.0 与 1.1.1 的侧脸对照](docs/profiles.webp)使用相同机位和同一张肖像，依次展示孟加拉豹猫的颊纹、缅因猫的颈毛、俄罗斯蓝猫的毛流，以及折耳和卷耳的轮廓。
 
 ### 模型怎样生成
 
@@ -35,7 +37,7 @@
 
 - **肖像**着重表现逆光下的毛边、胡须、眼神和被毛层次。点标记可以跳到对应局部，拖动放大镜继续看。原始提示词和逐品种描述保存在 [portraits.json](docs/portraits.json)。
 - **形体**来自每只猫的[解剖标记](src/specimens.ts)。双眼的位置和鼻头共同确定面部纹理的方向与尺度。程序结合 11 套[头脸比例](src/proportions.ts)和每张肖像上的轮廓、耳尖、下颌、肘腕位置，生成[颅面、眼球、眼睑](src/skull.ts)与[耳廓](src/ears.ts)。[躯干](src/trunk.ts)把肩胸、前腿、臀部和脚趾融合为一张连续曲面，头、耳和尾巴可独立活动。
-- **被毛**沿曲面生长。[毛发生成器](src/sculpt.ts)按三角形面积分配毛根，用逐渐收细的毛束表现绒毛和针毛。卷毛会沿螺旋曲线成束生长，光泽跟着毛流变化。孟加拉豹猫的[玫瑰斑](src/rosettes.ts)沿身体表面分布。无毛猫单独计算肩颈和膝部褶皱。
+- **被毛**沿曲面生长。[毛发生成器](src/sculpt.ts)按三角形面积分配毛根，用逐渐收细的毛束表现绒毛和针毛。头部和颈部共用一套[细绒毛纹理](src/down.ts)，眼角的条纹沿脸颊向后收窄。卷毛沿螺旋曲线生长，光泽跟着毛流变化。孟加拉豹猫的[玫瑰斑](src/rosettes.ts)沿身体表面分布。无毛猫单独计算肩颈和膝部褶皱。
 - **还原范围**以每个品种的一幅 AI 肖像为依据。头部深度、背部斑纹和遮挡区域由程序推算，没有采集活体三维扫描数据。
 - **实拍**来自不同摄影者，保留个体差异。协会对同一品种的名称、历史和毛长划分有时不同。肖像和雕像只呈现其中一个例子。特征图谱按外形组织，不能用于推断血缘。个体的健康和照护问题请咨询兽医。
 
@@ -47,12 +49,12 @@
 
 在 ThreeRT 的 **Add from GitHub** 中粘贴 `https://github.com/yeshan333/cats`，或在已安装客户端的设备打开 `threert://github.com/yeshan333/cats`。客户端根据 [threert.json](threert.json) 读取[运行包清单](https://felis-museum.surge.sh/threert/v1/files.json)。详见 [ThreeRT 的项目格式](https://github.com/meshy-dev/ThreeRT/blob/bac447f4f013fa8500d1282de91352b04f37c230/docs/PROJECTS.md)。
 
-| 1.1.0 | 用法 |
+| 1.1.1 | 用法 |
 | --- | --- |
-| [离线网页版](https://github.com/yeshan333/cats/releases/download/v1.1.0/FelisMuseum-web.zip) | 解压并打开 `index.html`。请保留旁边的脚本和素材目录。访问外部资料需要联网。 |
-| [macOS 桌面开发版](https://github.com/yeshan333/cats/releases/download/v1.1.0/FelisMuseum-Desktop-macOS-arm64.zip) | Apple 芯片 Mac，保留完整目录，运行 `FelisMuseum-Desktop/threert-hybrid`。本地签名，未经 Apple 公证。 |
-| [ThreeRT 运行包](https://github.com/yeshan333/cats/releases/download/v1.1.0/FelisMuseum-ThreeRT.zip) | 供支持 hybrid 的 ThreeRT 宿主使用，含 `files.json`、脚本、素材和许可声明。 |
-| [SHA256SUMS](https://github.com/yeshan333/cats/releases/download/v1.1.0/SHA256SUMS) | 在三个压缩包的同一目录运行 `shasum -a 256 -c SHA256SUMS`。 |
+| [离线网页版](https://github.com/yeshan333/cats/releases/download/v1.1.1/FelisMuseum-web.zip) | 解压并打开 `index.html`。请保留旁边的脚本和素材目录。访问外部资料需要联网。 |
+| [macOS 桌面开发版](https://github.com/yeshan333/cats/releases/download/v1.1.1/FelisMuseum-Desktop-macOS-arm64.zip) | Apple 芯片 Mac，保留完整目录，运行 `FelisMuseum-Desktop/threert-hybrid`。本地签名，未经 Apple 公证。 |
+| [ThreeRT 运行包](https://github.com/yeshan333/cats/releases/download/v1.1.1/FelisMuseum-ThreeRT.zip) | 供支持 hybrid 的 ThreeRT 宿主使用，含 `files.json`、脚本、素材和许可声明。 |
+| [SHA256SUMS](https://github.com/yeshan333/cats/releases/download/v1.1.1/SHA256SUMS) | 在三个压缩包的同一目录运行 `shasum -a 256 -c SHA256SUMS`。 |
 
 ## 本地开发
 
@@ -70,7 +72,7 @@ npm run dev
 1. 在 [data](data) 下的 `breeds-*.json` 修改档案。双语字段按「简体中文|English」保存。调整 [collection.ts](src/collection.ts) 的主题和来源后，运行 `npm run locale` 更新繁体字形和拼音索引。
 2. 更新肖像时，将透明 PNG 按品种标识命名，运行 `node scripts/gallery.mjs 原图目录 ragdoll`。一并核对[解剖标记和毛色采样区](src/specimens.ts)、[观察点](src/anchors.ts)、[提示词](docs/portraits.json)和实拍[署名表](data/credits.json)。新增品种时也要同步更新馆藏编号、总数、主题与检索测试。
 3. 调整 [3D 参数](src/coats.ts) 后，使用本机 Chrome 运行 `npm run portraits` 重建静态预览。`npm run build && node scripts/screenshots.mjs` 从离线版重新截取本页的四张界面截图。
-4. 用 `node scripts/portraits.mjs --preview --lids ragdoll bengal` 在 `.artifacts/poses/` 生成多角度和眨眼预览。执行 `npm run showcase` 重建对照图，需要本地有 `v1.0.0` 标签。用 `npm run showcase -- --film` 生成 12 秒无声 MP4，需要支持 libx264 的 FFmpeg，可用 `FFMPEG` 指定路径。
+4. 用 `node scripts/portraits.mjs --preview --lids ragdoll bengal` 在 `.artifacts/poses/` 生成多角度和眨眼预览。执行 `npm run showcase` 重建对照图，需要本地有 `v1.0.0` 标签。加上 `-- --profiles` 还会读取 `v1.1.0` 的模型代码，重建五个品种的侧脸对照图。用 `npm run showcase -- --film` 生成 12 秒无声 MP4，需要支持 libx264 的 FFmpeg，可用 `FFMPEG` 指定路径。
 
 ### 验证
 
@@ -85,7 +87,7 @@ npm run test:models -- --mobile
 
 `verify` 检查本地化、TypeScript、馆藏数据、图像透明通道、标注落点和 48 尊猫像的实际网格，然后构建并用 Chrome 操作展厅。使用系统 Chrome，或先用 `npx playwright-core install chromium` 安装 Chromium 并设置 `CHANNEL=chromium`。浏览器测试涵盖六种窗口宽度、图像缩放、旋转与复位、搜索、收藏、对比、历史记录、分享地址和测验。Chrome 还会模拟双指从特征标记和猫身同时起手的手势。HTTP 测试会延迟和中断单张贴图请求，检查换猫和失败恢复。浏览器测试均在无头模式运行。
 
-`test:models` 在同一个渲染器中依次切换 48 个品种，检查全身、面部画面和标记点击位置。每个全身画面都与 48 张独立预览进行匹配，检查最接近的参考图是否属于该品种。默认检查离线包，设置 `BASE_URL` 可检查线上站点。`--mobile` 使用 320 像素宽的模拟视口。
+`test:models` 在同一个渲染器中依次切换 48 个品种，检查全身、面部画面和标记点击位置。面部特写会检查暹罗猫的两只耳朵是否都绘制出来。每个全身画面都与 48 张独立预览进行匹配，检查最接近的参考图是否属于该品种。默认检查离线包，设置 `BASE_URL` 可检查线上站点。`--mobile` 使用 320 像素宽的模拟视口。
 
 ### 构建与发布
 

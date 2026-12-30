@@ -2,7 +2,7 @@
 // meshes. Render each exposure with the same Display used by the exhibit.
 import { execFileSync } from 'node:child_process'
 import { mkdir,readFile,writeFile } from 'node:fs/promises'
-import { resolve } from 'node:path'
+import { basename,resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { chromium } from 'playwright-core'
 import { build } from 'esbuild'
@@ -20,12 +20,24 @@ const fps=24,frames=12*fps
 if(film)execFileSync(ffmpeg,['-version'],{stdio:'ignore'})
 await mkdir(root,{recursive:true})
 const uri=(bytes,type='webp')=>'data:image/'+type+';base64,'+bytes.toString('base64')
-const scene=await build({stdin:{resolveDir:process.cwd(),contents:`
+const options={stdin:{resolveDir:process.cwd(),contents:`
   import { Display, field, middle, startPitch, startYaw, portraitFrame } from './src/display.ts'
   import { loadPlate } from './src/plate.ts'
   const view=new Display(document.querySelector('canvas'),false,true)
   globalThis.begin=view.init()
   globalThis.prepare=async([id,url])=>view.model(id,1,await loadPlate(id,url))
+  globalThis.detail=([yaw,lift,span])=>{
+    const f=view.current.form
+    view.pitch=.066
+    view.yaw=yaw
+    view.zoom=1
+    const mx=f.headX*Math.cos(yaw)+f.headZ*Math.sin(yaw)
+    const mz=f.headZ*Math.cos(yaw)-f.headX*Math.sin(yaw)
+    view.center.set(mx,f.headY+lift,mz)
+    view.resize({width:960,height:808,x:480,y:412,unit:960/span},1)
+    view.draw()
+    return view.renderer.domElement.toDataURL()
+  }
   const ease=t=>t<=0?0:t>=1?1:t*t*(3-2*t)
   globalThis.render=([kind,index,seconds])=>{
     const {form:f,blink}=view.current
@@ -53,7 +65,8 @@ const scene=await build({stdin:{resolveDir:process.cwd(),contents:`
     view.draw()
     return view.renderer.domElement.toDataURL(movie?'image/jpeg':'image/png',.978)
   }
-`},platform:'browser',bundle:true,write:false,format:'iife'})
+`},platform:'browser',bundle:true,write:false,format:'iife'}
+const scene=await build(options)
 const browser=await chromium.launch({channel:process.env.CHANNEL||'chrome',headless:true,args:['--enable-unsafe-swiftshader']})
 try{
   const page=await browser.newPage()
@@ -140,6 +153,56 @@ try{
       .label b{font-size:33px}
     `)
     await sharp(sheet).webp({quality:94,smartSubsample:true}).toFile('docs/sculptures.webp')
+    if(process.argv.includes('--profiles')){
+      // Render the tagged implementation with the same camera and full
+      // gallery plate as the current code. No screenshots from the user.
+      const baseline=await build({...options,plugins:[{
+        name:'previous-sculpture',
+        setup(b){
+          b.onLoad({filter:/\/src\/[^/]+\.ts$/},({path})=>{
+            if(!path.startsWith(resolve('src')+'/'))return
+            return {contents:execFileSync('git',['show','v1.1.0:src/'+basename(path)]),loader:'ts',resolveDir:resolve('src')}
+          })
+        }
+      }]})
+      const before=await browser.newPage()
+      before.on('pageerror',err=>errors.push(err))
+      before.on('console',msg=>{if(msg.type()==='error')errors.push(new Error(msg.text().slice(0,210)))})
+      await before.setContent('<canvas></canvas>')
+      await before.addScriptTag({content:baseline.outputFiles[0].text})
+      await before.evaluate(()=>window.begin)
+      const exhibits=[
+        ['bengal','眼角与颊纹',-2.18,.154,1.91],
+        ['maine-coon','颈毛与耳簇',.525,.199,2.033],
+        ['russian-blue','头颈的毛流',-2.122,.167,1.943],
+        ['scottish-fold','向前折下的耳廓',-1.685,.137,1.936],
+        ['american-curl','向后弯的耳尖',.337,.203,1.986],
+      ]
+      const comparisons=[]
+      for(const [id,topic,...camera] of exhibits){
+        const file='assets/gallery/'+id+'.webp'
+        const plate=await readFile(file)
+        if(!plate.equals(execFileSync('git',['show','v1.1.0:'+file],{maxBuffer:8e6})))throw Error('Different source plate for '+id)
+        const cells=[]
+        for(const scene of [before,page]){
+          await scene.evaluate(args=>window.prepare(args),[id,uri(plate)])
+          const png=await scene.evaluate(args=>window.detail(args),camera)
+          cells.push('<img src="'+png+'">')
+        }
+        if(errors.length)throw errors[0]
+        comparisons.push('<section><div>'+name(id)+'<div class="topic">'+topic+'</div></div>'+cells.join('')+'</section>')
+      }
+      await before.close()
+      const caption='<section class="legend"><span>局部观察</span><span>1.1.0</span><span>1.1.1</span></section>'
+      const detail=await paper(1584,102+80+exhibits.length*518+20,header+caption+comparisons.join(''),`
+        section{grid-template-columns:280px repeat(2,595px);height:518px}
+        .legend{font:600 27px DM,sans-serif}
+        .label{gap:8px}
+        .topic{color:var(--soft);margin-top:26px;font-size:23px;font-weight:500}
+        section img,section img:last-child{width:575px;height:484px;border-radius:26px;object-fit:cover}
+      `)
+      await sharp(detail).webp({quality:94,smartSubsample:true}).toFile('docs/profiles.webp')
+    }
   }
 }finally{await browser.close()}
 if(film){
@@ -148,5 +211,5 @@ if(film){
   layers.push('[cat0][cat1][cat2]hstack=inputs=3[turn]','[3:v][turn]overlay=0:98:shortest=1,format=yuv420p[scene]')
   execFileSync(ffmpeg,['-v','error','-y',...sources,'-loop','1','-framerate',String(fps),'-i',resolve(root,'plate.png'),
     '-filter_complex_threads','1','-filter_complex',layers.join(';'),'-map','[scene]','-frames:v',String(frames),
-    '-c:v','libx264','-threads','2','-preset','slow','-crf','22','-movflags','+faststart','-an','docs/turntable.mp4'],{stdio:'inherit'})
+    '-c:v','libx264','-threads','2','-preset','slow','-crf','23','-movflags','+faststart','-an','docs/turntable.mp4'],{stdio:'inherit'})
 }

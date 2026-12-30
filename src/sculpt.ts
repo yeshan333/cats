@@ -1,6 +1,10 @@
-import { BufferGeometry, Color, Mesh, MeshLambertNodeMaterial, Vector3 as V, type Texture } from 'three/webgpu'
+import {
+  BufferGeometry, Color, InterleavedBuffer, InterleavedBufferAttribute,
+  Mesh, MeshLambertNodeMaterial, Vector3 as V, type Texture,
+} from 'three/webgpu'
 import { attribute, mix as blend, texture, modelNormalMatrix, normalView, positionViewDirection, vec3 } from 'three/tsl'
 import { Channels, Triangles } from './streams.ts'
+import { fineFur, type Nap } from './down.ts'
 import type { Fur } from './coats.ts'
 
 export const TAU = Math.PI * 2
@@ -52,8 +56,7 @@ export class Sculpt {
   positions=new Channels(3)
   normals=new Channels(3)
   colours=new Channels(3)
-  uv=new Channels(2)
-  coat=new Channels(2)
+  primary=new Channels(4)
   ground=new Channels(4)
   mantle=new Channels(4)
   fibres=new Channels(4)
@@ -79,11 +82,16 @@ export class Sculpt {
       if(d)this.fibres.push(d.x,d.y,d.z,Math.min(1,gain*.91))
       else this.fibres.push(0,-1,0,0)
     }
-    this.uv.push(t[0]/400,1-t[1]/500)
-    this.coat.push(t[2],t[3]*gain)
+    this.primary.push(t[0]/400,1-t[1]/500,t[2],t[3]*gain)
     if(t.length!==4)this.ground.push(t[4]/400,1-t[5]/500,t[6],t[7]*gain)
     else this.ground.push(0,0,0,1)
-    if(t.length===12)this.mantle.push(t[8]/400,1-t[9]/500,t[10],t[11]*gain)
+    // One draw can contain a layered ear and untextured ear hairs. A
+    // missing attribute entry on either part invalidates the entire mesh.
+    if(t.length===12){
+      const previous=this.positions.length/3-1
+      while(this.mantle.length<previous*4)this.mantle.push(0,0,0,1)
+      this.mantle.push(t[8]/400,1-t[9]/500,t[10],t[11]*gain)
+    }else if(this.mantle.length)this.mantle.push(0,0,0,1)
     return this.positions.length/3-1
   }
   private grow(a: Vertex,b: Vertex,c: Vertex, density: number, comb: Comb) {
@@ -279,7 +287,7 @@ export class Sculpt {
       return bisect(frames[i]).lerp(bisect(frames[i+1]),f)
     },tint,comb,density,false,chart)
   }
-  mesh(plate?:Texture) {
+  mesh(plate?:Texture,nap?:Nap) {
     const geometry = new BufferGeometry()
     geometry.setAttribute('position',this.positions.finish())
     geometry.setAttribute('normal',this.normals.finish())
@@ -287,8 +295,12 @@ export class Sculpt {
     geometry.setIndex(this.indices.finish(geometry.attributes.position.count))
     const material=new MeshLambertNodeMaterial()
     if(plate){
-      geometry.setAttribute('uv',this.uv.finish())
-      geometry.setAttribute('coat',this.coat.finish())
+      // Keep the UVs and their blend weight/gain in one 16-byte record.
+      // With all three swatches, fibres and down this uses eight vertex
+      // buffers, the default limit on WebGPU devices.
+      const primary=new InterleavedBuffer(this.primary.finish().array,4)
+      geometry.setAttribute('uv',new InterleavedBufferAttribute(primary,2,0))
+      geometry.setAttribute('coat',new InterleavedBufferAttribute(primary,2,2))
       geometry.setAttribute('ground',this.ground.finish())
       const sample=texture(plate)
       const coat=attribute('coat','vec2')
@@ -301,7 +313,8 @@ export class Sculpt {
         const outer=texture(plate,mantle.xy)
         under=blend(under,outer.rgb.mul(mantle.w),outer.a.mul(mantle.z))
       }
-      const albedo=blend(under,sample.rgb.mul(coat.y),sample.a.mul(coat.x))
+      const colour=blend(under,sample.rgb.mul(coat.y),sample.a.mul(coat.x))
+      const albedo=nap&&this.fur!=='bare'?colour.mul(fineFur(geometry,nap)):colour
       material.colorNode=albedo
       if(this.fibres.length){
         geometry.setAttribute('fibre',this.fibres.finish())

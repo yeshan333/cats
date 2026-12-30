@@ -27,14 +27,14 @@ function relief(x:number,y:number,z:number){
     const ridge=cos(t)
     return .34*sin(t)-max(0,ridge)**3+.23
   }
-  const neck=fold(38*(y-.554*x+.088*sin(6*x-2.4*z)+.22*z*z)+1.49*cos(8*y))
+  const neck=fold(34.6*(y-.411*x+.109*sin(6*x-2.4*z)+.22*z*z)+1.746*cos(8.36*y+1.11*x))
   const chest=fold(38*(a+.32*y-.24*z)+1.235*sin(7*a+6*y))
-  const knee=fold(49*(.82*y+.394*z+.182*z*z+.32*a)+1.213*sin(5*y+z))
-  const arm=fold(72*y+1.417*sin(5*y)+3*z+1.217*x)
+  const knee=fold(42*(.91*y+.611*z+.126*z*z+.26*a)+1.978*sin(6.148*y+1.99*z+1.04*a))
+  const arm=fold(68*y+1.712*sin(7*y+2*z)+5.415*z+3.217*x)
   return .0092*neck*bell((y-2.119)/.309)*ramp(-.251,.328,z)
     +.0129*chest*bell((y-1.462)/.431)*ramp(.801,1.062,z)
-    +.0127*knee*bell((y-.695)/.41)*bell((z-.147)/.499)*ramp(.431,.592,a)
-    +.0032*arm*bell((y-.348)/.22)*ramp(.652,.826,z)
+    +.0119*knee*bell((y-.705)/.367)*bell((z-.191)/.452)*ramp(.431,.592,a)
+    +.0023*arm*bell((y-.348)/.22)*ramp(.652,.826,z)
 }
 function parting(x:number,y:number,z:number){
   const angle=Math.atan2(x,z-.524)
@@ -122,7 +122,7 @@ export function torso(f:Form,joint:NeckJoint,dye:ReturnType<typeof paints>,densi
   mesh.points.forEach((p,i)=>joint.necks(p,mesh.normals[i]))
   const foreleg=(p:Vector3)=>{
     const h=p.y/H
-    return ramp(1.632,.995,h)*ramp(.447,.648,p.z)
+    return ramp(1.586,1.114,h)*ramp(.447,.648,p.z)
   }
   const spotted=s.paint==='rosette'||s.paint==='mau'
   const markings=spotted?scatteredSpots(s,mesh.points,mesh.normals):undefined
@@ -179,23 +179,29 @@ export function torso(f:Form,joint:NeckJoint,dye:ReturnType<typeof paints>,densi
     const sign=x<0?-1:1
     const leg=foreleg(p)
     const u=x/(width*B),v=(z*2-back-front)/(front-back)
-    const cover=ramp(.192,.872,v)*ramp(.476,1.161,h)
+    const cover=ramp(.192,.872,v)*ramp(.729,1.337,h)
     const topShade=ramp(throat-.246,headY-.093,y)
     const between=bell(x/.174)*bell((z-.798)/.352)*ramp(1.31,.92,h)
     const under=bell((z-.461)/.26)*bell((h-.596)/.612)
     const cleft=bell((z+.02+.73*(h-.714)**2)/.343)*bell((x-sign*.582*B)/.159)
     const shadow=(1-.436*topShade-.398*exp(-13*y)-.234*between-.243*under-.14*cleft)
       *(1-.164*ramp(-.21,-.812,n.y))
-    const lock=long?(.093+.326*bib(y))*cos(parting(x,y,z))+.079*sin(43*x+sin(8*y)):
+    const lock=long?(.099+.436*bib(y))*cos(parting(x,y,z))+.079*sin(43*x+sin(8*y)):
       .022*sin(34*x+1.02*sin(8*y)+.44*cos(18*y+8*x))
     const elevated=.982+.092*x+.146*ramp(-.2,.92,n.x)
     const gain=(elevated+lock)*shadow
     // Use different charts for the sternum, sides and paws. Only coverage
     // is interpolated at the shoulder: averaging the UVs themselves would
     // drag the stripes of the forearm over the rib cage.
-    const x0=u*.819+.042*sin(y*7.4+sin(x*7.1))
-    const y0=(throat-.521-y)*1.192+.093*x*x+.056*sin(6*x)
-    const chestLight=long?1.391:1.102
+    // Use the lower jaw and elbow heights to place the first collar
+    // stripe. Continue past each end so the pattern never stalls.
+    const x0=.931*u+.178*(1-clamp(v))+.044*sin(y*7.4+sin(x*7.1))
+    const start=study.chin+7
+    const extent=study.leg[1]-start
+    const shift=(start-study.chest[1])/study.chest[3]
+    const factor=max(1.273,min(2.473,extent/study.chest[3]/(throat-1.348*H)))
+    const y0=min(-.66,max(-1.018,shift))+factor*(throat+.042-y)+.109*u*u+.067*sin(6*x)+.086*(1-v)
+    const chestLight=long?1.413:1.152
     const primary=patch(study.chest,x0,y0,cover*.986,gain*chestLight)
     const [a,b,c,d,radius]=sign>0?study.leg:
       [study.far[0],study.leg[1],study.far[1],study.far[2],study.leg[4]*.78]
@@ -211,7 +217,8 @@ export function torso(f:Form,joint:NeckJoint,dye:ReturnType<typeof paints>,densi
     // Carry the wrist down over a rounded instep. The last few millimetres
     // of texture run from the carpus to the toes, not straight down the limb.
     const xArm=a+(c-a)*t+radius*wx
-    const yArm=b+(d-b)*t+2.381*around
+    const bend=(5.551+4.136*sin(t*13.43))*around+2.136*sin(4.57*radial+9*t)
+    const yArm=b+(d-b)*t+(bare?2.38*around:bend*ramp(0,.137,t)*ramp(1,.862,t))
     const xPaw=c+radius*sign*(5.39*toeX-.178*around)
     const yPaw=d+min(27,study.shape[3]-d-5)*(ramp(.222,.025,y/R)*.628+.315*ramp(.871,1.174,z))
     const socks=s.paint==='gloves'||s.paint==='shoe'?ramp(.261,.169,y+.009*sin(17*x)):0
@@ -261,7 +268,7 @@ export function torso(f:Form,joint:NeckJoint,dye:ReturnType<typeof paints>,densi
     if(long){
       const angle=Math.atan2(p.x,p.z-.524)
       const phase=parting(p.x,p.y,p.z)
-      const converge=(.939*sin(phase)+.196*sin(phase*2))*ruff
+      const converge=(.875*sin(phase)+.291*sin(phase*2))*ruff
       flow.x-=cos(angle)*converge
       flow.z+=sin(angle)*converge
       flow.z+=.417*ruff*sin(7*p.y+cos(4*angle))
@@ -270,7 +277,16 @@ export function torso(f:Form,joint:NeckJoint,dye:ReturnType<typeof paints>,densi
     return flow.normalize().multiplyScalar(strength*(1-.723*toe)*locks)
   },long?4810:3970,dress)
   body.positions.transform(1,y=>max(.001,y))
-  const trunk=body.mesh(plate)
+  const trunk=body.mesh(plate,{count:mesh.points.length,flow:(x,y,z,i)=>{
+    if(y>headY-.655){
+      const q=joint.local(mesh.points[i])
+      const coords=joint.nap(q.x,q.y,q.z)
+      coords[2]*=ramp(headY-.655,headY-.495,y)
+      return coords
+    }
+    const a=x-.707*Math.tanh(5*x)*z+.084*y+.052*sin(5.916*y+6*x)
+    return [.54*y-.127*z,1.146*a+.117*sin(3.081*y-2.045*z),.741*ramp(headY-.655,headY-.864,y)]
+  }})
   trunk.name='Torso, mantle, haunches and paws'
   return {trunk,paws}
 }

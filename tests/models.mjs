@@ -44,6 +44,20 @@ async function shot(id,face){
   await waitFrame()
   const box=await page.locator('.canvas-hit').boundingBox()
   const frame=await page.screenshot({clip:box})
+  if(face&&id==='siamese'){
+    // The ears have a dark colour point, a transition into the nape and
+    // untextured furnishings in the same draw call. Probe each ear *above*
+    // the skull. A dropped ear mesh otherwise leaves a plausible face.
+    const {width,height}=await sharp(frame).metadata()
+    const span=Math.min(height,width*1.12),radius=Math.round(.041*span)
+    for(const [side,u,v] of [['left',-.202,-.267],['right',.255,-.172]]){
+      const left=Math.round(width*.5+span*u)-radius
+      const top=Math.round(height*.485+span*v)-radius
+      const ear=await sharp(frame).extract({left,top,width:radius*2,height:radius*2}).greyscale().raw().toBuffer()
+      const coverage=ear.filter(value=>value<172).length/ear.length
+      if(coverage<.69)failed.push([id,side+' ear missing',coverage])
+    }
+  }
   if(!face){
     const pixels=await crop(frame)
     const ranking=refs.map(still=>{

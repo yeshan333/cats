@@ -105,11 +105,32 @@ export function neckJoint(f:Form){
   // A shared chart along the occiput keeps changes in fur direction and
   // colour independent of the split between the moving head and the neck.
   function nape(p:Vector3,weight:number){
-    const v=(headY-p.y)
-    const u=p.x*1.43-.423*(p.z-.675)+.041*sin(7*v)
-    if(bare)return patch(f.study.chest,.936*u,.78*v-.783,weight*.692,1.157+.083*p.x)
-    return patch(f.study.flank,u,1.512*v-.213+.109*sin(p.x*4.25),weight,1.043+.096*p.x)
+    if(bare){
+      const v=headY-p.y
+      const u=p.x*1.43-.423*(p.z-.675)+.041*sin(7*v)
+      return patch(f.study.chest,.936*u,.78*v-.783,weight*.692,1.157+.083*p.x)
+    }
+    const q=local(p)
+    const spotted=f.s.paint==='rosette'||f.s.paint==='mau'
+    if(f.s.paint==='solid'||f.s.paint==='point'||f.s.paint==='ticked'||f.s.paint==='wolf'){
+      // Four mirror repeats around the neck keep the wrap continuous at
+      // the throat. Avoid duplicating a specular band from the plate edge.
+      const angle=Math.atan2(q.x,-q.z)
+      const u=angle*(4/Math.PI)+.115*sin(q.y*5+sin(3*angle))
+      const v=.682*sin(-1.103*q.y+.113*q.z+.143)
+      return patch(f.study.flank,u,v,weight*.691,1.048+.066*p.x)
+    }
+    const a=-q.z+.253*q.x+.106*sin(3.61*q.y+.899*q.z)
+    const b=-q.y+.122*q.z+.034*sin(3.724*q.z+q.y+.115*q.x)
+    return patch(f.study.flank,1.242*a-.094,1.108*b-.513,weight*(spotted?.831:1),
+      (1.043+.096*p.x)*(1-.178*bell((q.y+.78+.153*q.z)/.232)))
   }
-  return {neck,top,bib,spine,profile,section,head,necks,world,nape,overlap,napeWeight}
+  function nap(x:number,y:number,z:number):[number,number,number]{
+    const t=.637-z
+    const strength=ramp(.294,.836,abs(x)/W)*ramp(.861,.368,z)
+    const r=.198+.087*sin(y*4.1+z*1.289)
+    return [.587*z+.167*x+.018*Math.cos(18*y+9*x),.897*y+r*t*.52+.029*sin(7*y+1.32*z)+.017*sin(y*9+z*4+x*3),strength*.896]
+  }
+  return {neck,top,bib,spine,profile,section,head,necks,world,nape,overlap,napeWeight,nap,local}
 }
 export type NeckJoint=ReturnType<typeof neckJoint>
