@@ -25,7 +25,7 @@ export function specimen(id:BreedId,mode:Mode,labels:boolean) {
   return `<div class="stage ${mode} ${labels?'':'hide-marks'}">
     <div class="lighting" aria-hidden="true"><div class="sun"></div><div class="orbit"></div>${fleuron()}${fleuron()}${fleuron()}</div>
     <div class="platform">${mode==='model'?
-      `<div class="canvas-hit" tabindex="0" role="group" aria-label="${t('3D 猫像，用方向键旋转，加减键缩放，0 复位|3D model. Arrow keys orbit, plus and minus zoom, 0 resets.')}">
+      `<div class="canvas-hit" tabindex="0" role="group" aria-label="${t('3D 猫像，用方向键旋转，加减键缩放，F 看面部，0 复位|3D model. Arrow keys orbit, plus and minus zoom, F for face, 0 resets.')}">
           <img alt="" class="poster" src="assets/portraits/${id}-body.webp">
           <div class="model-marks">${marks(id)}</div>
         </div>`:
@@ -35,6 +35,7 @@ export function specimen(id:BreedId,mode:Mode,labels:boolean) {
       </div>`:
       `<figure class="real"><button data-do="bigphoto:${id}"><img src="assets/photos/${id}.webp" alt="${title(id)}"></button><figcaption>${credit(id)}</figcaption></figure>`}
     </div>
+    ${mode==='model'?`<button class="face-tool" data-do="face" aria-pressed="false" aria-label="${t('面部特写|Face close-up')}">${icon('eye',18)}<span>${t('面部特写|Face close-up')}</span></button>`:''}
     <div class="spec-tools">${mode==='model'?
       tool('spin','rotate',t('自动旋转|Auto-rotate'),'circle',false)+tool('in','plus',t('放大|Zoom in'),'circle')+tool('out','minus',t('缩小|Zoom out'),'circle')+tool('reset','reset',t('复位|Reset'),'circle'):''}
       ${mode==='photo'?'':tool('labels','target',t('特征标注|Feature labels'),'circle',labels)}

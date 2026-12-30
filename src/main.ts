@@ -21,6 +21,24 @@ const initial=langOK(locale)?locale:'zh-CN'
 let state=native?{...route(),mode:'model' as Mode,lang:initial}:readRoute(location.href,initial)
 const saved=loadSaved(storage.get('saved'))
 let labels=storage.get('labels')!=='0'
+// A close-up opens with no lines across the face. Keep its optional pins
+// independent from the visitor's saved preference for whole-body exhibits.
+let portraitLabels=false
+const portrait=()=>state.page==='home'&&state.mode==='model'&&state.face
+const visibleLabels=()=>portrait()?portraitLabels:labels
+function applyLabels(){
+  one('.stage')?.classList.toggle('hide-marks',!visibleLabels())
+  one('[data-do="labels"]')?.setAttribute('aria-pressed',String(visibleLabels()))
+}
+function showLabels(on:boolean){
+  if(portrait())portraitLabels=on
+  else{
+    labels=on
+    storage.put('labels',on?'1':'0')
+  }
+  applyLabels()
+  if(!on)setNote()
+}
 let filters=emptyFilters()
 let game=newQuiz()
 let viewer:Viewer|undefined
@@ -124,7 +142,7 @@ function unavailable(error:unknown){
   if(!hint)return
   hint.textContent=t('设备未能开启 3D，当前为静态猫像。|3D unavailable. Showing the still sculpture.')
   one('.canvas-hit').classList.add('failed')
-  all('.model .spec-tools button:not([data-do="enlarge"]),.model-marks').forEach(el=>el.hidden=true)
+  all('.model .spec-tools button:not([data-do="enlarge"]),.model-marks,.face-tool').forEach(el=>el.hidden=true)
 }
 async function activate(){
   const token=++mountId
@@ -134,8 +152,13 @@ async function activate(){
   try{
     const {Viewer}=await import('./viewer.ts')
     if(token!==mountId)return
-    viewer??=new Viewer(one<HTMLCanvasElement>('#world'),unavailable)
-    await viewer.mount(state.id,one('.stage'))
+    viewer??=new Viewer(one<HTMLCanvasElement>('#world'),unavailable,on=>{
+      if(on===state.face||state.mode!=='model'||state.page!=='home')return
+      state.face=on
+      applyLabels()
+      sync()
+    })
+    await viewer.mount(state.id,one('.stage'),state.face)
   }catch(error){if(token===mountId)unavailable(error)}
 }
 function keepInView(previous=0){
@@ -176,7 +199,7 @@ function draw(preserve=false,change=true){
   bar.innerHTML=topbar(state.page,saved.size)
   const {page,id,mode,other,theme,detail}=state
   switch(page){
-    case 'home':main.innerHTML=exhibit(id,mode,labels,saved.has(id));keepInView(strip);break
+    case 'home':main.innerHTML=exhibit(id,mode,visibleLabels(),saved.has(id));keepInView(strip);break
     case 'catalog':main.innerHTML=catalog(filters,saved);break
     case 'map':main.innerHTML=atlas(id,theme);break
     case 'compare':main.innerHTML=compare(id,other,state.crop);break
@@ -194,6 +217,7 @@ function draw(preserve=false,change=true){
 function visit(page:Page,id?:BreedId,mode?:Mode,detail=false){
   if(id)choose(state,id)
   if(mode)state.mode=mode
+  state.face=false
   state.page=page
   state.detail=detail&&page==='home'
   draw()
@@ -215,6 +239,7 @@ function changeMode(mode:Mode){
   if(state.mode===mode)return
   if(full)setFull(false)
   state.mode=mode
+  state.face=false
   one('#display').innerHTML=specimen(state.id,mode,labels)
   void activate()
   sync()
@@ -281,8 +306,8 @@ function perform(action:string){
     case 'dismiss':setNote();break
     case 'learn':
       close()
-      if(!labels){labels=true;one('.stage').classList.remove('hide-marks');one('[data-do="labels"]')?.setAttribute('aria-pressed','true')}
       if(mode==='photo')changeMode('art')
+      if(!visibleLabels())showLabels(true)
       setNote(i)
       if(!native)one('.stage').scrollIntoView({block:'nearest'})
       break
@@ -290,18 +315,13 @@ function perform(action:string){
       if(mode==='model'&&viewer?.active){setNote();viewer.inspect(i)}
       else enlarge(id,false,i)
       break
-    case 'labels':
-      labels=!labels
-      storage.put('labels',labels?'1':'0')
-      one('.stage').classList.toggle('hide-marks',!labels)
-      one('[data-do="labels"]').setAttribute('aria-pressed',String(labels))
-      if(!labels)setNote()
-      break
+    case 'labels':showLabels(!visibleLabels());break
     case 'enlarge':
       if(mode==='model')setFull(!full)
       else enlarge(id,mode==='photo')
       break
     case 'in':case 'out':viewer?.zoomBy(cmd==='in'?1.23:1/1.23);break
+    case 'face':setNote();viewer?.face();break
     case 'spin':viewer?.spin();break
     case 'reset':viewer?.reset();setNote();break
     case 'less':case 'more':loupe?.zoom(cmd==='more'?1.3:1/1.3);break

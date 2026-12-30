@@ -10,11 +10,12 @@ export interface Route {
   page:Page
   other:BreedId
   crop:Crop
+  face:boolean
   theme:Family
   detail:boolean
 }
 export function route(id:BreedId='ragdoll'):Route {
-  return {id,mode:'art',page:'home',lang:'zh-CN',other:partner(id),crop:'full',theme:themesOf(id)[0],detail:false}
+  return {id,mode:'art',page:'home',lang:'zh-CN',other:partner(id),crop:'full',face:false,theme:themesOf(id)[0],detail:false}
 }
 export function readRoute(input:string,language:Language='zh-CN'){
   const url=new URL(input,publicURL)
@@ -30,6 +31,7 @@ export function readRoute(input:string,language:Language='zh-CN'){
   if(breedOK(compare)&&compare!==id)state.other=compare
   const crop=p.get('focus')
   if(state.page==='compare'&&crop&&Object.hasOwn(crops,crop))state.crop=crop as Crop
+  state.face=state.page==='home'&&state.mode==='model'&&crop==='face'
   if(themesOf(id).includes(theme as Family))state.theme=theme as Family
   state.lang=langOK(lang)?lang:language
   state.detail=state.page==='home'&&p.get('profile')==='1'
@@ -39,6 +41,7 @@ export function query(state:Route) {
   const params=['cat='+state.id]
   if(state.page!=='home')params.push('view='+state.page)
   if(state.page==='home'&&state.mode!=='art')params.push('mode='+state.mode)
+  if(state.page==='home'&&state.mode==='model'&&state.face)params.push('focus=face')
   if(state.page==='compare')params.push('with='+state.other)
   if(state.page==='compare'&&state.crop!=='full')params.push('focus='+state.crop)
   if(state.page==='map')params.push('theme='+state.theme)

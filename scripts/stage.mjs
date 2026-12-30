@@ -36,6 +36,9 @@ const artwork=sharp(project.poster)
 const {width,height}=await artwork.metadata()
 assert.ok(width/height>=16/9,'ThreeRT needs a landscape library poster, 16:9 or wider')
 await artwork.resize({width:1600,withoutEnlargement:true}).jpeg({quality:91,mozjpeg:true}).toFile(join(site,'poster.jpg'))
+// Optional viewing material. Neither the first visit nor a model switch
+// fetches these files. Keep them out of the ThreeRT and offline packages.
+for(const file of ['sculptures.webp','turntable.mp4'])await cp(join('docs',file),join(site,file))
 const target=join(site,folder.pathname)
 await rm(target,{recursive:true,force:true})
 await mkdir(target,{recursive:true})

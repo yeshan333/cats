@@ -1,18 +1,28 @@
 import {
   Color, DirectionalLight, Float32BufferAttribute, Group, HemisphereLight, LatheGeometry,
   Mesh, MeshBasicMaterial, MeshLambertMaterial, Object3D, OrthographicCamera,
-  RingGeometry, Scene, Vector2, Vector3, WebGPURenderer,
+  RingGeometry, Scene, Vector2, Vector3, WebGPURenderer, type Texture,
 } from 'three/webgpu'
 import { sculptCat, type Figure } from './anatomy.ts'
 import { coats, type BreedId } from './coats.ts'
+import { homeAngle,homePitch,frameOf } from './proportions.ts'
 
 export const paper = '#faf6ee'
-export const startYaw = -.38
-export const startPitch = .113
+export const startYaw = homeAngle
+export const startPitch = homePitch
 export function field(id:BreedId) {
-  return coats[id].ears==='tips'||coats[id].shape==='oriental'?4.87:coats[id].shape==='wedge'||coats[id].shape==='pixie'?4.57:4.28
+  return 3.52*frameOf(coats[id]).height+.685
 }
-export const middle=(id:BreedId) => 1.49+(field(id)-4.28)*.5
+export const middle=(id:BreedId) => (field(id)-.957)*.5
+// Share the same crop with the stills and turntable. An ear tuft and the
+// tilt of a head both affect the space required above the eyes.
+export function portraitFrame(f:Figure['form']){
+  const tip=f.s.ears==='fold'?f.crown+.086:f.s.ears==='curl'?f.crown+.241:f.earY+(f.s.ears==='tips'?.428:.013)
+  const apex=tip+Math.abs(Math.sin(f.roll))*f.earX
+  const lift=Math.max(.049,Math.min(.609,(apex-f.chin)*.43))
+  const span=f.size*Math.max(2.34*f.width,2.15*f.earX,2.08*(apex-lift),f.chin+apex+.11)
+  return {lift:lift*f.size,span}
+}
 export function dispose(obj:Object3D) {
   obj.traverse(node=>{
     if(node instanceof Mesh) {
@@ -58,11 +68,15 @@ function contact(f:Figure,id:BreedId) {
   const g=new Group()
   g.add(shade(.112,.002,-.168,1.44,1.34,.36),shade(.005,.004,-.19,1.15,1.18,.73))
   for(const p of f.paws){
-    g.add(shade(p.x,.006,p.z,.43,.44,.65),shade(p.x*2,.005,.21,.43,.586,.48))
+    g.add(shade(p.x,.006,p.z,.398,.451,.82),shade(p.x,.007,p.z+.063,.269,.313,.62))
+    g.add(shade(Math.sign(p.x)*.492*f.form.breadth,.005,-.238,.691,1.127,.63))
   }
   if(!coats[id].tail || coats[id].tail==='normal'){
-    for(const [x,z] of [[.662,-.875],[1.025,-.678],[1.192,-.328],[1.239,.09],[1.143,.53],[.93,.83],[.65,.987]]){
-      g.add(shade(x,.006,z,.427,.411,.38,3.7))
+    for(let i=2;i<f.arc.length-1;i++){
+      const [x,,z,r]=f.arc[i],[x2,,z2]=f.arc[i+1]
+      const spread=r+.197
+      g.add(shade(x,.006,z,spread,spread,.51,3.3))
+      g.add(shade((x+x2)*.5,.005,(z+z2)*.5,spread,spread,.48,3.3))
     }
   }
   return g
@@ -76,6 +90,7 @@ export class Display {
   renderer: WebGPURenderer
   current?: Figure
   id?: BreedId
+  plate?:Texture
   pitch = startPitch
   yaw = startYaw
   zoom = 1
@@ -99,12 +114,15 @@ export class Display {
   async init(){
     await this.renderer.init()
   }
-  model(id: BreedId,density=1) {
-    if(id===this.id)return
+  model(id: BreedId,density=1,plate?:Texture) {
+    if(id===this.id){if(plate&&this.plate!==plate)plate.dispose();return}
+    const f=sculptCat(coats[id],density,plate)
     this.id=id
+    this.plate?.dispose()
+    this.plate=plate
     dispose(this.turn)
     this.turn.clear()
-    const f=this.current=sculptCat(coats[id],density)
+    this.current=f
     // A full-resolution cast onto the porcelain keeps each fibre legible.
     // Self-occlusion within the coat is already baked into the hair roots.
     f.cat.traverse(n=>{if(n instanceof Mesh)n.castShadow=true})

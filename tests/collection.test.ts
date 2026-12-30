@@ -75,6 +75,12 @@ test('search ranks exact names and resolves aliases, traditional characters and 
 test('deep links survive a share, include the language and discard invalid or conflicting fields',()=>{
   const state={...route('manx'),lang:'zh-TW' as const,mode:'model' as const,detail:true}
   assert.deepEqual(readRoute(canonical(state)),state)
+  const face={...state,face:true,detail:false}
+  assert.equal(canonical(face),publicURL+'?cat=manx&mode=model&focus=face&lang=zh-TW')
+  assert.deepEqual(readRoute(canonical(face)),face)
+  for(const invalid of ['?focus=face','?view=compare&mode=model&focus=face','?mode=model&focus=fur']){
+    assert.equal(readRoute(invalid).face,false)
+  }
   assert.equal(readRoute('#英短').id,'british-shorthair')
   assert.equal(readRoute('?cat=Ragdoll#Bengal').id,'bengal')
   const match=readRoute('?cat=manx&view=compare&with=maine-coon&lang=en&profile=1')

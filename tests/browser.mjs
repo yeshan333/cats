@@ -31,7 +31,7 @@ if(!base){
 const safari=process.argv.includes('--webkit')
 const folder=resolve('.artifacts/'+(safari?'webkit-':'')+(fileMode?'offline':process.env.BASE_URL?'published':'web'))
 await mkdir(folder,{recursive:true})
-const browser=safari?await webkit.launch():await chromium.launch({channel:process.env.CHANNEL||'chrome',args:['--enable-unsafe-swiftshader']})
+const browser=safari?await webkit.launch({headless:true}):await chromium.launch({headless:true,channel:process.env.CHANNEL||'chrome',args:['--enable-unsafe-swiftshader']})
 const errors=[]
 const context=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'})
 // Do not touch the computer clipboard. Assert on the exact URL given to it.
@@ -207,6 +207,37 @@ try{
   assert.ok(difference(frame0,orbited)>.09,'drag should rotate a substantial portion of the animal')
   await click('reset')
   assert.ok(difference(frame0,await frame())<.012,'reset did not return to initial camera')
+  await click('face')
+  const closeUp=await frame()
+  assert.equal(await page.locator(button('face')).getAttribute('aria-pressed'),'true')
+  assert.ok(difference(frame0,closeUp)>.25,'portrait mode did not enlarge the head')
+  assert.equal(await page.locator('.model .marker:visible').count(),0,'hide pins for an unobstructed view')
+  await click('labels')
+  await wait('.model .m0')
+  await click('labels')
+  await shot('face')
+  await page.mouse.move(at.x,at.y)
+  await page.mouse.down()
+  await page.mouse.move(at.x+215,at.y,{steps:6})
+  await page.mouse.up()
+  const profile=await frame()
+  assert.ok(difference(closeUp,profile)>.19,'the face must turn in three dimensions')
+  // After a 128° orbit the skull should still cover the centre of this
+  // frame. Orbiting the pedestal leaves this region almost entirely empty.
+  let covered=0
+  for(let x=60;x<100;x++)for(let y=52;y<88;y++){
+    const i=3*(y*160+x)
+    if(profile[i]+profile[i+1]+profile[i+2]<703)covered++
+  }
+  assert.ok(covered>1250,'lost head during close-up orbit ('+covered+' / 1440 pixels)')
+  await shot('profile')
+  await click('face')
+  // The face button overlaps the aperture. Remove its hover treatment
+  // before comparing the exact same part of the frame with the baseline.
+  await page.mouse.move(1,1)
+  assert.equal(await page.locator(button('face')).getAttribute('aria-pressed'),'false')
+  assert.ok(difference(frame0,await frame())<.012,'leaving portrait mode must restore the body')
+  assert.equal(await page.locator(button('labels')).getAttribute('aria-pressed'),'true','restore whole-body markers')
   await click('note:0')
   await click('detail:0')
   assert.ok(difference(frame0,await frame())>.17,'feature zoom should move the camera')
@@ -223,14 +254,68 @@ try{
   assert.equal(await page.locator('.expanded').count(),0)
   await click('pick:siamese')
   await ready()
+  await page.locator('.canvas-hit').focus()
+  await page.keyboard.press('f')
+  await click('copy')
+  assert.equal(await page.evaluate(()=>window.lastShare),publicURL+'?cat=siamese&mode=model&focus=face')
+  await click('pick:bengal')
+  await ready()
+  assert.equal(await page.locator(button('face')).getAttribute('aria-pressed'),'true')
+  const bengal=await frame()
+  await home('bengal','&mode=model&focus=face')
+  await ready()
+  assert.equal(await page.locator(button('face')).getAttribute('aria-pressed'),'true')
+  assert.ok(difference(bengal,await frame())<.012,'sharing a face must recover the same viewpoint')
+  await click('pick:siamese')
+  await ready()
   await click('mode:photo')
   await imageReady('.real img')
   assert.equal(await page.locator('#world').isVisible(),false)
   await click('mode:art')
   await page.keyboard.press('ArrowLeft')
   await wait('.artwork[src$="maine-coon.webp"]')
-  console.log('PASS · real GPU frame, drag, focus, reset, spin, fullscreen, photo and keyboard navigation')
+  console.log('PASS · real GPU frame, drag, face orbit, focus, reset, spin, fullscreen, photo and keyboard navigation')
 
+  if(!fileMode){
+    // This page intentionally stalls and fails specific requests. Other
+    // network failures and uncaught errors are still fatal.
+    const racing=await context.newPage()
+    const pending=Promise.withResolvers()
+    const broken='/assets/gallery/sphynx.webp'
+    const late='/assets/gallery/bengal.webp'
+    racing.on('pageerror',e=>errors.push(String(e)))
+    racing.on('requestfailed',r=>{
+      if(!r.url().endsWith(broken))errors.push(r.url()+' '+r.failure()?.errorText)
+    })
+    await racing.route('**'+late,route=>pending.resolve(route),{times:1})
+    await racing.route('**'+broken,route=>route.abort('failed'),{times:1})
+    const select=id=>racing.locator(button('pick:'+id)).evaluate(el=>el.click())
+    const rendered=()=>racing.waitForFunction(()=>document.documentElement.dataset.render==='ready')
+    const capture=async()=>sharp(await racing.locator('.canvas-hit').screenshot()).resize(180,150,{fit:'fill'}).removeAlpha().raw().toBuffer()
+    const request=racing.waitForRequest('**'+late)
+    await racing.goto(base+'?cat=bengal&mode=model',{waitUntil:'domcontentloaded'})
+    await request
+    const held=await pending.promise
+    await select('ragdoll')
+    await rendered()
+    const first=await capture()
+    const response=racing.waitForResponse('**'+late)
+    await held.continue()
+    await (await response).finished()
+    await racing.waitForTimeout(500)
+    assert.ok(difference(first,await capture())<.005,'delayed map overwrote the active sculpture')
+    assert.equal(await racing.locator('h1').textContent(),'布偶猫')
+    await select('sphynx')
+    await racing.waitForSelector('.canvas-hit.failed')
+    assert.ok(await racing.locator('.poster').isVisible(),'missing texture must preserve the static view')
+    assert.equal(await racing.locator('.face-tool').isVisible(),false)
+    assert.equal(await racing.locator('#world').isVisible(),false)
+    await select('british-shorthair')
+    await rendered()
+    assert.ok(difference(first,await capture())>.09,'could not recover after a missing texture')
+    await racing.close()
+    console.log('PASS · late texture ignored, still fallback on failure, live model on the next pick')
+  }
   const mobile=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true,deviceScaleFactor:2,reducedMotion:'reduce'})
   monitor(mobile)
   await mobile.goto(base+'?cat=maine-coon')
@@ -243,9 +328,14 @@ try{
   await mobile.tap(button('fit'))
   if(!safari){
     const client=await mobile.context().newCDPSession(mobile)
-    const pinch=async selector=>{
+    const pinch=async (selector,anchor)=>{
       const r=await mobile.locator(selector).boundingBox()
-      const contacts=d=>[-1,1].map((sign,id)=>({x:r.x+r.width/2+sign*d,y:r.y+r.height*.49,id}))
+      // Keep the first touch on the actual nose marker, including after a
+      // change to skull size, camera framing, or the responsive viewport.
+      const pin=anchor?await mobile.locator(anchor).boundingBox():null
+      const x=pin?pin.x+pin.width/2+28:r.x+r.width/2
+      const y=pin?pin.y+pin.height/2:r.y+r.height*.49
+      const contacts=d=>[-1,1].map((sign,id)=>({x:x+sign*d,y,id}))
       await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:contacts(28)})
       for(const d of [42,55,74])await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:contacts(d)})
       await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
@@ -271,7 +361,7 @@ try{
       return Math.hypot(r.x+r.width/2-surface.x-surface.width*.5,r.y+r.height/2-surface.y-surface.height*.485)
     })
     const distance=await offset()
-    await pinch('.canvas-hit')
+    await pinch('.canvas-hit','.model .m1')
     assert.deepEqual(await mobile.evaluate(()=>window.pinchTargets.sort()),['marker','model'])
     await mobile.waitForFunction(orig=>{
       const el=document.querySelector('.model .m0')

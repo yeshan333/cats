@@ -1,6 +1,6 @@
 import {
   coats, environments, families, familyKeys, filterBreeds, hair, ids, languages, neighbors, number,
-  records, repoURL, search, size, sizes, themesOf, type BreedId, type Family, type Filters
+  records, publicURL, repoURL, search, size, sizes, type BreedId, type Family, type Filters
 } from './collection.ts'
 import { caption, cardTitle, credit, esc, external, favorite, footer, lang, modalHeader, native, pages, subtitle, t, thumb, title, tool } from './format.ts'
 import { icon } from './icons.ts'
@@ -171,13 +171,14 @@ export function about() {
     <div class="scroll-dialog about">
     <p>${t('从瞳孔的光泽到尾尖的花纹，这里收录了 48 个猫咪品种的肖像、三维猫像和实拍照片。|Explore the eyes, coats and tails of 48 cat breeds in portraits, sculptures and photographs.')}</p>
     <h3>${t('三种观察方式|Three ways to look')}</h3>
-    <p>${t('展览肖像由 AI 绘制，呈现一种典型毛色。立体猫像由程序建模，采用艺术化比例。两者都可能与个体有差异。|The AI portraits show one coat example per breed. The 3D sculptures have stylised proportions. Individual cats vary.')}</p>
+    <p>${t('每张 AI 展览肖像呈现一种毛色。我们在肖像上标定眼睛、鼻头、耳尖和四肢，再用这些位置和毛色生成立体猫像。侧面和背部由程序推算，个体外观会有差异。|Each AI portrait depicts one coat. We map the eyes, nose, ear tips and limbs to build a 3D model with that coat. The side and back are inferred. Individual cats vary.')}</p>
     <p>${t('实拍照片来自维基共享资源。每张照片下方列出作者、原图和许可，本站仅调整尺寸并转为 WebP，原许可保留。|Photographs from Wikimedia Commons are resized and converted to WebP. Each credit links to the source and licence. The original licence applies.')}</p>
-    <p>${t('美国卷耳猫的肖像参考了实拍照片中的耳形，按同一许可分享。|The American Curl portrait uses the ear shape in this photograph as a reference and is shared under the same licence.')}</p>${credit('american-curl')}
+    <p>${t('美国卷耳猫的耳形参考了下方照片。肖像、缩略图、三维毛色贴图和该猫的渲染图沿用照片的许可。|The American Curl ear shape references the photograph below. Its portrait, thumbnail, mapped coat and rendered views share the same licence.')}</p>${credit('american-curl')}
     <h3>${t('资料来源|Reference desk')}</h3>
     <p>${t('每份档案都有资料链接。不同协会对品种名称、毛长和历史的记载存在差异。健康与照护内容供一般学习，个体问题请咨询兽医。|References accompany each profile. Registries differ on names, coat length and breed history. For individual health concerns, consult a veterinarian.')}</p>
     <div class="sources">${external('https://cfa.org/breeds/','CFA')}${external('https://tica.org/ticas-breeds/browse-all-breeds/','TICA')}${external(repoURL+'/blob/main/data/credits.json',t('照片署名表|Photo credits'))}</div>
     <h3>${t('制作|Colophon')}</h3>
+    <div class="sources">${external(publicURL+'turntable.mp4',t('12 秒看猫像转台|12-second turntable'))}${external(publicURL+'sculptures.webp',t('猫像版本对照|Model comparison'))}</div>
     <div class="sources">${external(repoURL,'yeshan333 / cats')}${external('https://threert.dev/','ThreeRT')}${external('https://threejs.org/','Three.js')}${external(repoURL+'/releases/latest',t('下载离线版|Offline edition'))}
     ${native?'':external('threert://github.com/yeshan333/cats',t('在 ThreeRT 中打开|Open in ThreeRT'))}</div>
     <p class="fine">${t('收藏和语言偏好保存在当前设备。|Favourites and language preferences stay on this device.')}${native?t(' 点击外部链接可复制地址。| Select an external link to copy it.'):''}</p></div>`

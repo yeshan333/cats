@@ -1,4 +1,4 @@
-import { translate, type Language,type BreedId, records, ids, number, hair, size, credits, repoURL, references, families, themesOf } from './collection.ts'
+import { translate, type Language,type BreedId, records, number, hair, size, credits, repoURL, references, families, themesOf } from './collection.ts'
 import { icon,logo,type Icon } from './icons.ts'
 declare const __FELIS_WEB__:boolean
 export const native=typeof __FELIS_WEB__==='undefined'

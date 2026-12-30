@@ -1,5 +1,6 @@
 import { Raycaster, Vector2, Vector3 } from 'three/webgpu'
-import { Display,field,middle,startPitch,startYaw } from './display.ts'
+import { loadPlate } from './plate.ts'
+import { Display,field,middle,portraitFrame,startPitch,startYaw } from './display.ts'
 import { type BreedId, type Part, records } from './collection.ts'
 import { coats } from './coats.ts'
 import { native,t } from './format.ts'
@@ -27,6 +28,7 @@ function pinch(pointers:Map<number,Touch>) {
   return Math.hypot(a.x-b.x,a.y-b.y)
 }
 const pos=(a:number,b:number,c:number)=>new Vector3(a,b,c)
+const vertical=pos(0,1,0)
 
 // Track a point in the same space as the vertex mesh, including head tilt.
 function socket(id:BreedId,i:number,display:Display) {
@@ -35,18 +37,19 @@ function socket(id:BreedId,i:number,display:Display) {
   const p=part as Part
   const positive=!(p==='nose'||(p==='eye'&&i===1))
   const side=positive?1:-1
+  const {feature,breadth:B,height:H}=f.form
   switch(p) {
-    case 'ear':return f.head.localToWorld(pos(.665,.72,.11))
-    case 'eye':return f.head.localToWorld(pos(.485*side,.035,.618))
-    case 'nose':return f.head.localToWorld(pos(-.112,-.25,.78))
-    case 'chest':return f.cat.localToWorld(pos(-.19,1.265,.738))
-    case 'flank':return f.cat.localToWorld(pos(.811,.78,-.073))
-    case 'paw':return f.cat.localToWorld(pos(-.231,.216,.894))
+    case 'ear':return f.head.localToWorld(feature.ear.clone())
+    case 'eye':return f.head.localToWorld(feature.eye.clone().multiply(pos(side,1,1)))
+    case 'nose':return f.head.localToWorld(feature.nose.clone())
+    case 'chest':return f.cat.localToWorld(pos(-.144*B,1.784*H,1.09))
+    case 'flank':return f.cat.localToWorld(pos(.841*B,.86*H,-.161))
+    case 'paw':return f.cat.localToWorld(f.paws[0].clone().add(pos(0,.054,.061)))
     case 'tail':{
       const tail=coats[id].tail
-      if(tail==='none')return f.cat.localToWorld(pos(.055,.632,-.96))
-      if(tail!=='normal')return f.cat.localToWorld(pos(.522,.452,-1.14))
-      return f.cat.localToWorld(pos(1.042,.334,.848))
+      if(tail==='none')return f.cat.localToWorld(pos(.087,.61*H,-1.218))
+      const [x,y,z,r]=f.arc[tail==='normal'?9:4]
+      return f.cat.localToWorld(pos(x,y+r*.59,z))
     }
   }
 }
@@ -68,10 +71,12 @@ export class Viewer {
   private observer?:ResizeObserver
   private id:BreedId='ragdoll'
   private fail: (reason:unknown)=>void
+  private onFace:(on:boolean)=>void
   private hit?:HTMLElement
   private labels:HTMLElement[]=[]
   private error=false
-  constructor(canvas:HTMLCanvasElement,fail:(reason:unknown)=>void){
+  constructor(canvas:HTMLCanvasElement,fail:(reason:unknown)=>void,onFace:(on:boolean)=>void){
+    this.onFace=onFace
     this.fail=fail
     this.display=new Display(canvas)
     this.pending=this.display.init().then(()=>{
@@ -92,17 +97,26 @@ export class Viewer {
     const hint=document.querySelector<HTMLElement>('.hint')
     if(hint)hint.textContent=s
   }
-  async mount(id:BreedId,stage:HTMLElement) {
+  async mount(id:BreedId,stage:HTMLElement,portrait=false) {
     this.leave()
     this.id=id
     if(this.error)throw Error('Graphics device lost')
-    this.active=true
     const hit=this.hit=stage.querySelector<HTMLElement>('.canvas-hit')!
     this.labels=Array.from(stage.querySelectorAll<HTMLElement>('.marker'))
     await this.pending
-    if(this.hit!==hit || !this.active || !hit.isConnected)return
-    this.display.model(id,innerWidth<780?.72:1)
-    this.reset()
+    if(this.hit!==hit||!hit.isConnected)return
+    if(this.display.id!==id){
+      const map=await loadPlate(id)
+      if(this.hit!==hit||!hit.isConnected||this.error){
+        map.dispose()
+        return
+      }
+      try{this.display.model(id,innerWidth<780?.72:1,map)}
+      catch(error){map.dispose();throw error}
+    }
+    this.active=true
+    this.reset(false)
+    if(portrait)this.face(true)
     if(typeof ResizeObserver!=='undefined'){
       this.observer=new ResizeObserver(()=>this.resize())
       this.observer.observe(hit)
@@ -161,7 +175,7 @@ export class Viewer {
         m.update(p)
         if(p>=1)this[prop]=undefined
       }
-      if(this.rotating)this.display.yaw+=dt*.00051
+      if(this.rotating)this.orbit(dt*.00051)
       this.display.draw()
       this.align()
       if(document.documentElement.dataset.render!=='ready')document.documentElement.dataset.render='ready'
@@ -176,24 +190,38 @@ export class Viewer {
     this.labels.forEach((el,i)=>{
       const p=socket(this.id,i,display)
       const v=p.clone().project(display.camera)
-      const x=(v.x*.5+.5)*width,y=(.5-v.y*.5)*height
+      const baseX=(v.x*.5+.5)*width,y=(.5-v.y*.5)*height
       const part=records[this.id].marks[i][0]
+      // Keep the actual iris, nose and ear rim visible. The leader and the
+      // hit area move by a physical offset as the camera zooms.
+      const leftSide=el.classList.contains('to-left')
+      const scale=display.frame!.unit*display.zoom
+      const distance=part==='eye'?.612:part==='nose'?(box.width<505?.304:.572):part==='ear'?.412:
+        part==='chest'?.649:part==='tail'?.494:.439
+      const aim=baseX+(leftSide?-1:1)*scale*distance
+      const compact=box.width<470
+      const x=clamp(aim,box.left+(compact&&y<box.top+65?52:18),box.right-(compact?54:19))
       const reverse=part==='tail'&&coats[this.id].tail!=='normal'
-      const facing=Math.cos(display.yaw+(part==='flank'?1.22:part==='tail'&&!reverse?.7:part==='eye'?.25:0))*(reverse?-1:1)
-      const hide=facing<.12||x<box.left+7||x>box.right-7||y<box.top+7||y>box.bottom-5
+      const face=part==='ear'||part==='eye'||part==='nose'
+      const offset=face?display.current!.head.rotation.y+(part==='eye'?(i===1?-.353:.353):0)
+        :part==='flank'?1.22:part==='tail'&&!reverse?.7:0
+      const facing=Math.cos(display.yaw+offset)*(reverse?-1:1)
+      const hide=facing<.12||baseX<box.left+8||baseX>box.right-8||y<box.top+11||y>box.bottom-8
       if(el.hidden!==hide)el.hidden=hide
       if(!el.hidden){
         const left=(x-box.left).toFixed(2)+'px',top=(y-box.top).toFixed(2)+'px'
         if(el.style.left!==left)el.style.left=left
         if(el.style.top!==top)el.style.top=top
+        const line=Math.max(0,Math.abs(x-baseX)-(face?.147:.063)*scale).toFixed(1)+'px'
+        if(el.style.getPropertyValue('--ray')!==line)el.style.setProperty('--ray',line)
       }
     })
   }
   private rest() {
     const f=this.display.current
     if(!f)return
-    f.head.rotation.set(-.087,.216,-.083,'YXZ')
-    f.eyes.forEach(e=>e.scale.y=1)
+    f.head.rotation.set(...f.form.rest)
+    f.blink(0)
     f.tufts.forEach(e=>e.rotation.z=0)
     f.tail.rotation.y=0
     f.trunk.scale.y=1
@@ -205,10 +233,10 @@ export class Viewer {
     if(reduce())return
     this.breath={start:performance.now(),length:1530,update:p=>{
       const n=Math.sin(Math.PI*p)**2
-      f.head.rotation.x=-.087-.163*n
-      f.head.rotation.z=-.083+.205*n
+      f.head.rotation.x=f.form.rest[0]-.112*n
+      f.head.rotation.z=f.form.rest[2]+.143*n
       f.trunk.scale.y=1+.013*n
-      f.eyes.forEach(eye=>eye.scale.y=1-.972*Math.exp(-(((p-.39)*6.6)**2)))
+      f.blink(Math.exp(-(((p-.413)*6.44)**4)))
       f.tufts.forEach((ear,i)=>ear.rotation.z=(2*i-1)*n*Math.sin((p+i*.02)*Math.PI*4)*.074)
       f.tail.rotation.y=-.091*n
       if(p===1)this.rest()
@@ -219,6 +247,12 @@ export class Viewer {
     const caster=new Raycaster()
     caster.setFromCamera(new Vector2(2*x/innerWidth-1,1-2*y/innerHeight),this.display.camera)
     if(caster.intersectObject(this.display.current!.cat,true).length)this.pet()
+  }
+  // The model and its point of interest must rotate together. Otherwise a
+  // quarter turn orbits the centre of the plinth and loses a zoomed-in head.
+  private orbit(angle:number) {
+    this.display.yaw+=angle
+    this.display.center.applyAxisAngle(vertical,angle)
   }
   private manual() {
     this.motion=undefined
@@ -231,49 +265,110 @@ export class Viewer {
     btn?.setAttribute('aria-pressed',String(on))
     this.wake()
   }
-  zoomBy(scale:number) {
+  private faceState(on:boolean,notify=true){
+    if(notify)this.onFace(on)
+    const button=document.querySelector<HTMLElement>('[data-do="face"]')
+    if(!button)return
+    const text=t(on?'查看全身|Full body':'面部特写|Face close-up')
+    button.setAttribute('aria-pressed',String(on))
+    button.setAttribute('aria-label',text)
+    button.title=text
+    button.querySelector('span')!.textContent=text
+  }
+  zoomBy(scale:number,point?:Touch) {
+    if(!this.active)return
     this.manual()
-    this.display.zoom=clamp(this.display.zoom*scale,.67,2.65)
+    const {center,pitch,frame,zoom}=this.display
+    const z=clamp(zoom*scale,.67,3.5)
+    if(z===zoom||!frame)return
+    // Orthographic zoom about the cursor. Keep two-finger scale centred so
+    // both contacts can cross a model label without a jump in the view.
+    const base=pos(0,middle(this.id),0)
+    if(z<=1){
+      center.copy(base)
+      this.faceState(false)
+    }else if(point){
+      const delta=(1/Math.max(zoom,1)-1/z)/frame.unit
+      const dy=(frame.y-point.y)*delta
+      center.x+=(point.x-frame.x)*delta
+      center.y+=dy*Math.cos(pitch)
+      center.z-=dy*Math.sin(pitch)
+      if(z<1.25)center.lerp(base,1-(z-1)/.25)
+    }else if(this.pointers.size<2){
+      // A toolbar zoom has no cursor inside the exhibit. Bias it upwards so
+      // that the whisker pads and eyes stay visible at high magnification.
+      const head=this.headAt(this.display.yaw)
+      const weight=(n:number)=>clamp((n-1)/1.58,0,1)
+      if(z>zoom)center.lerp(head,(weight(z)-weight(zoom))/Math.max(.001,1-weight(zoom)))
+      else center.lerp(base,1-weight(z)/Math.max(.001,weight(zoom)))
+    }
+    this.display.zoom=z
     this.wake()
   }
-  reset(){
+  reset(notify=true){
     this.manual()
+    this.faceState(false,notify)
     this.display.zoom=1
     this.display.yaw=startYaw
     this.display.pitch=startPitch
     this.display.center.set(0,middle(this.id),0)
     this.wake()
   }
-  inspect(i:number) {
+  private headAt(yaw:number){
+    const f=this.display.current!.form
+    const target=f.head.clone().applyAxisAngle(vertical,yaw)
+    target.y+=portraitFrame(f).lift
+    return target
+  }
+  private focus(target:Vector3,targetYaw:number,elevate:number,magnification:number,instant=false) {
     this.manual()
     const {yaw,pitch,zoom,center}=this.display
     const start=center.clone()
-    const part=records[this.id].marks[i][0]
-    const targetYaw=part==='tail'&&coats[this.id].tail!=='normal'?-2.78:
-      part==='flank'?-1.25:part==='tail'?-.72:part==='paw'?.04:-.282
     const change=Math.atan2(Math.sin(targetYaw-yaw),Math.cos(targetYaw-yaw))
-    const elevate=part==='tail'||part==='paw'?.26:.055
-    const target=socket(this.id,i,this.display).applyAxisAngle(new Vector3(0,1,0),change)
-    target.x*=.72
     const update=(p:number)=>{
       const s=p*p*(3-2*p)
       this.display.yaw=yaw+s*change
       this.display.pitch=pitch*(1-s)+s*elevate
-      this.display.zoom=zoom*(1-s)+s*1.95
+      this.display.zoom=zoom*(1-s)+s*magnification
       center.copy(start).lerp(target,s)
     }
-    if(reduce())update(1)
-    else this.motion={start:performance.now(),length:580,update}
+    if(instant||reduce())update(1)
+    else this.motion={start:performance.now(),length:535,update}
     this.wake()
+  }
+  face(instant=false){
+    if(!this.active)return
+    const on=document.querySelector('[data-do="face"]')?.getAttribute('aria-pressed')!=='true'
+    this.faceState(on)
+    if(!on){
+      this.focus(pos(0,middle(this.id),0),startYaw,startPitch,1)
+      return
+    }
+    const f=this.display.current!.form
+    const yaw=-f.rest[1]
+    const {span}=portraitFrame(f)
+    this.focus(this.headAt(yaw),yaw,.049,clamp(.894*field(this.id)/span,2.03,3.14),instant)
+  }
+  inspect(i:number) {
+    const part=records[this.id].marks[i][0]
+    const face=part==='ear'||part==='eye'||part==='nose'
+    this.faceState(face)
+    const yaw=face?-this.display.current!.form.rest[1]:part==='tail'&&coats[this.id].tail!=='normal'?-2.78:
+      part==='flank'?-1.25:part==='tail'?-.72:part==='paw'?.04:-.282
+    const target=socket(this.id,i,this.display).applyAxisAngle(vertical,yaw-this.display.yaw)
+    if(face)target.lerp(this.headAt(yaw),part==='ear'?.55:.68)
+    else target.x*=.87
+    this.focus(target,yaw,part==='tail'||part==='paw'?.26:.055,face?2.93:2.06)
   }
   key(key:string){
     const step=Math.PI/12
-    if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','0','+','=','-'].includes(key))return false
+    if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','0','+','=','-','f','F'].includes(key))return false
     this.manual()
     if(key==='0')this.reset()
+    else if(key.toLowerCase()==='f')this.face()
     else if(key==='+'||key==='=')this.zoomBy(1.2)
     else if(key==='-')this.zoomBy(1/1.2)
-    else if(key==='ArrowLeft'||key==='ArrowRight')this.display.yaw+=key==='ArrowLeft'?-step:step
+    else if(key==='ArrowLeft'||key==='ArrowRight')this.orbit(key==='ArrowLeft'?-step:step)
     else this.display.pitch=clamp(this.display.pitch+(key==='ArrowUp'?step:-step),.017,.92)
     this.wake()
     return true
@@ -307,7 +402,7 @@ export class Viewer {
         const start=this.gestureStart
         if(!this.drag&&start&&Math.hypot(p.x-start.x,p.y-start.y)<4)return
         this.drag=true
-        this.display.yaw+=(p.x-old.x)*.0104
+        this.orbit((p.x-old.x)*.0104)
         this.display.pitch=clamp(this.display.pitch+(p.y-old.y)*.006,.017,.92)
         this.wake()
       }
@@ -319,7 +414,7 @@ export class Viewer {
     el.addEventListener('wheel',e=>{
       if(!e.ctrlKey&&innerWidth<800&&this.display.zoom===1)return
       e.preventDefault()
-      this.zoomBy(Math.exp(clamp(-e.deltaY*.0018,-.25,.25)))
+      this.zoomBy(Math.exp(clamp(-e.deltaY*.0018,-.25,.25)),{x:e.clientX,y:e.clientY})
     },{passive:false})
   }
 }

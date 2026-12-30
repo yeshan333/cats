@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import sharp from 'sharp'
 
-const browser=await chromium.launch({channel:process.env.CHANNEL||'chrome',args:['--enable-unsafe-swiftshader']})
+const browser=await chromium.launch({headless:true,channel:process.env.CHANNEL||'chrome',args:['--enable-unsafe-swiftshader']})
 const page=await browser.newPage({viewport:{width:1536,height:864},deviceScaleFactor:1.5,reducedMotion:'reduce'})
 const site=pathToFileURL(resolve('dist/offline/index.html')).href
 const click=key=>page.locator('[data-do="'+key+'"]:visible').first().click()

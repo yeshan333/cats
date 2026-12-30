@@ -19,12 +19,20 @@ async function bundle(){
   const credits=JSON.parse(await text('data/credits.json'))
   const photos=Object.entries(credits).map(([id,c])=>[id,c.title+' — '+c.author,c.source,c.license+' · '+c.terms].join('\n')).join('\n\n')
   const notice=notices+'\n\nPhotographs · Wikimedia Commons\nResized and encoded as WebP. Each photograph retains the licence listed below.\n\n'+photos+'\n'+
-    '\nThe illustrated American Curl (including the thumbnail) uses the ear shape in ACL Pointocurl Fiorentina.jpg as a reference. Both are shared under CC BY-SA 2.0. See the american-curl credit above.\n'
+    '\nThe illustrated American Curl uses the ear shape in ACL Pointocurl Fiorentina.jpg as a reference. The illustration, thumbnail, mapped coat and rendered views of this cat are shared under CC BY-SA 2.0. See the american-curl credit above.\n'
   for(const output of [root,...(serve?[]:[resolve('dist/offline')])]) {
     await mkdir(output,{recursive:true})
     await cp('assets',output+'/assets',{recursive:true})
     await writeFile(output+'/NOTICE.txt',notice)
     const offline=output!==root
+    if(offline){
+      await mkdir(output+'/assets/maps',{recursive:true})
+      for(const id of Object.keys(credits)){
+        const data=(await readFile('assets/gallery/'+id+'.webp')).toString('base64')
+        const script='globalThis.__felisOffline['+JSON.stringify(id)+']="data:image/webp;base64,'+data+'"'
+        await writeFile(output+'/assets/maps/'+id+'.js',script)
+      }
+    }
     const result=await build({...options,format:offline?'iife':'esm',splitting:!offline,
       entryNames:'museum-[hash]',chunkNames:'[name]-[hash]',outdir:output,metafile:true})
     const script=basename(Object.entries(result.metafile.outputs).find(([,obj])=>obj.entryPoint==='src/main.ts')[0])

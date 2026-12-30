@@ -1,6 +1,6 @@
 import { Color, type Vector3 } from 'three/webgpu'
 import type { Coat } from './coats.ts'
-import { ash, bell, clamp, ivory, mix, ramp } from './sculpt.ts'
+import { ash, bell, clamp, ivory, ramp } from './sculpt.ts'
 
 const { abs, sin, cos, hypot, floor, exp } = Math
 const russet = new Color('#c7743e')
