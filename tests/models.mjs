@@ -26,18 +26,18 @@ const timings=[],whole=new Set(),faces=new Set()
 // Compare a central crop in the same world units on narrow and wide stages.
 // The reference is rendered separately by scripts/portraits.mjs with the
 // default pose and the full coat. This catches late and incorrectly bound maps.
-async function crop(input,still=false){
+async function crop(input){
   const image=sharp(input).flatten({background:'#faf6ee'})
   const {width,height}=await image.metadata()
   const span=Math.min(height,width*1.12)
   return image.extract({
-    left:Math.round(width*(still?.51:.5)-span*.286),
-    top:Math.round(height*(still?.5:.485)-span*.357),
+    left:Math.round(width*.5-span*.286),
+    top:Math.round(height*.485-span*.357),
     width:Math.round(.572*span),height:Math.round(.714*span)
   }).resize(52,65,{fit:'fill'}).removeAlpha().raw().toBuffer()
 }
 const refs=[]
-for(const id of ids)refs.push({id,pixels:await crop('assets/portraits/'+id+'-body.webp',true)})
+for(const id of ids)refs.push({id,pixels:await crop('assets/portraits/'+id+'-body.webp')})
 const recordsOnScreen=[]
 const waitFrame=()=>page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))))
 async function shot(id,face){

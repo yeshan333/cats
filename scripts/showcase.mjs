@@ -12,6 +12,7 @@ import { logo } from '../src/icons.ts'
 
 const encode=process.argv.includes('--encode')
 const film=process.argv.includes('--film')||encode
+const figures=process.argv.includes('--figures')
 const root=resolve('.artifacts/showcase')
 const subjects=['ragdoll','maine-coon','bengal','british-shorthair']
 const trio=subjects.slice(0,3)
@@ -20,8 +21,8 @@ const fps=24,frames=12*fps
 if(film)execFileSync(ffmpeg,['-version'],{stdio:'ignore'})
 await mkdir(root,{recursive:true})
 const uri=(bytes,type='webp')=>'data:image/'+type+';base64,'+bytes.toString('base64')
-const options={stdin:{resolveDir:process.cwd(),contents:`
-  import { Display, field, middle, startPitch, startYaw, portraitFrame } from './src/display.ts'
+const shared=`
+  import { Display } from './src/display.ts'
   import { loadPlate } from './src/plate.ts'
   const view=new Display(document.querySelector('canvas'),false,true)
   globalThis.begin=view.init()
@@ -38,30 +39,32 @@ const options={stdin:{resolveDir:process.cwd(),contents:`
     view.draw()
     return view.renderer.domElement.toDataURL()
   }
+`
+const options={stdin:{resolveDir:process.cwd(),contents:shared+`
+  import { startPitch, facePitch, axisY } from './src/display.ts'
   const ease=t=>t<=0?0:t>=1?1:t*t*(3-2*t)
   globalThis.render=([kind,index,seconds])=>{
-    const {form:f,blink}=view.current
+    const {form:f,fit,blink}=view.current
     const movie=kind==='movie'
     const width=movie?768:900,height=movie?936:900
     const t=seconds||0
     const focus=movie?ease((t-7.04)/1.35)*ease((11.96-t)/1.34):kind==='face'?1:0
     const spin=movie?2*Math.PI*ease(t/7.12):0
     const pan=movie?.469*Math.sin(2*Math.PI*(t-8.02)/3.18+index*.53):0
-    const pose=kind==='side'?-1.632:startYaw
+    const pose=kind==='side'?-Math.PI/2:f.yaw
     view.yaw=spin+pose*(1-focus)+(-f.rest[1]+pan)*focus
-    view.pitch=startPitch*(1-focus)+.049*focus
-    const {lift,span}=portraitFrame(f)
-    const unit=Math.min(height,width*1.16)/field(view.id)
-    const detail=Math.min(height,width*1.02)*.91/span
+    view.pitch=startPitch*(1-focus)+facePitch*focus
+    const unit=movie||kind==='side'?fit.unit(width,height):height/fit.height
+    const detail=Math.min(height,width)*fit.zoom/fit.height
     view.zoom=1+(detail/unit-1)*focus
     const mx=f.headX*Math.cos(view.yaw)+f.headZ*Math.sin(view.yaw)
     const mz=f.headZ*Math.cos(view.yaw)-f.headX*Math.sin(view.yaw)
-    view.center.set(mx*focus,(1-focus)*middle(view.id)+focus*(f.headY+lift),mz*focus)
+    view.center.set(mx*focus,(1-focus)*fit.middle+focus*(f.headY+fit.lift),mz*focus)
     if(movie){
       const dt=t-(8.733+.62*index)
       blink(Math.exp(-((dt/.137)**4)))
     }
-    view.resize({width,height,x:.5*width,y:.485*height,unit},1)
+    view.resize({width,height,x:.5*width,y:axisY*height,unit},1)
     view.draw()
     return view.renderer.domElement.toDataURL(movie?'image/jpeg':'image/png',.978)
   }
@@ -109,7 +112,8 @@ try{
   }
   const header=`<header>${logo}<h1>猫咪博物馆</h1><strong>Felis Museum</strong><i> / &nbsp; 3D &nbsp;·&nbsp; 1.1</i></header>`
   const rows=[]
-  for(const [index,id] of (film?trio:subjects).entries()){
+  const lineup=film?trio:figures?['british-shorthair',...trio,'siamese']:subjects
+  for(const [index,id] of lineup.entries()){
     await page.evaluate(args=>window.prepare(args),[id,uri(await readFile('assets/gallery/'+id+'.webp'))])
     if(film){
       if(encode)continue
@@ -120,6 +124,15 @@ try{
         await writeFile(resolve(dir,String(i).padStart(4,'0')+'.jpg'),Buffer.from(jpg.split(',')[1],'base64'))
         if((i+1)%72===0)console.log(id,i+1,'/',frames)
       }
+    }else if(figures){
+      // Place both shipped previews in identical square frames so the
+      // change of camera distance is visible as well as the change of form.
+      const body='assets/portraits/'+id+'-body.webp'
+      const portrait=await readFile('assets/gallery/'+id+'.webp')
+      const old=execFileSync('git',['show','v1.1.1:'+body])
+      const side=await page.evaluate(args=>window.render(args),['side',index,0])
+      const cells=[uri(portrait),uri(old),uri(await readFile(body)),side]
+      rows.push('<section>'+name(id)+cells.map(src=>'<img src="'+src+'">').join('')+'</section>')
     }else{
       const old=execFileSync('git',['show','v1.0.0:assets/portraits/'+id+'-body.webp'])
       const row=[name(id),`<img src="${uri(old)}">`]
@@ -140,37 +153,42 @@ try{
     `)
     await writeFile(resolve(root,'plate.png'),plate)
   }else{
-    const legend=['馆藏编号','1.0  ·  全身','1.1  ·  全身','1.1  ·  侧面','1.1  ·  面部特写']
+    const legend=figures?
+      ['坐姿观察','展览肖像','1.1.1  ·  全身','1.1.2  ·  全身','1.1.2  ·  侧面']:
+      ['馆藏编号','1.0  ·  全身','1.1.2  ·  全身','1.1.2  ·  侧面','1.1.2  ·  面部特写']
     const content=header+'<section class="legend">'+legend.map(t=>'<span>'+t+'</span>').join('')+'</section>'+rows.join('')
-    const sheet=await paper(1914,1766,content,`
+    const sheet=await paper(1914,210+rows.length*389,content,`
       section{display:grid;grid-template-columns:240px repeat(4,390px);margin:0 57px;align-items:center;border-bottom:1px solid #dfd1c1;height:389px}
       section:last-child{border:0}
       .legend{height:80px;font-size:24px;letter-spacing:.045em;color:var(--soft);font-weight:600}
       .legend span:not(:first-child){text-align:center}
-      .legend span:nth-child(n+3){color:var(--accent)}
+      .legend span:nth-child(n+${figures?4:3}){color:var(--accent)}
       img{justify-self:center;width:376px;height:376px;object-fit:contain}
-      img:last-child{height:350px;border-radius:30px;object-fit:cover;background:#faf6ee}
+      ${figures?'section img:first-of-type{height:333px}':'img:last-child{height:350px;border-radius:30px;object-fit:cover;background:#faf6ee}'}
       .label b{font-size:33px}
     `)
-    await sharp(sheet).webp({quality:94,smartSubsample:true}).toFile('docs/sculptures.webp')
+    await sharp(sheet).webp({quality:94,smartSubsample:true}).toFile(figures?'docs/figures.webp':'docs/sculptures.webp')
     if(process.argv.includes('--profiles')){
-      // Render the tagged implementation with the same camera and full
-      // gallery plate as the current code. No screenshots from the user.
-      const baseline=await build({...options,plugins:[{
-        name:'previous-sculpture',
-        setup(b){
-          b.onLoad({filter:/\/src\/[^/]+\.ts$/},({path})=>{
-            if(!path.startsWith(resolve('src')+'/'))return
-            return {contents:execFileSync('git',['show','v1.1.0:src/'+basename(path)]),loader:'ts',resolveDir:resolve('src')}
-          })
-        }
-      }]})
-      const before=await browser.newPage()
-      before.on('pageerror',err=>errors.push(err))
-      before.on('console',msg=>{if(msg.type()==='error')errors.push(new Error(msg.text().slice(0,210)))})
-      await before.setContent('<canvas></canvas>')
-      await before.addScriptTag({content:baseline.outputFiles[0].text})
-      await before.evaluate(()=>window.begin)
+      // Compare two historical implementations in the same camera.
+      async function historical(tag){
+        const bundle=await build({...options,stdin:{...options.stdin,contents:shared},plugins:[{
+          name:'previous-sculpture',
+          setup(b){
+            b.onLoad({filter:/\/src\/[^/]+\.ts$/},({path})=>{
+              if(!path.startsWith(resolve('src')+'/'))return
+              return {contents:execFileSync('git',['show',tag+':src/'+basename(path)]),loader:'ts',resolveDir:resolve('src')}
+            })
+          }
+        }]})
+        const history=await browser.newPage()
+        history.on('pageerror',err=>errors.push(err))
+        history.on('console',msg=>{if(msg.type()==='error')errors.push(new Error(msg.text().slice(0,210)))})
+        await history.setContent('<canvas></canvas>')
+        await history.addScriptTag({content:bundle.outputFiles[0].text})
+        await history.evaluate(()=>window.begin)
+        return history
+      }
+      const before=await historical('v1.1.0'),after=await historical('v1.1.1')
       const exhibits=[
         ['bengal','眼角与颊纹',-2.18,.154,1.91],
         ['maine-coon','颈毛与耳簇',.525,.199,2.033],
@@ -184,7 +202,7 @@ try{
         const plate=await readFile(file)
         if(!plate.equals(execFileSync('git',['show','v1.1.0:'+file],{maxBuffer:8e6})))throw Error('Different source plate for '+id)
         const cells=[]
-        for(const scene of [before,page]){
+        for(const scene of [before,after]){
           await scene.evaluate(args=>window.prepare(args),[id,uri(plate)])
           const png=await scene.evaluate(args=>window.detail(args),camera)
           cells.push('<img src="'+png+'">')
@@ -193,6 +211,7 @@ try{
         comparisons.push('<section><div>'+name(id)+'<div class="topic">'+topic+'</div></div>'+cells.join('')+'</section>')
       }
       await before.close()
+      await after.close()
       const caption='<section class="legend"><span>局部观察</span><span>1.1.0</span><span>1.1.1</span></section>'
       const detail=await paper(1584,102+80+exhibits.length*518+20,header+caption+comparisons.join(''),`
         section{grid-template-columns:280px repeat(2,595px);height:518px}

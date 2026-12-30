@@ -16,7 +16,7 @@ let n=0,bytes=0
 const queue=entries.map(entry=>relative(root,resolve(entry.parentPath,entry.name)).replaceAll('\\','/'))
 assert.ok(queue.includes('threert/v1/files.json'))
 assert.ok(queue.includes('poster.jpg'))
-for(const file of ['sculptures.webp','profiles.webp','turntable.mp4'])assert.ok(queue.includes(file),file)
+for(const file of ['sculptures.webp','profiles.webp','figures.webp','turntable.mp4'])assert.ok(queue.includes(file),file)
 // When checking the freshly deployed folder, also ensure the CLI included
 // every staged file. A 200 on just the homepage cannot certify this build.
 const cache=await readFile(resolve(root,'.surge/base.json'),'utf8').catch(err=>{

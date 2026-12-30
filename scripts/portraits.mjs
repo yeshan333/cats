@@ -9,23 +9,24 @@ const chrome = process.env.CHROME || '/Applications/Google Chrome.app/Contents/M
 const browser=await chromium.launch({headless:true,executablePath: existsSync(chrome)?chrome:undefined, args:['--enable-unsafe-swiftshader']})
 const page=await browser.newPage({viewport:{width:900,height:900}})
 const bundle=await build({stdin:{resolveDir:process.cwd(),contents:`
-  import { Display, startYaw, startPitch, field, middle } from './src/display.ts'
+  import { Display, axisY, startPitch, facePitch } from './src/display.ts'
   import { loadPlate } from './src/plate.ts'
   const view = new Display(document.querySelector('canvas'),true,true)
   globalThis.init = view.init()
   globalThis.prepare = async(id,url)=>view.model(id,1,await loadPlate(id,url))
-  globalThis.pose = (id,kind,yaw,side) => {
-    view.yaw = yaw ?? startYaw
-    view.pitch = startPitch
+  globalThis.pose = (kind,yaw,side) => {
+    const {form:f,fit}=view.current
+    const face=kind!=='pose'
+    view.yaw = yaw ?? (face?-f.rest[1]:f.yaw)
+    view.pitch = face?facePitch:startPitch
     view.current.blink(kind==='closed'?1:kind==='blink'?.63:0)
-    if(kind==='closed'||kind==='blink')kind='face'
-    view.center.y=kind==='face'?view.current.form.headY+.061:middle(id)
-    view.center.x=kind==='face'?view.current.form.headZ*Math.sin(view.yaw)+view.current.form.headX*Math.cos(view.yaw):0
-    view.center.z=kind==='face'?view.current.form.headZ*Math.cos(view.yaw)-view.current.form.headX*Math.sin(view.yaw):0
-    view.pedestal.visible=kind!=='face'
-    view.turn.children[1].visible=kind!=='face'
-    const unit = side/(kind==='face'?1.62:field(id))
-    view.resize({width:side,height:side,x:.51*side,y:.5*side,unit},1)
+    if(face){
+      view.center.copy(f.head).applyAxisAngle(view.turn.up,view.yaw)
+      view.center.y+=fit.lift
+    }else view.center.set(0,fit.middle,0)
+    view.pedestal.visible=view.turn.children[1].visible=!face
+    const unit = face?side*fit.zoom/fit.height:yaw==null?side/fit.height:fit.unit(side,side)
+    view.resize({width:side,height:side,x:.5*side,y:axisY*side,unit},1)
     view.draw()
     return view.renderer.domElement.toDataURL()
   }
@@ -46,7 +47,7 @@ try {
       [['pose',null,840,'main'],['pose',0,620,'front'],['pose',-1.5,620,'side'],['pose',2.7,620,'back'],['face',null,680,'face'],
         ['face',-2.18,590,'profile'],['face',.34,590,'quarter'],...(process.argv.includes('--lids')?[['closed',null,620,'closed'],['blink',null,620,'blink']]:[])]:
       [['pose',null,1512,'body'],['face',null,810,'face']]){
-      const data=await page.evaluate(a=>window.pose(...a),[id,kind,angle,size])
+      const data=await page.evaluate(a=>window.pose(...a),[kind,angle,size])
       const img=sharp(Buffer.from(data.split(',')[1],'base64'))
       if(preview)await img.flatten({background:'#faf6ee'}).png().toFile('.artifacts/poses/'+id+'-'+save+'.png')
       else await img.resize(kind==='face'?270:850).webp({quality:93,smartSubsample:true}).toFile('assets/portraits/'+id+'-'+save+'.webp')

@@ -5,15 +5,54 @@ import {
 } from 'three/webgpu'
 import { sculptCat, type Figure } from './anatomy.ts'
 import { coats, type BreedId } from './coats.ts'
-import { homeAngle,homePitch,frameOf } from './proportions.ts'
+import { homeAngle,homePitch } from './proportions.ts'
 
 export const paper = '#faf6ee'
 export const startYaw = homeAngle
 export const startPitch = homePitch
-export function field(id:BreedId) {
-  return 3.52*frameOf(coats[id]).height+.685
+export const facePitch=.049
+export const axisY=.485
+const baseRadius=1.475,baseDepth=.234,rimRadius=1.568
+
+// Fit the full turntable once in the resting pose. At pitch p the highest
+// projection of a vertex over a full revolution is y*cos(p)+r*sin(p).
+// Evaluate the actual fur, ears and whiskers, including asymmetric tufts.
+// A fixed frame then keeps the plinth still throughout the orbit.
+export function fitSculpture(figure:Figure){
+  const {cat,form}=figure
+  const {head}=form
+  const cs=Math.cos(startPitch),sn=Math.sin(startPitch)
+  const c=Math.cos(facePitch),s=Math.sin(facePitch)
+  let radius2=rimRadius**2,high=0,crown=0
+  const p=new Vector3()
+  cat.updateMatrixWorld(true)
+  cat.traverse(node=>{
+    if(!(node instanceof Mesh))return
+    const vertices=node.geometry.getAttribute('position')
+    for(let i=0;i<vertices.count;i++){
+      p.fromBufferAttribute(vertices,i).applyMatrix4(node.matrixWorld)
+      const r2=p.x*p.x+p.z*p.z
+      radius2=Math.max(radius2,r2)
+      if(p.y<head.y)continue
+      high=Math.max(high,p.y*cs+Math.sqrt(r2)*sn)
+      const dx=p.x-head.x,dz=p.z-head.z
+      crown=Math.max(crown,(p.y-head.y)*c+Math.sqrt(dx*dx+dz*dz)*s)
+    }
+  })
+  // The base projects farther down at the near edge. Reserve that actual
+  // distance so even short-legged cats can use the full opening above it.
+  const below=baseDepth*cs+baseRadius*sn
+  const top=.018
+  const height=Math.max(high/(.905-top),(high+below)/(1-top-.009))
+  const floor=top+high/height
+  const middle=(floor-axisY)*height/cs
+  const width=2*Math.sqrt(radius2)/.942
+  const {lift,span}=portraitFrame(form)
+  const closeHeight=Math.max(span/.894,(crown-lift*c)/(axisY-.041))
+  const zoom=Math.min(3.14,height/closeHeight)
+  const unit=(w:number,h:number)=>Math.min(h/height,w/width)
+  return {unit,height,middle,width,lift,zoom}
 }
-export const middle=(id:BreedId) => (field(id)-.957)*.5
 // Share the same crop with the stills and turntable. An ear tuft and the
 // tilt of a head both affect the space required above the eyes.
 export function portraitFrame(f:Figure['form']){
@@ -56,9 +95,9 @@ function plinth() {
     const body=new Mesh(surface,new MeshLambertMaterial({color:hex}))
     group.add(body)
   }
-  clay([[.001,-.234],[1.475,-.234],[1.516,-.218],[1.528,-.197],[1.528,-.146],[1.508,-.126]],'#d6b18a')
+  clay([[.001,-baseDepth],[baseRadius,-baseDepth],[1.516,-.218],[1.528,-.197],[1.528,-.146],[1.508,-.126]],'#d6b18a')
   clay([[1.508,-.146],[1.536,-.136],[1.542,-.119],[1.524,-.111]],'#b87b48')
-  clay([[1.51,-.124],[1.556,-.111],[1.568,-.095],[1.568,-.041],[1.557,-.023],[1.523,-.009],
+  clay([[1.51,-.124],[1.556,-.111],[rimRadius,-.095],[rimRadius,-.041],[1.557,-.023],[1.523,-.009],
     [1.48,0],[.001,0]],'#ffe9cc')
   group.add(shade(.128,-.279,.01,2.08,2.13,.24,2.35),shade(0,-.245,.02,1.76,1.76,.53,1.84))
   return group
@@ -88,7 +127,7 @@ export class Display {
   turn = new Group()
   pedestal = plinth()
   renderer: WebGPURenderer
-  current?: Figure
+  current?: Figure & {fit:ReturnType<typeof fitSculpture>}
   id?: BreedId
   plate?:Texture
   pitch = startPitch
@@ -106,9 +145,9 @@ export class Display {
     this.pedestal.traverse(n=>{if(n instanceof Mesh&&!n.material.transparent)n.receiveShadow=true})
     const edge=new DirectionalLight('#ffebd5',2.56)
     edge.position.set(3,4,-4.2)
-    const fill=new DirectionalLight('#e6f1ff',.37)
+    const fill=new DirectionalLight('#e6f1ff',.509)
     fill.position.set(4,1,2)
-    const sky=new HemisphereLight('#dae4ff','#f9e1d9',1.34)
+    const sky=new HemisphereLight('#e0e8ff','#f9ede2',1.488)
     this.scene.add(this.turn,this.pedestal,sun,edge,sky,fill,this.camera)
   }
   async init(){
@@ -122,7 +161,7 @@ export class Display {
     this.plate=plate
     dispose(this.turn)
     this.turn.clear()
-    this.current=f
+    this.current={...f,fit:fitSculpture(f)}
     // A full-resolution cast onto the porcelain keeps each fibre legible.
     // Self-occlusion within the coat is already baked into the hair roots.
     f.cat.traverse(n=>{if(n instanceof Mesh)n.castShadow=true})

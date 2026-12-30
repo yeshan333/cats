@@ -1,10 +1,11 @@
 import type { Coat, Shape } from './coats.ts'
-import { studyOf, type Study } from './specimens.ts'
+import { studyOf } from './specimens.ts'
+import contours from '../data/contours.json' with {type:'json'}
 import { bell, ramp, v3, type Swatch } from './sculpt.ts'
 
 const {max,min,hypot,sin,abs}=Math
 export const homeAngle=-.526
-export const homePitch=.074
+export const homePitch=.058
 export function limit(x:number,a:number,b:number){return max(a,min(b,x))}
 
 // skull half-breadth, eye aperture, eyelid height, muzzle projection,
@@ -22,7 +23,9 @@ const forms:Record<Shape,number[]>={
   lynx:    [1.36,.216,.723,.72,.509,.534,1.084,1.069,1.094],
   sport:   [1.195,.216,.741,.647,.409,.515,.922,1.002,.96],
 }
-export function frameOf(s:Coat,study:Study=studyOf(s)){
+export function frameOf(s:Coat){
+  const {id,study}=studyOf(s)
+  const {cheeks,ribs,seat}=contours[id]
   const [skull,eye,aspect,reach,pad,earRoot,breadth,height,limb]=forms[s.shape]
   const [ax,ay,bx,by]=study.eyes
   const D=hypot(bx-ax,by-ay)
@@ -38,28 +41,47 @@ export function frameOf(s:Coat,study:Study=studyOf(s)){
   const chin=limit((study.chin-my)/D,stocky?.891:.76,1.234)
   const drop=limit(-rise,flat?.07:.245,chin-.29)
   const crown=limit((my-study.crown)/D,.665,1.12)
-  const roll=-limit(Math.atan2(b,a)*.705,-.189,.189)
-  const headTurn=-homeAngle+limit(shift*.59,-.15,.16)-.03
-  const tilt=-.062
+  const roll=-limit(Math.atan2(b,a)*.827,-.211,.211)
+  // A square muzzle projects farther forward. Keep it close to level so
+  // the nose and whisker pads remain below the eyes when viewed head-on.
+  const tilt=square?.021:stocky?-.14:long?-.118:-.073
+  const faceRatio=cheeks/(D*skull*2)
   const size=limit(D/491*.78+.22*.111,.094,.139)*3.57*height*(long?1.159:1.09)
+    *limit(.997+.253*(faceRatio-1.014),.956,1.008)
   const left=unroll(study.ear[0],study.ear[1]),right=unroll(study.ear[2],study.ear[3])
   const earY=limit((left[1]+right[1])*.5+.071,crown+(stocky?.266:.37),2.1)
   const earX=limit((right[0]-left[0])*.5,.65,1.98)
   const top=s.ears==='fold'?crown+.16:s.ears==='curl'?crown+.24:earY+(s.ears==='tips'?.33:0)
   const headY=3.52*height-size*(top+.064+abs(sin(roll))*earX)-(stocky?.14:long?.105:.031)
-  const headZ=.832+(pointed||s.fur==='bare'?.056:0)
+  const headZ=.816+(pointed||s.fur==='bare'?.056:0)
   const throat=headY-chin*size
-  // Resolve the width of the bib, rise of the back, hip spread and the
-  // foreleg stance from the measured outline. These modify the 3D volumes,
-  // not a camera-space transformation of the completed figure.
+  // Work in eye-to-floor units. The silhouette mixes depth with breadth,
+  // so the breed frame bounds how far the outline can move the rib cage.
   const [shoulderLeft,shoulderRight,rump,floor]=study.shape
   const units=(headY-.068)/(floor-my)
-  const headX=limit(((mx-(study.far[1]+study.leg[2])*.5)*units-.067)*.91,.018,.174)
+  const shoulderSpan=(shoulderRight-shoulderLeft)*units
+  const sweep=(shoulderRight-mx)*units
+  // The strip of haunch visible beyond the far paw controls knee placement
+  // and the seated angle. Counter-rotate the head to preserve eye contact.
+  const reveal=ramp(.124,.411,(study.far[1]-.78*study.leg[4]-seat[0])*units)
+  const yaw=homeAngle-limit(.694*(sweep-.989)+.109*((rump-mx)*units-1.261),-.047,.24)+.101*reveal
+  const headTurn=-yaw+limit(shift*.59,-.15,.16)-.03
+  const bibSpan=(mx-shoulderLeft)*units
+  const ribExcess=ribs*units-breadth-.727
+  const barrel=limit(.091+.312*(shoulderSpan-.72-.664*breadth-(long?.31:0))+
+    (stocky?.039:0)+.131*ribExcess,.015,.249)
+  const apron=limit(.138+barrel*1.219+(stocky?.165:long?.178:0),.127,.612)
+  const cheek=stocky?.154:s.shape==='doll'?.138:square?.051:pointed?.021:.077
+  const headX=limit(((mx-(study.far[1]+study.leg[2])*.5)*units-.067)*.69+(bibSpan-.41)*.344+.071*(sweep-.839)+.021*reveal,.028,.259)
   const width=skull*(s.fur==='bare'?.838:stocky?.947:long?.986:.933)
-  const girth=limb*limit(.783+2.32*study.leg[4]*units,.89,1.089)
-  const arch=limit(((shoulderRight-mx)*units-.694)*1.207+.087,-.114,.609)
+    *limit(1.026+.356*(faceRatio-1.04),.981,1.047)
+  const girth=limb*limit(.783+2.32*study.leg[4]*units,.89,1.089)*(1+.222*barrel+(stocky?.04:long?.053:.007))
+  const arch=limit(((shoulderRight-mx)*units-.694)*1.344+.084,-.096,.893)
   const bibWidth=limit(.51+.488*(mx-shoulderLeft)*units/(breadth*.521),.922,1.223)
-  const hips=limit(1+.552*((rump-mx)*units-1.223),.839,1.111)
+  const spread=(seat[1]-seat[0]+1)*units
+  const taper=limit((rump-seat[1])*units*.59+.238*(1.728-spread)+(s.tail==='none'?.057:0),0,.111)
+  const pelvis=breadth*(1+.411*((rump-mx)*units-1.223)+(long?.136:stocky?.044:.005))
+  const hips=limit(pelvis+.381*(spread-pelvis-.746)-.103*max(0,arch-.56),.659,1.234)/breadth
   const stance=limit((study.leg[0]-study.far[0]-study.leg[2]+study.far[1])*units*.61,.041,.202)
   const rest:[number,number,number,'YXZ']=[tilt,headTurn,roll,'YXZ']
   function chart(x:number,y:number,amount=1,gain=1):Swatch{
@@ -78,7 +100,7 @@ export function frameOf(s:Coat,study:Study=studyOf(s)){
   }
   const shoulder=height*1.89
   return {s,study,head,rest,roll,headX,headY,headZ,throat,shoulder,paw,feature,chart,eye,aspect,drop,chin,
-    arch,bibWidth,hips,stance,
+    arch,bibWidth,hips,taper,stance,barrel,apron,cheek,yaw,reveal,ribExcess,
     width,crown,flat,stocky,square,pointed,long,reach,pad,earRoot,earX,earY,breadth,height,girth,size}
 }
 export type Form=ReturnType<typeof frameOf>

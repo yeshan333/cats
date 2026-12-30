@@ -21,23 +21,28 @@ export function neckJoint(f:Form){
     const x=clamp(y>=0?y/crown:-y/chin)
     const edge=pow(max(0,1-x**(y>0?2.25:2.11)),.488)
     const mid=-.114+(y>=0?-.111*x*x:(.879+.413*reach)*x**3.38)
-    const width=W*edge*(1+.014*bell((y+.208)/.313)-(y<0?(bare?.435:pointed?.342:square?.119:.155)*x*x:.082*x*x))
+    const cheek=f.cheek*bell((x-.546)/.54)*ramp(.45,-.346,y)
+    const width=W*edge*(1+cheek+.014*bell((y+.208)/.313)-(y<0?(bare?.435:pointed?.342:square?.119:.155)*x*x:.082*x*x))
     return {width,mid,back:edge*(1.193+(y<0?.445*x**2:0)),front:1.132*edge}
   }
-  const bib=(y:number)=>bell((y-throat+.321)/.529)*ramp(headY-.106,headY-.385,y)
-  const neckWidth=bare?.312:stocky?.49:long?.476:f.pointed?.324:.381
+  const bib=(y:number)=>bell((y-throat+.531)/.637)*ramp(headY-.106,headY-.385,y)
+  const neckWidth=bare?.312:stocky?.529:long?.489:f.pointed?.324:.401
   const neck=(t:number)=>1.655*H+(headY-1.655*H)*t
   // Each slice contains height, transverse radius and posterior/anterior
   // limits. The last value lets the nape follow the cat's turned head.
-  const {arch,headX,bibWidth}=f
+  const {arch,headX,bibWidth,barrel,apron}=f
+  // A high back rounds into the pelvis. Ease the slope over the whole
+  // lumbar curve, especially where a short tail leaves the outline exposed.
+  const dome=ramp(.468,.916,arch)
+  const pelvicTuck=f.s.tail==='none'?.146:f.s.tail==='bob'||f.s.tail==='pom'?.052:0
   const spine=sections([
-    [-.09,.23,-1.046,-.52,0],[.064,.51,-1.201,-.195,0],
-    [.275,.569,-1.266,.067,0],[.604,.565,-1.268,.358,0],
-    [.846,.549,-1.201,.536,0],[1.12,.517,-1.119-.149*arch,.645,0],
-    [1.385,.512,-.894-.391*arch,.811,0],[1.655,.548,-.529-.75*arch,1.053,0],
+    [-.09,.23,-1.046+pelvicTuck,-.52,0],[.064,.51,-1.212+1.429*pelvicTuck,-.157,0],
+    [.275,.577,-1.281+.833*pelvicTuck,.083+apron*.632,0],[.604,.568,-1.286+.214*pelvicTuck,.359+apron*.741,0],
+    [.846,.508,-1.213-.064*arch+.077*pelvicTuck,.496+apron*.583,0],[1.12,.526,-1.119-.126*arch+.062*dome,.684+apron*.391,0],
+    [1.385,.567,-.942-.298*arch+.089*dome,.939+.234*apron,0],[1.655,.572,-.643-.565*arch+.147*dome,1.097+.19*apron+.056*dome,0],
   ].map(([y,w,a,b,x])=>[y*H,w,a,b,x]).concat([
-    [neck(.244),.574,-.207-.731*arch,1.174,-.007],
-    [neck(.506),.302+neckWidth*.456,.041-.372*arch,1.152,-.029],
+    [neck(.244),.566,-.224-.704*arch-.032*dome,1.179+.235*barrel+.044*dome,-.007],
+    [neck(.506),.312+neckWidth*.456,.046-.332*arch-.053*dome,1.168+.18*barrel+.024*dome,-.029],
     [neck(.764),neckWidth,.205,headZ+.229,-.064],
     [neck(.904),neckWidth*.896,.329,headZ+.138,-.093],
     [neck(1.014),neckWidth*.69,.483,headZ+.091,-.112],
@@ -47,10 +52,11 @@ export function neckJoint(f:Form){
   function section(y:number){
     const [,w,back,front,xc]=spine(y)
     const ruff=long?bib(y):0
-    const cape=bell((y-1.681*H)/.593)
-    const waist=w*B*(1+.144*ruff+(long?.034:0)+(bibWidth-1)*cape)*(bare?1-.106*ramp(1.69,2.36,y):1)
+    const cape=bell((y-1.638*H)/.697)
+    const ribs=barrel*bell((y-1.494*H)/.609)+.091*f.ribExcess*bell((y-.982*H)/.472)
+    const waist=w*B*(1+ribs+.098*ruff+(long?.022:0)+(bibWidth-1)*cape)*(bare?1-.106*ramp(1.69,2.36,y):1)
     const tuck=bare?.121*ramp(1.57,2.27,y)*ramp(headY,headY-.21,y):0
-    const depth=max(.012,(front-back+.143*ruff-tuck)*.5)
+    const depth=max(.012,(front-back+.155*ruff-tuck)*.5)
     const cz=back+depth
     return {waist,cz,depth,xc:xc+headX*ramp(1.51*H,headY,y)}
   }

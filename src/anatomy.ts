@@ -22,7 +22,7 @@ export function sculptCat(s:Coat,density=1,plate?:Texture) {
   cat.add(trunk)
   const tail=new Group()
   const plume=Math.min(1,study.tail[3]/39)
-  const width=long?.158+.061*plume:bare?.063:s.shape==='round'?.144:s.fur==='rex'?.096:.089+.052*plume
+  const width=long?.159+.072*plume:bare?.063:s.shape==='round'?.155:s.fur==='rex'?.099:.099+.057*plume
   const pom=s.tail==='pom'
   const bob=s.tail==='bob'||s.tail==='pom'
   const arc=pom?
@@ -46,9 +46,18 @@ export function sculptCat(s:Coat,density=1,plate?:Texture) {
       const t=(i-4)/(arc.length-5)
       const crown=Math.sin(Math.PI*t)**1.764
       arc[i][0]+=.048*crown-reach*ramp(.57,1,t)
-      arc[i][1]+=.086*crown*plume-.112*ramp(.628,1,t)
+      arc[i][1]+=.117*crown*plume-.113*ramp(.628,1,t)
       arc[i][2]+=.033*ramp(.636,1,t)
-      arc[i][3]*=1+.224*crown*plume
+      arc[i][3]*=1+.261*crown*plume
+    }
+  }
+  if(!bob){
+    const spread=Math.min(.146,Math.max(-.042,.843*form.hips*form.breadth-.857))
+    for(let i=4;i<arc.length;i++){
+      const t=(i-4)/(arc.length-5)
+      arc[i][0]+=spread*Math.exp(-((t-.224)**2)/.083)
+      arc[i][2]+=.048*Math.sin(t*1.82)
+      arc[i][3]*=1+(form.stocky?.08:.033)
     }
   }
   if(s.tail!=='none'){
@@ -56,14 +65,14 @@ export function sculptCat(s:Coat,density=1,plate?:Texture) {
     swish.tube(arc,(p,_u,v)=>pom?dye.dark.clone():dye.tail(p,v),(_p,n,_u,v)=>{
       const dir=new Vector3().fromArray(spline(arc,v+.006)).sub(new Vector3().fromArray(spline(arc,v-.006)))
       if(pom)return dir.normalize().addScaledVector(n,.41).multiplyScalar(1.867)
-      const tuck=1-.725*ramp(.785,1,v)
+      const tuck=1-.704*ramp(.785,1,v)
       dir.normalize()
       if(long){
         const cross=n.clone().cross(dir).normalize()
         const twirl=.313*sin(7*TAU*_u+8*v+1.436*sin(v*TAU*2))+.101*sin(19*TAU*_u-21*v)
         dir.addScaledVector(cross,twirl).normalize()
       }
-      return dir.multiplyScalar((long?1.74:1.29)*(.71+.378*ramp(.06,.74,v))*tuck)
+      return dir.multiplyScalar((long?1.487:1.294)*(.71+.378*ramp(.06,.74,v))*tuck)
     },5340,116,46,(p,u,v)=>{
       const height=p.y/(width+.011)-1
       const shade=(.574+.491*ramp(.003,width*1.141,p.y))*(long?1+.122*sin(u*TAU*9+v*7+.97*sin(v*7)):1)

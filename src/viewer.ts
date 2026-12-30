@@ -1,6 +1,6 @@
 import { Raycaster, Vector2, Vector3 } from 'three/webgpu'
 import { loadPlate } from './plate.ts'
-import { Display,field,middle,portraitFrame,startPitch,startYaw } from './display.ts'
+import { Display,axisY,facePitch,startPitch } from './display.ts'
 import { type BreedId, type Part, records } from './collection.ts'
 import { coats } from './coats.ts'
 import { native,t } from './format.ts'
@@ -146,12 +146,11 @@ export class Viewer {
     const r=stageBounds(this.hit)
     if(r.height<=1||r.width<=1)return
     const height=innerHeight,width=innerWidth
-    const span=Math.min(r.height,r.width*1.12)
+    const unit=this.display.current.fit.unit(r.width,r.height)
     const mount=document.getElementById('app')!
     const bounds=[r.top,width-r.right,height-r.bottom,r.left].map(n=>n.toFixed(1)+'px').join(' ')
     if(mount.style.getPropertyValue('--opening')!==bounds)mount.style.setProperty('--opening',bounds)
-    this.display.resize({width,height,x:r.left+r.width*.5,y:r.top+r.height*.485,
-      unit:span/field(this.id)},Math.min(native?2:2.2,Math.max(native?1:1.5,devicePixelRatio||1)))
+    this.display.resize({width,height,x:r.left+r.width*.5,y:r.top+r.height*axisY,unit},Math.min(native?2:2.2,Math.max(native?1:1.5,devicePixelRatio||1)))
     this.wake()
   }
   private wake() {
@@ -283,7 +282,7 @@ export class Viewer {
     if(z===zoom||!frame)return
     // Orthographic zoom about the cursor. Keep two-finger scale centred so
     // both contacts can cross a model label without a jump in the view.
-    const base=pos(0,middle(this.id),0)
+    const base=pos(0,this.display.current!.fit.middle,0)
     if(z<=1){
       center.copy(base)
       this.faceState(false)
@@ -306,18 +305,20 @@ export class Viewer {
     this.wake()
   }
   reset(notify=true){
+    const f=this.display.current
+    if(!f)return
     this.manual()
     this.faceState(false,notify)
     this.display.zoom=1
-    this.display.yaw=startYaw
+    this.display.yaw=f.form.yaw
     this.display.pitch=startPitch
-    this.display.center.set(0,middle(this.id),0)
+    this.display.center.set(0,f.fit.middle,0)
     this.wake()
   }
   private headAt(yaw:number){
     const f=this.display.current!.form
     const target=f.head.clone().applyAxisAngle(vertical,yaw)
-    target.y+=portraitFrame(f).lift
+    target.y+=this.display.current!.fit.lift
     return target
   }
   private focus(target:Vector3,targetYaw:number,elevate:number,magnification:number,instant=false) {
@@ -340,14 +341,13 @@ export class Viewer {
     if(!this.active)return
     const on=document.querySelector('[data-do="face"]')?.getAttribute('aria-pressed')!=='true'
     this.faceState(on)
+    const {form,fit}=this.display.current!
     if(!on){
-      this.focus(pos(0,middle(this.id),0),startYaw,startPitch,1)
+      this.focus(pos(0,fit.middle,0),form.yaw,startPitch,1)
       return
     }
-    const f=this.display.current!.form
-    const yaw=-f.rest[1]
-    const {span}=portraitFrame(f)
-    this.focus(this.headAt(yaw),yaw,.049,clamp(.894*field(this.id)/span,2.03,3.14),instant)
+    const yaw=-form.rest[1]
+    this.focus(this.headAt(yaw),yaw,facePitch,fit.zoom,instant)
   }
   inspect(i:number) {
     const part=records[this.id].marks[i][0]

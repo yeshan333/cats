@@ -44,7 +44,7 @@ function parting(x:number,y:number,z:number){
 export function torso(f:Form,joint:NeckJoint,dye:ReturnType<typeof paints>,density:number,plate?:Texture){
   const {s,study,long,breadth:B,height:H,girth,headY,throat}=f
   const body=new Sculpt(s.fur,density)
-  const R=girth*(long?1.124:1)
+  const R=girth*(long?1.126:1)
   const rump=B*f.hips
   const bare=s.fur==='bare'
   const curl=s.fur==='wool'||s.fur==='wire'||s.fur==='rex'
@@ -53,17 +53,17 @@ export function torso(f:Form,joint:NeckJoint,dye:ReturnType<typeof paints>,densi
   // distinct arch over the calf and a long, low support on the floor.
   const thigh=sections([
     [-.104,.082,-.804,-.334,.446],[.005,.254,-1.039,-.062,.481],
-    [.151,.301,-1.142,.172,.494],[.352,.349,-1.154,.279,.481],
-    [.636,.397,-1.052,.411,.464],[.83,.398,-.977,.426,.45],
-    [1.003,.38,-.904,.373,.432],[1.187,.324,-.81,.224,.401],
-    [1.355,.199,-.68,.014,.348],[1.509,.012,-.467,-.435,.288],
+    [.151,.329,-1.146,.203,.493],[.352,.386,-1.172,.352,.487],
+    [.636,.416,-1.142,.463,.472],[.83,.401,-1.081,.506,.479],
+    [1.003,.371,-.985,.482,.483],[1.187,.321,-.874,.397,.461],
+    [1.355,.251,-.763,.231,.417],[1.516,.158,-.604,-.048,.378],[1.686,.012,-.365,-.336,.306],
   ])
-  const wrist=.161*R+.016
+  const wrist=.157*R+.012
   const arm=sections([
     [.027,.066,.091,wrist,.901],[.184,.151,.163,wrist,.87],
-    [.339,.137,.162,wrist+.003,.888],[.598,.161,.192,wrist+.039,.857],
-    [.874,.192,.227,wrist+.089,.812],[1.087,.221,.252,wrist+.131,.749],
-    [1.286,.236,.288,wrist+.155,.716],[1.516,.232,.278,wrist+.144,.696],
+    [.339,.149,.167,wrist+.009,.917],[.598,.175,.198,wrist+.031,.899],
+    [.874,.218,.238,wrist+.083,.856],[1.087,.247,.255,wrist+.131,.817],
+    [1.286,.249,.274,wrist+.151,.779],[1.516,.239,.269,wrist+.143,.733],
     [1.768,.178,.24,wrist+.127,.58],[1.985,.116,.159,wrist+.079,.496],
     [2.139,.009,.025,wrist+.028,.427]
   ])
@@ -74,11 +74,12 @@ export function torso(f:Form,joint:NeckJoint,dye:ReturnType<typeof paints>,densi
     const [,tw,tb,tf,tx]=thigh(h)
     const [,aw,ad,armX,az]=arm(h)
     const ax=armX+(f.stance-.126)*ramp(.12,1.316,h)*ramp(2.02,1.429,h)
-    const merge=.073+.182*ramp(1.022,1.742,h)
-    const fold=.055+.193*ramp(.805,1.461,h)
+    const merge=.073+.236*ramp(.979,1.762,h)
+    const fold=.092+.195*ramp(.921,1.603,h)+.073*bell((h-1.19)/.309)
     const rocking=.035*ramp(1.669,.297,h)
+    const seatReach=f.reveal*bell((h-.651)/.734)
     const padHeight=(y/R-.092)/.126
-    const toeHeight=(y/R-.082)/.098
+    const toeHeight=(y/R-.085)/.117
     const heelHeight=(y/R-.103)/.152
     const base=.001-y
     return (x:number,z:number)=>{
@@ -86,10 +87,12 @@ export function torso(f:Form,joint:NeckJoint,dye:ReturnType<typeof paints>,densi
       const X=abs(x)
       const A=x<0?-1:1
       let v=ellipse(x-xc,z-cz,waist,depth)
-      if(h<1.509&&z<.732){
-        let haunch=ellipse(X-tx*rump,z-(tb+tf)*.5,tw*rump,(tf-tb)*.5)
+      if(h<1.686&&z<.774){
+        const flank=(x<0?min(1.246,rump+.068*seatReach):rump)*(1-f.taper*bell((h-.43)/.796))
+        const swing=x<0?.178*seatReach:0
+        let haunch=ellipse(X-tx*flank,z-(tb+tf)*.5-swing,tw*flank,(tf-tb)*.5)
         if(y<.449*R){
-          const xx=(X-.496*rump)/(.184*R),zz=(z-.115)/(.436*R)
+          const xx=(X-.496*flank)/(.184*R),zz=(z-.115-swing)/(.436*R)
           const foot=(sqrt(xx*xx+heelHeight*heelHeight+zz*zz)-1)*.151*R
           haunch=join(haunch,foot,.071)
         }
@@ -105,13 +108,13 @@ export function torso(f:Form,joint:NeckJoint,dye:ReturnType<typeof paints>,densi
           if(zz>.019&&abs(xx)<.27&&y<.243*R){
             for(let i=0;i<4;i++){
               const side=i-1.5
-              const ox=(xx-.087*side)/.059
-              const oz=(zz-.146+.016*side*side)/.109
-              const toe=(sqrt(ox*ox+toeHeight*toeHeight+oz*oz)-1)*.067
-              foot=join(foot,toe,.012)
+              const ox=(xx-.087*side)/.063
+              const oz=(zz-.143+.016*side*side)/.104
+              const toe=(sqrt(ox*ox+toeHeight*toeHeight+oz*oz)-1)*.081
+              foot=join(foot,toe,.019)
             }
           }
-          fore=join(fore,foot*R,.087*R)
+          fore=join(fore,foot*R,.116*R)
         }
         v=join(v,fore,merge)
       }
@@ -120,11 +123,17 @@ export function torso(f:Form,joint:NeckJoint,dye:ReturnType<typeof paints>,densi
   }
   const mesh=skin(.022,top,section)
   mesh.points.forEach((p,i)=>joint.necks(p,mesh.normals[i]))
+  const floor=study.shape[3]
+  const eyeRow=(study.eyes[1]+study.eyes[3])*.5
+  const elbow=.118+(headY-.118)*(floor-study.leg[1])/(floor-eyeRow)
+  const sleeve=clamp((elbow/H-1.116)/.596)
   const foreleg=(p:Vector3)=>{
-    const h=p.y/H
-    return ramp(1.586,1.114,h)*ramp(.447,.648,p.z)
+    const top=1.456+.211*sleeve-(long?.219:.112)*bell(p.x/.187)
+    return ramp(top,top-.493,p.y/H)*ramp(.467,.692,p.z)*ramp(.763,.538,abs(p.x)/B)
   }
   const spotted=s.paint==='rosette'||s.paint==='mau'
+  const smooth=s.paint==='solid'||s.paint==='point'
+  const level=(q:number)=>smooth?.221+.611*q:q
   const markings=spotted?scatteredSpots(s,mesh.points,mesh.normals):undefined
   function paint(p:Vector3,n:Vector3){
     if(bare){
@@ -160,7 +169,7 @@ export function torso(f:Form,joint:NeckJoint,dye:ReturnType<typeof paints>,densi
       const wave=31*y+2.551*sin(7*z+6*x)+1.831*sin(16*x-.9*y)+sin(y*6+4*x)
       const fleece=s.fur==='wool'?.021*sin(wave)+.007*cos(1.64*wave):
         .0065*sin(69*y+3*cos(5*a)+2*sin(13*a))
-      const fringe=(.038*cos(parting(x,y,z))+.014*sin(38*a-3.25*y))*bib(y)
+      const fringe=(.026*cos(parting(x,y,z))+.011*sin(38*a-3.25*y))*bib(y)
       p.addScaledVector(n,(curl?fleece:fringe)*ramp(.13,.48,y))
       if(s.fur==='wool'){
         const gradient=v3(cos(7*z+6*x)*.43+.711*cos(16*x-.9*y),1,.637*cos(7*z+6*x))
@@ -179,52 +188,55 @@ export function torso(f:Form,joint:NeckJoint,dye:ReturnType<typeof paints>,densi
     const sign=x<0?-1:1
     const leg=foreleg(p)
     const u=x/(width*B),v=(z*2-back-front)/(front-back)
-    const cover=ramp(.192,.872,v)*ramp(.729,1.337,h)
+    // On a seated figure the fronts of both stifles can share the same
+    // depth as the chest. Stop the bib at the inside of the forelimbs.
+    const sternum=ramp(1.312,.631,abs(u))+ramp(.969,1.55,h)
+    const cover=ramp(.203,.907,v)*ramp(.568,1.154,h)*min(1,sternum)
     const topShade=ramp(throat-.246,headY-.093,y)
-    const between=bell(x/.174)*bell((z-.798)/.352)*ramp(1.31,.92,h)
+    const between=bell(x/.116)*bell((z-.853)/.371)*ramp(1.378,.68,h)
     const under=bell((z-.461)/.26)*bell((h-.596)/.612)
-    const cleft=bell((z+.02+.73*(h-.714)**2)/.343)*bell((x-sign*.582*B)/.159)
-    const shadow=(1-.436*topShade-.398*exp(-13*y)-.234*between-.243*under-.14*cleft)
+    const cleft=bell((z-.191+.861*(h-.764)**2)/.439)*bell((x-sign*.616*B)/.153)
+    const shadow=(1-.294*topShade-.331*exp(-13*y)-.151*between-.216*under-.206*cleft)
       *(1-.164*ramp(-.21,-.812,n.y))
-    const lock=long?(.099+.436*bib(y))*cos(parting(x,y,z))+.079*sin(43*x+sin(8*y)):
+    const lock=long?(.061+.202*bib(y))*cos(parting(x,y,z))+.079*sin(43*x+sin(8*y)):
       .022*sin(34*x+1.02*sin(8*y)+.44*cos(18*y+8*x))
-    const elevated=.982+.092*x+.146*ramp(-.2,.92,n.x)
+    const elevated=1.031+.078*x+.146*ramp(-.2,.92,n.x)
     const gain=(elevated+lock)*shadow
     // Use different charts for the sternum, sides and paws. Only coverage
     // is interpolated at the shoulder: averaging the UVs themselves would
     // drag the stripes of the forearm over the rib cage.
     // Use the lower jaw and elbow heights to place the first collar
     // stripe. Continue past each end so the pattern never stalls.
-    const x0=.931*u+.178*(1-clamp(v))+.044*sin(y*7.4+sin(x*7.1))
+    const x0=.894*u+.173*(1-clamp(v))+.024*sin(y*6.4+sin(x*4.27))
     const start=study.chin+7
     const extent=study.leg[1]-start
     const shift=(start-study.chest[1])/study.chest[3]
-    const factor=max(1.273,min(2.473,extent/study.chest[3]/(throat-1.348*H)))
-    const y0=min(-.66,max(-1.018,shift))+factor*(throat+.042-y)+.109*u*u+.067*sin(6*x)+.086*(1-v)
-    const chestLight=long?1.413:1.152
+    const factor=max(1.248,min(2.625,extent/study.chest[3]/max(.286,throat-max(1.12*H,elbow-.11))))
+    const y0=min(-.58,max(-1.013,shift))+factor*(throat+.017-y)+.19*u*u+.043*sin(5*x)+.072*(1-v)
+    const chestLight=long?1.184:1.286
     const primary=patch(study.chest,x0,y0,cover*.986,gain*chestLight)
     const [a,b,c,d,radius]=sign>0?study.leg:
       [study.far[0],study.leg[1],study.far[1],study.far[2],study.leg[4]*.78]
-    const t=clamp((1.473-h)/1.302)
+    const t=clamp((elbow-y)/(elbow-.185*R))
     const toes=ramp(.278,.106,y/R)*ramp(.84,1.045,z+sign*.035)
     const radial=(abs(x)-cx)/(max(w,.156)*R)
     const around=(z-cz)/(max(r,.172)*R)
     const toeX=(abs(x)-wrist)/R
     const ripples=bell(toeX/.013)+bell((abs(toeX)-.087)/.014)
     const grooves=ramp(.949,1.127,z)*ramp(.242,.124,y/R)*ripples
-    const wx=sign*(.856*radial+.066*sin(around*2.73))
-    const armGain=((long?1.273:1.144)-.061*sign-.284*ramp(.844,.471,z))*shadow*(1-.232*grooves)
+    const wx=sign*(.962*min(1.023,max(-1.023,radial))+.063*sin(around*2.73))
+    const armGain=((long?1.463:1.489)-.031*sign-.294*ramp(.822,.466,z))*shadow*(1-.16*grooves)
     // Carry the wrist down over a rounded instep. The last few millimetres
     // of texture run from the carpus to the toes, not straight down the limb.
     const xArm=a+(c-a)*t+radius*wx
-    const bend=(5.551+4.136*sin(t*13.43))*around+2.136*sin(4.57*radial+9*t)
+    const bend=-3.849*around+1.577*sin(3.85*radial+8.51*t)+3.183*min(1.314,radial*radial)
     const yArm=b+(d-b)*t+(bare?2.38*around:bend*ramp(0,.137,t)*ramp(1,.862,t))
-    const xPaw=c+radius*sign*(5.39*toeX-.178*around)
+    const xPaw=c+radius*sign*(4.719*toeX-.128*around)
     const yPaw=d+min(27,study.shape[3]-d-5)*(ramp(.222,.025,y/R)*.628+.315*ramp(.871,1.174,z))
     const socks=s.paint==='gloves'||s.paint==='shoe'?ramp(.261,.169,y+.009*sin(17*x)):0
     const armMap:Swatch=[
       xArm+(xPaw-xArm)*toes,yArm+(yPaw-yArm)*toes,
-      (bare?.613:.964)*leg,armGain*(1+.093*toes+.268*socks),
+      (bare?.613:.964)*leg,armGain*(1+.162*toes+.208*socks),
     ]
     const mantle=y>headY-.743?joint.nape(p,joint.napeWeight(y)):armMap
     if(bare){
@@ -243,15 +255,18 @@ export function torso(f:Form,joint:NeckJoint,dye:ReturnType<typeof paints>,densi
       ]
       return layer(mantle,side,frontSkin)
     }
-    const bodyDim=1-.226*exp(-y*5)-.142*under
+    const bodyDim=1.068-.201*exp(-y*5)-.136*under
     const variegated=dye.tabby&&!spotted
     const ripple=.123*sin(3.1*y+x*6.24)+.061*cos(9*y+2*z)
+    // Smooth coats can have a bright rim at the top of the knee patch.
+    // Keep the rim local to the thigh instead of tiling it across the ribs.
+    const stifle=smooth?1+.237*bell((h-1.096+.397*(z-.201)**2)/.133)*ramp(.38,.76,abs(x)/B):1
     const side=patch(study.flank,(-z-.16)*1.613+y*.29+.45*x+ripple,
-      1.82*(1.043-h)+.286*z+.087*sin(7.164*x+2*y),spotted?.11:variegated?.871:.804,gain*bodyDim*1.135)
+      level(1.82*(1.043-h)+.286*z+.087*sin(7.164*x+2*y)),spotted?.11:variegated?.871:.804,gain*bodyDim*1.146*stifle)
     if(v<.192){
       const dorsal=ramp(.121,-.826,v)*(spotted?.084:.752)
       const backMap=patch(study.flank,x*1.994+.448*y+.165*cos(5.16*y+3*x),
-        1.72*(1.125-h)+.38*z+.129*sin(6.7*x+y),dorsal,gain*bodyDim*1.091)
+        level(1.72*(1.125-h)+.38*z+.129*sin(6.7*x+y)),dorsal,gain*bodyDim*1.091)
       // Front and back charts meet where neither has coverage.
       return layer(mantle,side,backMap)
     }
@@ -259,21 +274,21 @@ export function torso(f:Form,joint:NeckJoint,dye:ReturnType<typeof paints>,densi
   }
   body.skin(mesh,paint,(p,n)=>{
     if(p.y<.017||n.y<-.844)return v3(0,0,0)
-    const ruff=bib(p.y),leg=foreleg(p)
-    const rear=bell((p.y/H-.56)/.492)*bell((p.z+.34)/.646)
-    const strength=(.78+(long?1.066:.88)*ruff+.211*rear-.17*leg)*ramp(headY,headY-.364,p.y)
+    const ruff=bib(p.y)*(.85+.19*ramp(-.26,.82,p.z)),leg=foreleg(p)
+    const rear=bell((p.y/H-.533)/.559)*bell((p.z+.25)/.713)
+    const strength=(.899+(long?.538:.762)*ruff+(long?.551:.294)*rear-.208*leg)*ramp(headY,headY-.364,p.y)
     const toe=ramp(.284,.073,p.y/R)*leg
     const flow=v3(p.x*(.182+ruff*.282)+.093*sin(14*p.x+4*p.y),
       -.96+toe*.62,-.69*ramp(.87,-.18,p.z)-.042+leg*.096+.59*toe)
     if(long){
       const angle=Math.atan2(p.x,p.z-.524)
       const phase=parting(p.x,p.y,p.z)
-      const converge=(.875*sin(phase)+.291*sin(phase*2))*ruff
-      flow.x-=cos(angle)*converge
+      const converge=(.425*sin(phase)+.164*sin(phase*2))*ruff
+      flow.x-=cos(angle)*converge+.644*p.x*ruff*ramp(.371,1.014,p.z)
       flow.z+=sin(angle)*converge
-      flow.z+=.417*ruff*sin(7*p.y+cos(4*angle))
+      flow.z+=.224*ruff*sin(7*p.y+cos(4*angle))
     }
-    const locks=long?1+.323*ruff*cos(parting(p.x,p.y,p.z)):1
+    const locks=long?1+.232*ruff*cos(parting(p.x,p.y,p.z)):1
     return flow.normalize().multiplyScalar(strength*(1-.723*toe)*locks)
   },long?4810:3970,dress)
   body.positions.transform(1,y=>max(.001,y))

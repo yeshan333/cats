@@ -128,5 +128,5 @@ export const studies:Record<BreedId,Study> = {
 export function studyOf(s:Coat){
   const id=ids.find(k=>coats[k]===s)
   if(!id)throw Error('Missing morphology for '+id)
-  return studies[id]
+  return {id,study:studies[id]}
 }
