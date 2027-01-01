@@ -1,4 +1,5 @@
 import type { Texture, Vector3 } from 'three/webgpu'
+import { mini } from './platform.ts'
 import { Sculpt, bell, clamp, layer, patch, ramp, v3, type Swatch } from './sculpt.ts'
 import { scatteredSpots } from './rosettes.ts'
 import { sections, skin } from './skin.ts'
@@ -121,7 +122,7 @@ export function torso(f:Form,joint:NeckJoint,dye:ReturnType<typeof paints>,densi
       return max(base,v)
     }
   }
-  const mesh=skin(.022,top,section)
+  const mesh=skin(mini?.072:.022,top,section)
   mesh.points.forEach((p,i)=>joint.necks(p,mesh.normals[i]))
   const floor=study.shape[3]
   const eyeRow=(study.eyes[1]+study.eyes[3])*.5

@@ -1,4 +1,5 @@
 import { Color, Group, type Texture } from 'three/webgpu'
+import { mini } from './platform.ts'
 import type { paints } from './pigment.ts'
 import { Sculpt, TAU, ash, bell, ivory, mix, ramp, v3, patch, layer } from './sculpt.ts'
 import type { NeckJoint } from './nape.ts'
@@ -71,7 +72,7 @@ export function pinna(f:Form,joint:NeckJoint,sign:number,dye:Dye,density:number,
   const inside=(u:number,t:number)=>ramp(.37,.89,cos(TAU*u))*ramp(.94,.71,t)*ramp(.02,.24,t)
   const [tipX,tipY]=sign<0?study.ear.slice(0,2):study.ear.slice(2)
   const base=f.chart(baseX*sign,baseY)
-  const around=72,up=49
+  const around=mini?32:72,up=mini?20:49
   shell.surface(around,up,shape,(_p,u,t)=>{
     const fleck=.059*sin(68*t+7.2*cos(3*TAU*u))+.043*cos(17*TAU*u)
     const c=mix(coat,rosy,inside(u,t)*(fold?.11:1))
@@ -103,7 +104,7 @@ export function pinna(f:Form,joint:NeckJoint,sign:number,dye:Dye,density:number,
     return layer(front,back,dye.mask?joint.nape(joint.world(p),.719*end):undefined)
   })
   if(s.fur!=='bare'&&!fold){
-    for(const k of [-1,1])for(let i=0;i<(tuft?47:19);i++){
+    for(const k of [-1,1])for(let i=0;i<(mini?(tuft?10:5):tuft?47:19);i++){
       const t=.138+.48*(.5+.5*cos(i*14.03))
       const p=shape(k*(.128+.061*sin(2.71*i)),t)
       const length=(curl?.251:tuft?.46:.226)*(.56+.44*cos(i*15.1))+.063
@@ -113,8 +114,9 @@ export function pinna(f:Form,joint:NeckJoint,sign:number,dye:Dye,density:number,
         [p.x-x,p.y+up,p.z+.075,.0003]],()=>tint,undefined,0,5,4)
     }
     if(outer){
-      for(let i=0;i<31;i++){
-        const p=shape(i/31,.916+.056*sin(71*i))
+      const strands=mini?10:31
+      for(let i=0;i<strands;i++){
+        const p=shape(i/strands,.916+.056*sin(71*i))
         const h=.183+.299*(.5+.5*sin(i*23))
         const splay=sign*(.078+.123*cos(i*7))
         shell.tube([[p.x,p.y-.031,p.z,.0062],[p.x+splay*.29,p.y+.165,p.z-.042,.0039],

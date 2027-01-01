@@ -6,6 +6,7 @@ import { attribute, mix as blend, texture, modelNormalMatrix, normalView, positi
 import { Channels, Triangles } from './streams.ts'
 import { fineFur, type Nap } from './down.ts'
 import type { Fur } from './coats.ts'
+import { mini } from './platform.ts'
 
 export const TAU = Math.PI * 2
 export const clamp = (x: number) => Math.min(1, Math.max(0, x))
@@ -132,6 +133,17 @@ export class Sculpt {
       const fibre:Texel=[sample(0),sample(1),sample(2),sample(3)*light]
       if(a.t.length!==4)fibre.push(sample(4),sample(5),sample(6),sample(7)*light)
       if(a.t.length===12)fibre.push(sample(8),sample(9),sample(10),sample(11)*light)
+      if(mini){
+        // Represent a lock with a single two-sided taper. Keep the comb direction,
+        // plate coordinates and highlights without generating individual curls.
+        this.strand=dir
+        const halfWidth=.016+width*4
+        const i=this.point(p.clone().addScaledVector(across,halfWidth),n,colour,fibre)
+        this.point(p.clone().addScaledVector(across,-halfWidth),n,colour,fibre)
+        this.point(tip,n,colour,fibre,1.15)
+        this.indices.push(i,i+1,i+2,i+2,i+1,i)
+        continue
+      }
       if(wool&&guard) {
         this.curl(p,n,dir,across,length,width,colour,fibre,1.08*lock+wave)
         continue

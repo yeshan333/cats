@@ -1,6 +1,8 @@
 node_modules/
 .tools/
 .artifacts/
+/.codex/minitool-zip-builder-*.skill
+/.codex/skills/minitool-zip-builder/
 .threert/
 dist/
 .DS_Store

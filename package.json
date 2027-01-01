@@ -11,6 +11,7 @@
   "scripts": {
     "dev": "node scripts/web.mjs --serve",
     "build": "node scripts/web.mjs",
+    "build:minitool": "node scripts/minitool.mjs",
     "locale": "node scripts/locale.mjs",
     "contours": "node scripts/contours.mjs",
     "portraits": "node scripts/portraits.mjs",
@@ -22,6 +23,7 @@
     "test:models": "node tests/models.mjs",
     "test:silhouettes": "node tests/silhouettes.mjs",
     "test:offline": "node tests/browser.mjs --offline",
+    "test:minitool": "node tests/minitool.mjs",
     "test:live": "node tests/live.mjs",
     "test:native": "node tests/native.mjs",
     "test:offscreen": "node tests/offscreen.mjs",

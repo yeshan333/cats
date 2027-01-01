@@ -4,6 +4,7 @@ import { Display,axisY,facePitch,startPitch } from './display.ts'
 import { type BreedId, type Part, records } from './collection.ts'
 import { coats } from './coats.ts'
 import { native,t } from './format.ts'
+import { mini } from './platform.ts'
 
 const clamp=(n:number,min:number,max:number)=>Math.max(min,Math.min(max,n))
 const reduce=()=>typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -75,16 +76,31 @@ export class Viewer {
   private hit?:HTMLElement
   private labels:HTMLElement[]=[]
   private error=false
+  private low=false
+  private slowFrames=0
   constructor(canvas:HTMLCanvasElement,fail:(reason:unknown)=>void,onFace:(on:boolean)=>void){
     this.onFace=onFace
     this.fail=fail
+    if(mini&&(!String.prototype.trimEnd||!Promise.prototype.finally||typeof WebGL2RenderingContext==='undefined')){
+      throw Error('Use the still sculpture on this WebView')
+    }
     this.display=new Display(canvas)
+    if(mini){
+      canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();this.stop(event)})
+      // A restored context has no valid resources. Stay on the poster until reopen.
+      canvas.addEventListener('webglcontextrestored',()=>this.leave())
+      this.display.renderer.debug.onShaderError=()=>{throw Error('Shader compilation failed')}
+    }
     this.pending=this.display.init().then(()=>{
       this.display.renderer.onDeviceLost=info=>this.stop(info)
     })
     window.addEventListener('resize',()=>this.resize())
     document.addEventListener('visibilitychange',()=>{
       if(!document.hidden)this.wake()
+      else if(mini){
+        if(this.frame)cancelAnimationFrame(this.frame)
+        this.prev=this.frame=this.slowFrames=0
+      }
     })
   }
   private stop(e:unknown) {
@@ -111,7 +127,8 @@ export class Viewer {
         map.dispose()
         return
       }
-      try{this.display.model(id,innerWidth<780?.72:1,map)}
+      const compactDensity=['long','silky','wool'].includes(coats[id].fur) ? .04 : 0
+      try{this.display.model(id,mini?compactDensity:innerWidth<780?.72:1,map)}
       catch(error){map.dispose();throw error}
     }
     this.active=true
@@ -138,6 +155,7 @@ export class Viewer {
     if(this.frame)cancelAnimationFrame(this.frame)
     this.frame=0
     this.prev=0
+    this.slowFrames=0
     this.rest()
     document.documentElement.removeAttribute('data-render')
   }
@@ -150,7 +168,13 @@ export class Viewer {
     const mount=document.getElementById('app')!
     const bounds=[r.top,width-r.right,height-r.bottom,r.left].map(n=>n.toFixed(1)+'px').join(' ')
     if(mount.style.getPropertyValue('--opening')!==bounds)mount.style.setProperty('--opening',bounds)
-    this.display.resize({width,height,x:r.left+r.width*.5,y:r.top+r.height*axisY,unit},Math.min(native?2:2.2,Math.max(native?1:1.5,devicePixelRatio||1)))
+    if(mini&&!CSS.supports('inset','0')){
+      const sides=['top','right','bottom','left']
+      bounds.split(' ').forEach((value,i)=>mount.style.setProperty('--cut-'+sides[i],value))
+    }
+    const ratio=mini?Math.min(devicePixelRatio||1,this.low?1:1.5,Math.sqrt((this.low?1e6:2e6)/(width*height))):
+      Math.min(native?2:2.2,Math.max(native?1:1.5,devicePixelRatio||1))
+    this.display.resize({width,height,x:r.left+r.width*.5,y:r.top+r.height*axisY,unit},ratio)
     this.wake()
   }
   private wake() {
@@ -164,6 +188,17 @@ export class Viewer {
   private draw(time:number) {
     this.frame=0
     if(!this.active||!this.display.frame||document.hidden)return
+    if(mini&&this.prev){
+      const elapsed=time-this.prev
+      if(elapsed<31){this.schedule();return}
+      this.slowFrames=elapsed>55?this.slowFrames+1:0
+      if(this.slowFrames>=20){
+        if(this.low)return this.stop(Error('Slow rendering'))
+        this.low=true
+        this.slowFrames=0
+        this.resize()
+      }
+    }
     const dt=this.prev?clamp(time-this.prev,0,50):0
     this.prev=time
     try{
@@ -180,6 +215,7 @@ export class Viewer {
       if(document.documentElement.dataset.render!=='ready')document.documentElement.dataset.render='ready'
       if(this.motion||this.breath||this.rotating)this.wake()
       else if(this.settle>0){this.settle--;this.schedule()}
+      else if(mini)this.prev=this.slowFrames=0
     }catch(error){this.stop(error)}
   }
   private align(){

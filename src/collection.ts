@@ -86,7 +86,7 @@ const index = ids.map(id=>{
   const {name,aliases,origin,marks,lead,mood}=records[id]
   const fields=[id,...name.split('|'),tr(name.split('|')[0]),...aliases.split(' '),...tr(aliases).split(' ')]
   const words=[...fields,localeData.phonetic[id],...[origin,hair(id),size(id),mood,lead,
-    ...marks.map(x=>x[1]),...themesOf(id).map(key=>families[key])].flatMap(pair=>[...pair.split('|'),tr(pair.split('|')[0])])]
+    ...marks.map(x=>x[1]),...themesOf(id).map(key=>families[key])].reduce<string[]>((out,pair)=>out.concat(pair.split('|'),tr(pair.split('|')[0])),[])]
   return {id, fields:fields.map(normalize), full:words.map(normalize).join(' ')}
 })
 export function search(query:string,pool:BreedId[]=ids) {

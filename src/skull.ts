@@ -1,4 +1,5 @@
 import { Color, Group, MeshPhongNodeMaterial, type Texture, type Vector3 } from 'three/webgpu'
+import { mini } from './platform.ts'
 import type { paints } from './pigment.ts'
 import { Sculpt, TAU, ash, bell, clamp, ivory, layer, mix, patch, ramp, v3, type Texel } from './sculpt.ts'
 import type { Form } from './proportions.ts'
@@ -109,7 +110,7 @@ export function skull(f:Form,joint:NeckJoint,dye:Dye,density:number,plate?:Textu
     return layer(chart(x,y,strength*lid*(1-meeting),gain),fur,
       joint.nape(world,nape*joint.napeWeight(world.y)*(1-t)))
   }
-  const across=162,down=106
+  const across=mini?68:162,down=mini?42:106
   face.surface(across,down,path,p=>{
     const c=hue(p)
     c.multiplyScalar(1-.29*root(p))
@@ -144,7 +145,7 @@ export function skull(f:Form,joint:NeckJoint,dye:Dye,density:number,plate?:Textu
   const noseWidth=flat?.183:square?.195:.179
   const tip=at(0,-drop)
   // The nasal planum has swept wings, two recessed nostrils and a central cleft.
-  nose.surface(51,22,(u,v)=>{
+  nose.surface(mini?23:51,mini?10:22,(u,v)=>{
     const t=2*u-1
     const x=t*noseWidth
     const lo=-.11+.122*abs(t)**1.32
@@ -177,7 +178,7 @@ export function skull(f:Form,joint:NeckJoint,dye:Dye,density:number,plate?:Textu
       const dome=.11*r*max(0,1-b*b)
       return v3(x0+x,y,at(x+x0,y)+.011+dome+edge)
     }
-    cornea.surface(65,37,(u,v)=>eyePoint(u,2*v-1),(_p,u,v)=>{
+    cornea.surface(mini?25:65,mini?15:37,(u,v)=>eyePoint(u,2*v-1),(_p,u,v)=>{
       const a=(u-.5)*2,b=(v-.5)*2
       const dist=hypot(a,b*sqrt(max(0,1-a*a)))
       const radial=1+.16*cos(84*Math.atan2(b,a)+dist*3)
@@ -208,7 +209,7 @@ export function skull(f:Form,joint:NeckJoint,dye:Dye,density:number,plate?:Textu
     // its proportions. Each pair of margins meets just below the equator.
     for(const dir of [-1,1]){
       const skin=new Sculpt('bare')
-      const cols=48,rows=17
+      const cols=mini?20:48,rows=mini?7:17
       function margin(u:number,v:number,blink:number){
         const a=2*u-1
         const start=dir*.984*(1-blink)+(-.238*(1-a*a)-dir*.019)*blink

@@ -1,5 +1,6 @@
 import { SRGBColorSpace, TextureLoader } from 'three/webgpu'
 import type { BreedId } from './coats.ts'
+declare const __FELIS_MINI__:boolean
 
 declare const __FELIS_WEB__:boolean
 declare global {
@@ -32,7 +33,7 @@ function offline(id:BreedId) {
 }
 
 export async function loadPlate(id:BreedId,source?:string) {
-  const fromFile=typeof __FELIS_WEB__!=='undefined'&&location.protocol==='file:'
+  const fromFile=typeof __FELIS_MINI__==='undefined'&&typeof __FELIS_WEB__!=='undefined'&&location.protocol==='file:'
   const path=source??(fromFile?await offline(id):'assets/gallery/'+id+'.webp')
   const map=await new TextureLoader().loadAsync(path)
   map.colorSpace=SRGBColorSpace

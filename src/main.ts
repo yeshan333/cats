@@ -1,21 +1,18 @@
 import { breedOK, familyKeys, ids, langOK, neighbors, partner, themesOf, type BreedId, type Family } from './collection.ts'
-import { exhibit, note, specimen } from './exhibit.ts'
+import { exhibit, note, observeStrip, specimen } from './exhibit.ts'
 import { esc, favorite, lang, modalHeader, modes, native, pages, record, setLang, t, title, topbar, type Mode,type Page } from './format.ts'
 import { icon } from './icons.ts'
 import { Loupe,reader } from './loupe.ts'
 import { canonical, choose, crops, loadSaved, query, readRoute, route, type Crop } from './navigation.ts'
-import { about, atlas, catalog, compare, emptyFilters, lookup, menu, newQuiz, picker, quiz, results } from './pages.ts'
+import { about, atlas, batch, catalog, compare, emptyFilters, lookup, menu, newQuiz, picker, quiz, results } from './pages.ts'
 import type { Viewer } from './viewer.ts'
+import { mini, storage, share, onStorageError } from './platform.ts'
 
 const one=<T extends HTMLElement=HTMLElement>(selector:string)=>document.querySelector<T>(selector)!
 const all=(selector:string)=>Array.from(document.querySelectorAll<HTMLElement>(selector))
 const root=document.documentElement
 const main=one('#main'),bar=one('#bar'),app=one('#app')
 const modal=one<HTMLDialogElement>('#modal'),notice=one('#notice')
-const storage={
-  get(k:string){try{return localStorage.getItem('felis.'+k)}catch{return null}},
-  put(k:string,v:string){try{localStorage.setItem('felis.'+k,v);return true}catch{return false}}
-}
 const locale=storage.get('lang')
 const initial=langOK(locale)?locale:'zh-CN'
 let state=native?{...route(),mode:'model' as Mode,lang:initial}:readRoute(location.href,initial)
@@ -40,6 +37,7 @@ function showLabels(on:boolean){
   if(!on)setNote()
 }
 let filters=emptyFilters()
+let limit=batch
 let game=newQuiz()
 let viewer:Viewer|undefined
 let loupe:Loupe|undefined
@@ -65,7 +63,7 @@ function sync(push=false){
   const suffix=t('猫咪品种博物馆|Felis Museum')
   const name=state.page==='home'?title(state.id):state.page==='compare'?title(state.id)+' × '+title(state.other):t(pages[state.page])
   document.title=name+' · '+suffix
-  if(!native){
+  if(!native&&!mini){
     const url=query(state)
     if(location.search!==url||location.hash)try{
       if(push)history.pushState(null,'',url)
@@ -78,6 +76,7 @@ function hideModal(){
   loupe=undefined
   if(modal.contains(notice))app.appendChild(notice)
   if(modal.open)modal.close()
+  root.classList.remove('modal-open')
   modal.innerHTML=''
   dialog=''
   backProfile=false
@@ -88,6 +87,7 @@ function show(kind:string,content:string){
   modal.className=kind
   modal.innerHTML=content
   modal.showModal()
+  root.classList.add('modal-open')
   modal.querySelector<HTMLElement>('.scroll-dialog')?.scrollTo?.(0,0)
   if(kind==='picker')one('input#keyword').focus()
   else if(kind==='loupe')one('.lightbox').focus()
@@ -117,9 +117,10 @@ function enlarge(id:BreedId,photo:boolean,index?:number){
 }
 async function copy(url:string){
   try{
-    await navigator.clipboard.writeText(url)
-    announce(t('链接已复制|Link copied'))
+    await share(url)
+    if(!mini)announce(t('链接已复制|Link copied'))
   }catch{
+    if(mini)return announce(t('当前无法分享，请在全屏模式下稍后再试|Sharing unavailable. Try again in full screen.'))
     if(state.detail){state.detail=false;sync()}
     show('small',modalHeader(t('复制链接|Copy link'))+`<div class="scroll-dialog"><input readonly id="address" value="${esc(url)}" aria-label="URL"></div>`)
     const field=one<HTMLInputElement>('#address')
@@ -200,11 +201,12 @@ function draw(preserve=false,change=true){
   const {page,id,mode,other,theme,detail}=state
   switch(page){
     case 'home':main.innerHTML=exhibit(id,mode,visibleLabels(),saved.has(id));keepInView(strip);break
-    case 'catalog':main.innerHTML=catalog(filters,saved);break
+    case 'catalog':limit=batch;main.innerHTML=catalog(filters,saved);break
     case 'map':main.innerHTML=atlas(id,theme);break
     case 'compare':main.innerHTML=compare(id,other,state.crop);break
     case 'quiz':main.innerHTML=quiz(game);break
   }
+  if(mini)observeStrip(document.querySelector('.strip'))
   if(!preserve)window.scrollTo?.(0,0)
   void activate()
   if(change)sync(!preserve)
@@ -248,7 +250,7 @@ function save(id:BreedId){
   if(saved.has(id))saved.delete(id)
   else saved.add(id)
   const ok=storage.put('saved',JSON.stringify([...saved]))
-  if(state.page==='catalog')main.innerHTML=catalog(filters,saved)
+  if(state.page==='catalog')main.innerHTML=catalog(filters,saved,limit)
   else{
     all(`[data-do="save:${id}"]`).forEach(el=>{
       const holder=document.createElement('div')
@@ -286,6 +288,13 @@ function perform(action:string){
       visit(v as Page)
       break
     case 'search':openSearch();break
+    case 'catalog-more':
+      limit=i
+      one('#matches').innerHTML=results(filters,saved,limit)
+      break
+    case 'lookup-more':
+      one('#lookup').innerHTML=lookup(one<HTMLInputElement>('#keyword').value,purpose,excluded,i)
+      break
     case 'menu':case 'languages':show('small',menu(page,cmd==='languages'));break
     case 'lang':
       if(langOK(v)){
@@ -294,7 +303,7 @@ function perform(action:string){
         draw(true)
       }
       break
-    case 'copy':void copy(canonical(state));break
+    case 'copy':void copy(mini?'':canonical(state));break
     case 'favorites':filters={...emptyFilters(),saved:true};visit('catalog');break
     case 'only':filters.saved=!filters.saved;draw(true);break
     case 'clear':filters=emptyFilters();draw(true);break
@@ -380,6 +389,7 @@ document.addEventListener('input',event=>{
   const target=event.target as HTMLInputElement
   if(target.id==='keyword')one('#lookup').innerHTML=lookup(target.value,purpose,excluded)
   if(target.id==='filter'){
+    limit=batch
     filters.q=target.value
     one('#matches').innerHTML=results(filters,saved)
   }
@@ -388,6 +398,7 @@ document.addEventListener('change',event=>{
   const target=event.target as HTMLSelectElement
   const key=target.dataset.filter
   if(key==='coat'||key==='origin'||key==='size'){
+    limit=batch
     filters[key]=target.value
     one('#matches').innerHTML=results(filters,saved)
   }
@@ -424,8 +435,9 @@ window.addEventListener('keydown',e=>{
   }
 })
 window.addEventListener('scroll',()=>{if(viewer?.active)viewer.resize()},{passive:true})
-if(!native)window.addEventListener('popstate',()=>{
+if(!native&&!mini)window.addEventListener('popstate',()=>{
   state=readRoute(location.href,lang)
   draw(false,false)
 })
 draw(false,false)
+onStorageError(message=>announce(t(message)))

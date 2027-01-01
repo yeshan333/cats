@@ -2,16 +2,39 @@ import { marker } from './anchors.ts'
 import { ids, number, records, type BreedId, type Part } from './collection.ts'
 import { caption, credit, facts, favorite, lang, modes, subtitle, t, thumb, title, tool, type Mode } from './format.ts'
 import { icon } from './icons.ts'
+import { mini } from './platform.ts'
 
 function fleuron(){
   return `<svg class="fleur" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M16 0C14.6 12.8 12.8 14.6 0 16c12.8 1.4 14.6 3.2 16 16 1.4-12.8 3.2-14.6 16-16C19.2 14.6 17.4 12.8 16 0Z" fill="currentColor"/></svg>`
 }
+function tile(item:BreedId,selected:boolean,lazy:boolean){
+  return `<span class="mini">${thumb(item,lazy)}</span>${caption(item)}${selected?icon('paw',16):''}`
+}
 export function strip(id:BreedId){
+  const virtual=mini&&typeof IntersectionObserver!=='undefined'
   return `<div class="strip-outer">
     ${tool('prev','left',t('上一只|Previous cat'),'circle step',undefined,22)}
-    <section class="strip" aria-label="${t('展品轮播|Exhibits')}">${ids.map((item,i)=>`<button data-do="pick:${item}" aria-current="${id===item}" class="slide shade-${i%8}"><span class="mini">${thumb(item,i>=8&&id!==item)}</span>${caption(item)}${id===item?icon('paw',16):''}</button>`).join('')}</section>
+    <section class="strip" aria-label="${t('展品轮播|Exhibits')}">${ids.map((item,i)=>{
+      const lazy=i>=8&&id!==item
+      return `<button data-do="pick:${item}" aria-label="${title(item)}" aria-current="${id===item}" class="slide shade-${i%8}">${virtual&&lazy?'':tile(item,id===item,lazy)}</button>`
+    }).join('')}</section>
     ${tool('next','right',t('下一只|Next cat'),'circle step',undefined,22)}
   </div>`
+}
+// Keep the snap targets and keyboard order stable while recycling offscreen images.
+let slides:IntersectionObserver|undefined
+export function observeStrip(strip:HTMLElement|null){
+  slides?.disconnect()
+  if(!mini||!strip||typeof IntersectionObserver==='undefined')return
+  slides=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      const button=entry.target as HTMLButtonElement
+      const id=button.dataset.do!.slice(5) as BreedId
+      if(!entry.isIntersecting)button.textContent=''
+      else if(!button.firstChild)button.innerHTML=tile(id,button.getAttribute('aria-current')==='true',false)
+    }
+  },{root:strip,rootMargin:'0px 280px'})
+  strip.querySelectorAll('.slide').forEach(button=>slides!.observe(button))
 }
 export function marks(id:BreedId) {
   return records[id].marks.map(([part,tag],i)=>{

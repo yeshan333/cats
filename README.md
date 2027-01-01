@@ -74,6 +74,24 @@ npm run dev
 
 打开 [本地展厅](http://127.0.0.1:4318/)。`npm run build` 重建 `dist/site/` 和 `dist/offline/`。需要发布 ThreeRT 运行包时，请用下方的 `npm run site`。
 
+### 小红书小工具
+
+运行 `npm ci` 后，在仓库根目录准备小红书的打包审计脚本。以下命令使用本版验证过的 `minitool-zip-builder` 1.11.1，需要 `curl`、`shasum`、`zip` 和 `unzip`。下载文件和解压目录仅保留在本地。
+
+```sh
+set -e
+mkdir -p .codex/skills
+skill=.codex/minitool-zip-builder-1.11.1.skill
+curl -fsSL https://fe-static.xhscdn.com/minitool/20261117152455/minitool-zip-builder-1.11.1.skill -o "$skill"
+echo "b9e7ba8265963ed19301084e3f73d3a26ba21dcec0cea9e4dc127abc2b928ed7  $skill" | shasum -a 256 -c -
+unzip -oq "$skill" -d .codex/skills
+npm run build:minitool
+```
+
+上传包为 `dist/FelisMuseum-minitool.zip`。构建会压缩图片、简化 3D 网格，并审计静态目录和最终 ZIP。收藏和语言偏好通过小工具缓存保存，缓存不可用时只在当前会话生效。分享按钮调用平台的小工具卡片分享。
+
+用本机 Chrome 运行 `npm run test:minitool`。安装 Playwright WebKit 后可运行 `npm run test:minitool -- --webkit`。两项测试均解压实际 ZIP，在本地模拟容器接口。提交前请用同一份 ZIP 在创服平台模拟器和 Android、iOS 真机上复核，重点检查收藏恢复、全屏分享和 3D 显示。
+
 ### 更新内容
 
 1. 在 [data](data) 下的 `breeds-*.json` 修改档案。双语字段按「简体中文|English」保存。调整 [collection.ts](src/collection.ts) 的主题和来源后，运行 `npm run locale` 更新繁体字形和拼音索引。

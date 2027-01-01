@@ -5,6 +5,7 @@ import { Sculpt, TAU, patch, ramp, spline } from './sculpt.ts'
 import { frameOf } from './proportions.ts'
 import { skull } from './skull.ts'
 import { neckJoint } from './nape.ts'
+import { mini } from './platform.ts'
 import { torso } from './trunk.ts'
 
 const { sin }=Math
@@ -73,7 +74,7 @@ export function sculptCat(s:Coat,density=1,plate?:Texture) {
         dir.addScaledVector(cross,twirl).normalize()
       }
       return dir.multiplyScalar((long?1.487:1.294)*(.71+.378*ramp(.06,.74,v))*tuck)
-    },5340,116,46,(p,u,v)=>{
+    },5340,mini?55:116,mini?18:46,(p,u,v)=>{
       const height=p.y/(width+.011)-1
       const shade=(.574+.491*ramp(.003,width*1.141,p.y))*(long?1+.122*sin(u*TAU*9+v*7+.97*sin(v*7)):1)
       return patch(study.tail,(1-v)*(dye.tabby?4.14:3.867)-1+.063*sin(TAU*u),

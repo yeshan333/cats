@@ -6,6 +6,8 @@ import { caption, cardTitle, credit, esc, external, favorite, footer, lang, moda
 import { icon } from './icons.ts'
 import { crops, questions,type Crop } from './navigation.ts'
 import { anchor } from './anchors.ts'
+import { mini } from './platform.ts'
+declare const __FELIS_MINI__:boolean
 
 export const emptyFilters=():Filters=>({q:'',coat:'',size:'',origin:'',saved:false})
 const wrap=(body:string)=>`<div class="page">${body}</div>${footer()}`
@@ -22,32 +24,36 @@ function empty(inSaved:boolean){
   return `<div class="empty">${icon(inSaved?'heart':'search',29)}<h2>${inSaved?t('还没有收藏|No favourites yet'):t('没有找到匹配的品种|No matches')}</h2>
   <p>${inSaved?t('在喜欢的猫咪旁点一下爱心，就能在这里再见到它。|Tap a heart to keep a favourite here.'):t('试试「英短」「长毛」或「蓝灰」。|Try “long”, “blue” or “Siamese”.')}</p></div>`
 }
-export function results(filters:Filters,saved:Set<BreedId>){
+export const batch=mini?12:ids.length
+function more(count:number,limit:number,action:string){
+  return count<=limit?'':`<button class="secondary load-more" data-do="${action}:${limit+batch}">${t('查看更多|Show more')} · ${limit} / ${count}</button>`
+}
+export function results(filters:Filters,saved:Set<BreedId>,limit=batch){
   const pool=filterBreeds(filters,saved)
   const filtered=filters.coat||filters.size||filters.q||filters.origin||filters.saved
   return `<div class="results"><span role="status">${pool.length} / ${ids.length} ${t('个品种|breeds')}</span>
     ${filtered?`<button data-do="clear">${icon('reset',16)}${t('清空筛选|Clear filters')}</button>`:''}</div>
-    ${pool.length?`<div class="catalog-grid">${pool.map(id=>{
+    ${pool.length?`<div class="catalog-grid">${pool.slice(0,limit).map(id=>{
       const d=records[id]
       return `<article class="catalog-card"><span class="serial">Nº ${number(id)}</span>${favorite(id,saved.has(id))}
         <button class="card-portrait" data-do="open:${id}"><span>${thumb(id)}</span>${caption(id)}<em>${subtitle(id)}</em></button>
         <div class="tags"><span>${t(d.origin)}</span><span>${t(hair(id))}</span></div>
       </article>`
-    }).join('')}</div>`:empty(filters.saved&&!saved.size)}`
+    }).join('')}</div>${more(pool.length,limit,'catalog-more')}`:empty(filters.saved&&!saved.size)}`
 }
-export function catalog(filters:Filters,saved:Set<BreedId>){
+export function catalog(filters:Filters,saved:Set<BreedId>,limit=batch){
   return wrap(`${cardTitle('BREED COLLECTION',t(pages.catalog),`<button class="secondary only" data-do="only" aria-pressed="${filters.saved}">${icon('heart',18,filters.saved)}${t('我的收藏|Favourites')} ${saved.size}</button>`)}
   <div class="filters">${searchBox('filter',filters.q)}
     ${filter('coat',t('全部毛长|All coats'),filters.coat,coats)}
     ${filter('size',t('全部体型|All sizes'),filters.size,sizes)}
-    ${filter('origin',t('全部来源地|All origins'),filters.origin,Object.fromEntries(environments.map(s=>[s,s])))}
-  </div><div id="matches">${results(filters,saved)}</div>`)
+    ${filter('origin',t('全部来源地|All origins'),filters.origin,environments.reduce<Record<string,string>>((menu,s)=>{menu[s]=s;return menu},{}))}
+  </div><div id="matches">${results(filters,saved,limit)}</div>`)
 }
-export function lookup(q:string,purpose:string,excluded?:BreedId) {
+export function lookup(q:string,purpose:string,excluded?:BreedId,limit=batch) {
   const found=search(q,ids.filter(id=>id!==excluded))
-  return found.length?found.map(id=>`<button class="result" data-do="${purpose}:${id}">
+  return found.length?found.slice(0,limit).map(id=>`<button class="result" data-do="${purpose}:${id}">
     ${thumb(id)}<span><strong>${title(id)}</strong><small>${subtitle(id)}</small></span>
-    <span>${t(records[id].origin)} · ${t(hair(id))}</span>${icon('right',16)}</button>`).join(''):empty(false)
+    <span>${t(records[id].origin)} · ${t(hair(id))}</span>${icon('right',16)}</button>`).join('')+more(found.length,limit,'lookup-more'):empty(false)
 }
 export function picker(purpose:string,excluded?:BreedId){
   return `${modalHeader(t(purpose==='open'?'搜索品种|Search breeds':'挑选品种|Choose a breed'))}
@@ -172,14 +178,17 @@ export function about() {
     <p>${t('从瞳孔的光泽到尾尖的花纹，这里收录了 48 个猫咪品种的肖像、三维猫像和实拍照片。|Explore the eyes, coats and tails of 48 cat breeds in portraits, sculptures and photographs.')}</p>
     <h3>${t('三种观察方式|Three ways to look')}</h3>
     <p>${t('每张 AI 展览肖像呈现一种毛色。我们在肖像上标定眼睛、鼻头、耳尖和四肢，再用这些位置和毛色生成立体猫像。侧面和背部由程序推算，个体外观会有差异。|Each AI portrait depicts one coat. We map the eyes, nose, ear tips and limbs to build a 3D model with that coat. The side and back are inferred. Individual cats vary.')}</p>
-    <p>${t('实拍照片来自维基共享资源。每张照片下方列出作者、原图和许可，本站仅调整尺寸并转为 WebP，原许可保留。|Photographs from Wikimedia Commons are resized and converted to WebP. Each credit links to the source and licence. The original licence applies.')}</p>
+    <p>${mini?t('实拍照片来自维基共享资源，调整尺寸后转为 WebP。作者和许可见图注，原图出处见下方清单。|Wikimedia Commons photos are resized and encoded as WebP. See captions for credits and the list below for sources.'):t('实拍照片来自维基共享资源。每张照片下方列出作者、原图和许可，本站仅调整尺寸并转为 WebP，原许可保留。|Photographs from Wikimedia Commons are resized and converted to WebP. Each credit links to the source and licence. The original licence applies.')}</p>
     <p>${t('美国卷耳猫的耳形参考了下方照片。肖像、缩略图、三维毛色贴图和该猫的渲染图沿用照片的许可。|The American Curl ear shape references the photograph below. Its portrait, thumbnail, mapped coat and rendered views share the same licence.')}</p>${credit('american-curl')}
     <h3>${t('资料来源|Reference desk')}</h3>
     <p>${t('每份档案都有资料链接。不同协会对品种名称、毛长和历史的记载存在差异。健康与照护内容供一般学习，个体问题请咨询兽医。|References accompany each profile. Registries differ on names, coat length and breed history. For individual health concerns, consult a veterinarian.')}</p>
     <div class="sources">${external('https://cfa.org/breeds/','CFA')}${external('https://tica.org/ticas-breeds/browse-all-breeds/','TICA')}${external(repoURL+'/blob/main/data/credits.json',t('照片署名表|Photo credits'))}</div>
     <h3>${t('制作|Colophon')}</h3>
+    ${typeof __FELIS_MINI__!=='undefined'&&__FELIS_MINI__?`<p>Felis Museum · yeshan333 / cats · Three.js</p>
+    <p class="fine">${t('资料和照片署名随包提供。收藏和偏好使用小工具本地缓存，缓存不可用时只在本次浏览有效。|Credits are included offline. Favourites and settings are session-only if device storage is unavailable.')}</p>
+    <details><summary>${t('查看出处与许可|Sources and licences')}</summary><pre>${document.querySelector('#credits')!.innerHTML}</pre></details>`:`
     <div class="sources">${external(publicURL+'turntable.mp4',t('12 秒看猫像转台|12-second turntable'))}${external(publicURL+'sculptures.webp',t('猫像版本对照|Model comparison'))}</div>
     <div class="sources">${external(repoURL,'yeshan333 / cats')}${external('https://threert.dev/','ThreeRT')}${external('https://threejs.org/','Three.js')}${external(repoURL+'/releases/latest',t('下载离线版|Offline edition'))}
     ${native?'':external('threert://github.com/yeshan333/cats',t('在 ThreeRT 中打开|Open in ThreeRT'))}</div>
-    <p class="fine">${t('收藏和语言偏好保存在当前设备。|Favourites and language preferences stay on this device.')}${native?t(' 点击外部链接可复制地址。| Select an external link to copy it.'):''}</p></div>`
+    <p class="fine">${t('收藏和语言偏好保存在当前设备。|Favourites and language preferences stay on this device.')}${native?t(' 点击外部链接可复制地址。| Select an external link to copy it.'):''}</p>`}</div>`
 }

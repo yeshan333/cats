@@ -6,6 +6,7 @@ import {
 import { sculptCat, type Figure } from './anatomy.ts'
 import { coats, type BreedId } from './coats.ts'
 import { homeAngle,homePitch } from './proportions.ts'
+import { mini } from './platform.ts'
 
 export const paper = '#faf6ee'
 export const startYaw = homeAngle
@@ -72,7 +73,7 @@ export function dispose(obj:Object3D) {
 }
 
 function shade(x:number,y:number,z:number,rx:number,rz:number,alpha:number,k=3) {
-  const g = new RingGeometry(.0001,1,68,24)
+  const g = new RingGeometry(.0001,1,mini?20:68,mini?5:24)
   const p = g.getAttribute('position')
   const c = new Color('#4a2418')
   const rgba = []
@@ -91,7 +92,7 @@ function shade(x:number,y:number,z:number,rx:number,rz:number,alpha:number,k=3) 
 function plinth() {
   const group = new Group()
   const clay=(rows:number[][],hex:string) => {
-    const surface=new LatheGeometry(rows.map(([x,y])=>new Vector2(x,y)),180)
+    const surface=new LatheGeometry(rows.map(([x,y])=>new Vector2(x,y)),mini?56:180)
     const body=new Mesh(surface,new MeshLambertMaterial({color:hex}))
     group.add(body)
   }
@@ -110,7 +111,7 @@ function contact(f:Figure,id:BreedId) {
     g.add(shade(p.x,.006,p.z,.398,.451,.82),shade(p.x,.007,p.z+.063,.269,.313,.62))
     g.add(shade(Math.sign(p.x)*.492*f.form.breadth,.005,-.238,.691,1.127,.63))
   }
-  if(!coats[id].tail || coats[id].tail==='normal'){
+  if(!mini&&(!coats[id].tail || coats[id].tail==='normal')){
     for(let i=2;i<f.arc.length-1;i++){
       const [x,,z,r]=f.arc[i],[x2,,z2]=f.arc[i+1]
       const spread=r+.197
@@ -136,7 +137,7 @@ export class Display {
   center = new Vector3(0,1.49,0)
   frame?: Frame
   constructor(canvas: HTMLCanvasElement, transparent=false, gl=false) {
-    this.renderer = new WebGPURenderer({canvas,alpha:transparent,antialias:true,forceWebGL:gl})
+    this.renderer = new WebGPURenderer({canvas,alpha:transparent,antialias:true,forceWebGL:mini||gl})
     if(!transparent)this.scene.background=new Color(paper)
     const sun=new DirectionalLight('#ffefd4',2.26)
     sun.position.set(-5,5,4)

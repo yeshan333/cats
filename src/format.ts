@@ -1,6 +1,8 @@
 import { translate, type Language,type BreedId, records, number, hair, size, credits, repoURL, references, families, themesOf } from './collection.ts'
 import { icon,logo,type Icon } from './icons.ts'
+import { canShare, mini } from './platform.ts'
 declare const __FELIS_WEB__:boolean
+declare const __FELIS_MINI__:boolean
 export const native=typeof __FELIS_WEB__==='undefined'
 export const pages={home:'展厅漫游|Exhibit',catalog:'品种图鉴|Breeds',map:'特征图谱|Atlas',compare:'双猫对比|Compare',quiz:'识猫测验|Quiz'}
 export type Page=keyof typeof pages
@@ -11,8 +13,12 @@ export const setLang=(v:Language)=>{lang=v}
 export function t(pair:string){return translate(pair,lang)}
 export function title(id:BreedId){return t(records[id].name)}
 export function subtitle(id:BreedId){return records[id].name.split('|')[lang==='en'?0:1]}
-export const esc=(s:string)=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
+export const esc=(s:string)=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')
 export function tool(action:string,name:Icon,label:string,style='',active?:boolean,dim=20) {
+  if(action==='copy'&&mini){
+    if(!canShare())return ''
+    label=t('分享小工具|Share museum')
+  }
   return `<button type="button" data-do="${action}" title="${esc(label)}" aria-label="${esc(label)}" class="tool ${style}" ${active===undefined?'':'aria-pressed="'+active+'"'}>${icon(name,dim,name==='heart'&&active)}</button>`
 }
 export function favorite(id:BreedId,on:boolean,style='') {
@@ -23,6 +29,7 @@ export function thumb(id:BreedId,lazy=true) {
 }
 export const caption=(id:BreedId)=>`<span class="thumb-title">${title(id)}</span>`
 export function external(url:string,text:string) {
+  if(typeof __FELIS_MINI__!=='undefined'&&__FELIS_MINI__)return `<span class="source">${esc(text)}</span>`
   const content=esc(text)+icon(native?'share':'external',14)
   return native?`<button class="source" data-url="${esc(url)}">${content}</button>`:
     `<a class="source" target="_blank" rel="noopener noreferrer" href="${esc(url)}">${content}</a>`
